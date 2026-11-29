@@ -1989,6 +1989,13 @@ html:not([data-view=report]) body{background:#f4f5f7}
 /* 메뉴 화면을 같은 화면 안에서 다시 그릴 때(공지·반영일 새로 받음 등)는 카드가 사라졌다 나타나지 않게(2026-11-24 깜빡임) — 매출 리포트 카드 떠오르기는 유지 */
 #portal.calm .hcard,#portal.calm .hacard{animation:none;opacity:1}#portal.calm .hcard.rep{animation:none}
 @media (prefers-reduced-motion:reduce){#portal.calm .hcard.rep{animation:none}}
+.iwk{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 9px;border:1px solid var(--pl);border-radius:999px;background:#fff;font:inherit;font-size:11.5px;font-weight:600;color:#374151;cursor:pointer}#portal .iwk svg{width:13px;height:13px}.iwk[aria-pressed=true]{background:#111827;border-color:#111827;color:#fff}
+.iwk7{list-style:none;margin:10px 0 0;padding:0;display:grid}
+.iwk7 li{display:grid;grid-template-columns:66px 20px 30px minmax(0,1fr);align-items:center;gap:6px;padding:5px 0;border-top:1px solid #f0f1f3;font-size:12.5px}.iwk7 li:first-child{border-top:0}
+#portal .iwk7 svg{width:18px;height:18px}.iwkd{display:flex;align-items:baseline;gap:5px;white-space:nowrap}.iwkd b{font-weight:700}.iwkd small{font-size:11px;color:var(--pm)}.iwk7 li.sun .iwkd b{color:var(--pr)}.iwk7 li.sat .iwkd b{color:#2563eb}
+.iwkp{font-size:11.5px;color:#60a5fa;font-weight:600;text-align:right}.iwkp.hi{color:#2563eb}
+.iwkt{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.iwkt em{font-style:normal;color:#2563eb;text-align:right}.iwkt b{color:var(--pr);font-weight:700}
+.iwkt i{position:relative;height:5px;border-radius:3px;background:#eef0f3}.iwkt u{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#60a5fa,#f59e0b)}
 /* 2026-11-29 제이 2차: 매출 리포트 카드 — 제목·그래프를 아이콘과 반영일 사이 세로 가운데로 */
 .hcard.rep .hdate{margin-top:auto}
 /* 재고 데이터 카드: 제목은 아이콘 아래, 농산·수산·축산·공산 재고일수는 카드 아래쪽 */
@@ -6806,11 +6813,11 @@ var KIMS = (function () {
   var kdate = function (off) { return new Date(Date.now() + 9 * 3600e3 + (off || 0) * 864e5).toISOString().slice(0, 10); };
   function loadInfo() {
     var now = Date.now();
-    if (!INF.busy.wx && (!INF.wx || now - INF.wx.at > 30 * 60e3)) {
+    if (!INF.busy.wx && (!INF.wx || now - INF.wx.at > 30 * 60e3 || !INF.wx.d || INF.wx.d.time.length < 7)) { // 주간 날씨(2026-11-29) 전 저장본(3일치)은 다시 받음
       INF.busy.wx = 1;
       var q = 'latitude=' + WXLOC.lat + '&longitude=' + WXLOC.lon + '&timezone=Asia%2FSeoul';
       Promise.all([
-        fetch('https://api.open-meteo.com/v1/forecast?' + q + '&current=temperature_2m,apparent_temperature,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3').then(function (r) { return r.json(); }),
+        fetch('https://api.open-meteo.com/v1/forecast?' + q + '&current=temperature_2m,apparent_temperature,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=8').then(function (r) { return r.json(); }),
         fetch('https://air-quality-api.open-meteo.com/v1/air-quality?' + q + '&current=pm10,pm2_5').then(function (r) { return r.json(); }).catch(function () { return null; })
       ]).then(function (rs) {
         var w = rs[0]; if (!w || !w.current || !w.daily) throw 0;
@@ -6861,12 +6868,22 @@ var KIMS = (function () {
     return '';
   }
   function wxCard() {
-    var w = INF.wx, h = '<section class="icard iwx"><header><span class="iti">' + WXI.sun + '</span><h3>오늘 날씨</h3><small>' + WXLOC.n + '</small></header>';
+    var w = INF.wx, h = '<section class="icard iwx"><header><span class="iti">' + WXI.sun + '</span><h3>오늘 날씨</h3><small>' + WXLOC.n + '</small>' + (w && w.d && w.d.time.length >= 7 ? '<button type="button" class="iwk" data-act="wwk" aria-pressed="' + !!INF.wk + '" title="주간 날씨">' + WXI.cal + '주간</button>' : '') + '</header>';
     if (!w) return h + '<div class="iempty"><i class="pskel"></i><i class="pskel sm"></i></div></section>';
     var c = w.cur, d = w.d, k = wxKind(c.weather_code), k1 = wxKind(d.weather_code[1]), ag = aqGrade(w.aq), tip = wxTip(w);
     var sky = k[1] === 'sun' && !c.is_day ? 'night' : k[1] === 'part' && !c.is_day ? 'night' : k[1]; // 카드 위 하늘색 = 지금 날씨
     h += '<div class="iwn sky-' + sky + '"><span class="iwi">' + wxIcon(k[1], c.is_day) + '</span><b>' + t1(c.temperature_2m) + '</b><span class="iwd"><em>' + k[0] + '</em><small>체감 ' + t1(c.apparent_temperature) + '</small></span></div>' +
       '<div class="iwr"><span><small>최고 / 최저</small><b>' + t1(d.temperature_2m_max[0]) + ' / ' + t1(d.temperature_2m_min[0]) + '</b></span><span><small>강수확률</small><b>' + (d.precipitation_probability_max[0] || 0) + '%</b></span><span><small>미세먼지</small><b class="' + (ag ? ag[1] : '') + '">' + (ag ? ag[0] : '-') + '</b></span></div>';
+    // 주간 날씨(2026-11-29 제이): 머리글 '주간' 버튼 → 시간대·내일 자리에 7일 예보
+    if (INF.wk && d.time.length >= 7) {
+      var lo = Math.min.apply(null, d.temperature_2m_min.slice(0, 7)), hi = Math.max.apply(null, d.temperature_2m_max.slice(0, 7)), sp = Math.max(1, hi - lo);
+      h += '<ol class="iwk7">' + d.time.slice(0, 7).map(function (iso, i) {
+        var kk = wxKind(d.weather_code[i]), x = new Date(iso + 'T00:00:00Z'), wd = x.getUTCDay(), mn = d.temperature_2m_min[i], mx = d.temperature_2m_max[i], pp = d.precipitation_probability_max[i] || 0;
+        return '<li class="' + (wd === 0 ? 'sun' : wd === 6 ? 'sat' : '') + '"><span class="iwkd"><b>' + (i === 0 ? '오늘' : i === 1 ? '내일' : WD[wd]) + '</b><small>' + (x.getUTCMonth() + 1) + '.' + x.getUTCDate() + '</small></span>' + wxIcon(kk[1], 1) +
+          '<span class="iwkp' + (pp >= 50 ? ' hi' : '') + '">' + (pp >= 10 ? pp + '%' : '') + '</span><span class="iwkt"><em>' + Math.round(mn) + '°</em><i><u style="left:' + ((mn - lo) / sp * 100).toFixed(1) + '%;right:' + ((hi - mx) / sp * 100).toFixed(1) + '%"></u></i><b>' + Math.round(mx) + '°</b></span></li>';
+      }).join('') + '</ol>';
+      return h + '</section>';
+    }
     if (w.hrs && w.hrs.length) h += '<div class="iwh">' + w.hrs.map(function (x) { var kk = wxKind(x[2]); return '<span><small>' + Number(x[0]) + '시</small>' + wxIcon(kk[1], x[4]) + '<b>' + x[1] + '°</b>' + (x[3] >= 30 ? '<em>' + x[3] + '%</em>' : '<em></em>') + '</span>'; }).join('') + '</div>';
     h += '<div class="iwt"><span>내일</span>' + wxIcon(k1[1], 1) + '<b>' + k1[0] + '</b><span class="iwtt">' + t1(d.temperature_2m_min[1]) + ' / ' + t1(d.temperature_2m_max[1]) + ' · 비 ' + (d.precipitation_probability_max[1] || 0) + '%</span></div>';
     if (tip) h += '<p class="itip">' + esc(tip) + '</p>';
@@ -7281,6 +7298,7 @@ var KIMS = (function () {
     }
     else if (t.dataset.qid && !t.closest('form')) { var qi = t.dataset.qid; QOPEN[qi] = !QOPEN[qi]; drawPortal(); }
     else if (act === 'itab') { INF.nt = t.dataset.k; drawPortal(); }
+    else if (act === 'wwk') { INF.wk = !INF.wk; drawPortal(); }
     else if (act === 'ptab') { INF.pc = t.dataset.k; drawPortal(); }
     else if (t.dataset.qf) { QF = t.dataset.qf; drawPortal(); }
     else if (t.dataset.qs) { t.parentNode.querySelectorAll('[data-qs]').forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); }); }
