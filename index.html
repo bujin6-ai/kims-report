@@ -1223,7 +1223,7 @@ tr.dim>*{opacity:.42}
 #main .itfl .itchips{flex:0 0 auto}
 #main .itrh{margin:16px 0 8px;font-size:15px;font-weight:700}#main .itrh small{margin-left:6px;color:var(--muted);font-size:12px;font-weight:500}
 #main .itk .kl small{margin-left:4px;color:var(--muted);font-size:11px;font-weight:500}
-@media (max-width:640px){#main .itlb{display:none}#main .itpgl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#main .itpgl::-webkit-scrollbar{display:none}#main .itfl select{flex:1 1 0;min-width:0;max-width:none}#main .itamt{flex:1 1 100%;box-sizing:border-box;min-width:0}#main .itamt input{flex:1 1 0;min-width:0;width:auto}}
+@media (max-width:640px){#main .itlb{display:none}#main .itpgl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#main .itpgl::-webkit-scrollbar{display:none}#main .itfl select{flex:1 1 0;min-width:0;max-width:none}#main .itfl select.itpfs{flex:1 1 100%}#main .itfl .ims{flex:1 1 0;min-width:0}#main .itfl .imsb{width:100%;max-width:none;justify-content:space-between}#main .itamt{flex:1 1 100%;box-sizing:border-box;min-width:0}#main .itamt input{flex:1 1 0;min-width:0;width:auto}}
 #main .itq{flex:0 1 380px;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 #main .itq select{flex:none;height:30px;padding:0 6px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--fg);font:inherit;font-size:13px;font-weight:700;cursor:pointer;outline:0}
 #main .itq svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
@@ -1236,6 +1236,8 @@ tr.dim>*{opacity:.42}
 #main .itview .itlb{margin-right:2px}
 #main .itview button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 #main .itview button[aria-pressed=true]{background:var(--ac-soft);border-color:color-mix(in srgb,var(--ac) 45%,transparent);color:var(--ac)}
+#main .itview button:disabled{opacity:.4;cursor:default}
+#main .itvdn{margin:0 0 10px} /* 수수료매입 구매처별: 구매처 데이터 없을 때 안내(2026-11-29) */
 #main .itbl tbody tr.lv1,#main .itbl tbody tr.lv2{cursor:pointer}
 #main .itbl tbody tr.lv1 th,#main .itbl tbody tr.lv1 td{background:color-mix(in srgb,var(--ac) 5%,var(--panel));font-weight:600}
 #main .itbl tbody tr.lv1 th b::before,#main .itbl tbody tr.lv2 th b::before{content:'';display:inline-block;width:6px;height:6px;margin:0 8px 2px 1px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
@@ -1245,7 +1247,7 @@ tr.dim>*{opacity:.42}
 #main .itbl tbody tr.lv1 th small{padding-left:16px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:300px}
 #main .itbl tbody tr.lvm td{padding:2px 8px 8px 52px;text-align:left}
 #main .itmore.sm{display:inline-block;margin:4px 0 0;height:30px;font-size:13px}
-@media (hover:hover){#main .itbl tbody tr.lv1:hover th,#main .itbl tbody tr.lv1:hover td,#main .itbl tbody tr.lv2:hover th,#main .itbl tbody tr.lv2:hover td{background:color-mix(in srgb,var(--ac) 10%,var(--panel))}#main .itview button:not([aria-pressed=true]):hover{border-color:var(--ac);color:var(--ac)}}
+@media (hover:hover){#main .itbl tbody tr.lv1:hover th,#main .itbl tbody tr.lv1:hover td,#main .itbl tbody tr.lv2:hover th,#main .itbl tbody tr.lv2:hover td{background:color-mix(in srgb,var(--ac) 10%,var(--panel))}#main .itview button:not([aria-pressed=true]):not(:disabled):hover{border-color:var(--ac);color:var(--ac)}}
 #main .itchips button,#main .itcols button{flex:none;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 #main .itchips button[aria-pressed=true],#main .itcols button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
 #main .itw{border:1px solid var(--line);border-radius:12px}
@@ -4247,7 +4249,7 @@ var KIMS = (function () {
   //   점포를 고르면 그 점포 상품 데이터(약 1만 개, 0.5MB 압축)만 서버에서 받아 옴(WEB.item) — 한 번 받은 점포는 이 기기에 저장
   //   행 = [상품코드, 상품명, MC 번호, 구매그룹(상품 기준), M·W·D × (매출 금년·전년, 수량 금년·전년, 매출총이익 금년·전년), 재고액, 재고수량, 하루 매출원가]
   var ITC = {}, IT = { q: '', qf: 'nm', pf: 'all', flt: 'all', pgs: {}, m1s: {}, mcs: {}, amin: '', amax: '', sort: 'aT', dir: -1, lim: 100, col: 's', open: {}, view: 'pg', og: {}, mlim: {} }; // view = 보기 방식(ILV) · og 펼친 묶음 경로 · mlim 묶음 안 보이는 상품 수 · pgs/m1s/mcs 여러 개 고른 조건
-  var IOFF = { M: 4, W: 10, D: 16 }, ISA = 22, IPF = 25; // IPF = 사입형태(v3, 2026-11-28): d 직매입 · c 수수료매입 · o 그 밖 · 빈칸 모름
+  var IOFF = { M: 4, W: 10, D: 16 }, ISA = 22, IPF = 25, IVD = 26; // IVD = 수수료매입 행의 구매처 번호(v4, 2026-11-29: d.vd[번호] = [코드, 이름], -1 모름) // IPF = 사입형태(v3, 2026-11-28): d 직매입 · c 수수료매입 · o 그 밖 · 빈칸 모름
   var pgCat = function (pg) { for (var i = 0; i < D.storeCats.length; i++) if (D.storeCats[i][2].some(function (g) { return g[0] === pg; })) return D.storeCats[i][0]; return 'etc'; };
   var pgName = function (pg) { for (var i = 0; i < D.storeCats.length; i++) { var g = D.storeCats[i][2].filter(function (x) { return x[0] === pg; })[0]; if (g) return g[1]; } return pg || '-'; };
   function itemLoad(p, force) {
@@ -4262,7 +4264,7 @@ var KIMS = (function () {
       else {
         var d = r.data, cat = {};
         d.rows.forEach(function (x) { if (!(x[3] in cat)) cat[x[3]] = pgCat(x[3]); });
-        ITC[p] = { st: 'ok', d: d, cat: cat, hasPf: d.rows.some(function (x) { return x[IPF]; }) }; // 사입형태가 있는 데이터(v3)만 매입 필터를 보임
+        ITC[p] = { st: 'ok', d: d, cat: cat, hasPf: d.rows.some(function (x) { return x[IPF]; }), hasVd: !!(d.vd && d.vd.length) }; // 사입형태가 있는 데이터(v3)만 매입 필터를 보임
       }
     }, function (e) { ITC[p] = { st: 'err', err: (e && e.message) || '불러오지 못했습니다' }; }).then(function () {
       if (MODE === 'item' && ST.v === 'report' && ST.s === p) quietRender();
@@ -4278,7 +4280,7 @@ var KIMS = (function () {
   // 정렬: 표 머리 이름을 누르면 그 항목으로(같은 이름을 다시 누르면 방향 바꿈) — 정렬 select·방향 버튼은 2026-11-28 제이 요청으로 뺌
   // 검색 대상(2026-11-28 제이): 상품명(코드 포함) · MCH1 · MC 중 골라서 검색
   // 매입 구분(2026-11-28 제이): 조건 줄 필터 + 상품 이름 옆 표시
-  var IPFL = [['all', '매입 전체'], ['d', '직매입'], ['c', '수수료매입']];
+  var IPFL = [['all', '매입 전체'], ['d', '직매입'], ['c', '수수료매입'], ['cv', '수수료매입 구매처별']]; // cv(2026-11-29 제이): 수수료매입 상품을 구매처 › 상품으로 묶음
   var IPFN = { d: '직매입', c: '수수료', o: '기타 매입' };
   var pfTag = function (x) { return x && IPFN[x] ? ' <em class="ipf ' + x + '">' + IPFN[x] + '</em>' : ''; };
   var IQF = [['nm', '상품명', '상품명 · 코드 검색'], ['m1', 'MCH1', 'MCH1 이름 · 코드 검색'], ['mc', 'MC', 'MC 이름 · 코드 검색']];
@@ -4289,7 +4291,9 @@ var KIMS = (function () {
   // 보기 방식(2026-11-27 제이): 구매그룹 › MCH1 › MC › 상품 / MCH1 › MC › 상품 / MC › 상품 / 상품만
   var IVIEW = [['pg', '구매그룹'], ['m1', 'MCH1'], ['mc', 'MC'], ['item', '상품만 보기']];
   var ILV = { pg: ['pg', 'm1', 'mc'], m1: ['m1', 'mc'], mc: ['mc'], item: [] };
-  var ILVN = { pg: '구매그룹', m1: 'MCH1', mc: 'MC' };
+  var ILVN = { pg: '구매그룹', m1: 'MCH1', mc: 'MC', vd: '구매처' };
+  // 구매처(수수료매입): [코드, 이름] 또는 null(모름·예전 데이터)
+  var vdOf = function (d, r) { var i = r[IVD]; return d.vd && i != null && i >= 0 ? d.vd[i] || null : null; };
   // MCH1 이름: DW(NDW.GOLD)에 MCH1 이름 표가 없어 제이가 준 표를 씀 — 없는 코드는 코드만 보임
   var MCH1_NM = {"1001":"기타식품","1101":"조미식품","1102":"장류","1103":"소스류","1104":"식용유지류","1105":"분말류","1106":"즉석식품","1107":"통조림","1108":"영유아식","1199":"선물세트(일반)","1201":"면류","1202":"커피/코코아","1203":"차류","1204":"과자/스넥","1205":"초코렛/캔디/껌","1206":"빵","1207":"탄산음료","1208":"전통-과즙음료","1209":"기능성음료","1210":"생수","1211":"두유","1212":"주류","1213":"주류선물세트","1299":"차류선물세트","1301":"유제품","1302":"육가공","1303":"어육제품","1304":"김치","1305":"반찬류","1306":"냉장면","1307":"냉동식품(일반)","1308":"냉동식품(빙과)","1403":"구강용품","1404":"훼이셜케어","1405":"헤어케어","1406":"바디케어","1407":"주방세제","1408":"세탁세제","1409":"섬유유연제","1411":"세정제","1412":"롤화장지","1413":"티슈류","1414":"물티슈","1415":"키친타올","1416":"여성위생대","1417":"기저귀","1502":"청소생활용품","1503":"비식품선물세트","1504":"유아용품","1505":"방탈취제","1506":"주방잡화","1507":"애완용품","1508":"위생/건강용품","1509":"살방충제","1510":"면도용품","1511":"일회/야외용품","1701":"영양보충용","1702":"전통건강식품","1703":"개별인정 건강기능식품","1704":"건강기능식품","1705":"웰빙식품세트","1901":"식음료","3101":"조리용품","3102":"식탁용품","3103":"저장용품","3104":"균일가","3202":"침구","3301":"욕실용품","3302":"청소용품","3303":"세탁용품","3304":"수납용품","3305":"가구","3306":"인테리어용품","3401":"자동차외장용품","3402":"카인테리어용품","3403":"차량관리용품","3404":"차량관리기타","3405":"전기용품","3406":"건전지","3407":"조명","3408":"공구","3501":"TV","3502":"음향기기","3504":"냉장고","3507":"렌지/세척기","3508":"주방가전","3509":"생활건강가전","3510":"계절가전","3512":"디지털가전","3515":"전산소품","3601":"사무용품","3603":"필기류","3604":"화방용품","3701":"남아완구","3702":"블록","3703":"하비용품","3704":"여아완구","3705":"유아완구","3801":"자전거","3810":"탁구","3811":"키즈스포츠","3812":"피트니스","3814":"스키","3815":"건강","3816":"등산","3818":"특정","3901":"양말/스타킹","3904":"신변잡화","4002":"란제리/이지웨어","4003":"언더웨어","0201":"엽채류","0202":"근채류","0203":"과채류","0204":"나물류","0205":"버섯류","0206":"난류","0207":"가공식품류(야채)","0208":"수수료(야채)","0209":"특수야채","0101":"과실류","0102":"과채류","0103":"수입과일","0104":"친환경","0301":"선어류","0302":"해물,연체,갑각류","0303":"반건,가공,포장","0401":"한우","0402":"돈육","0403":"계육","0404":"수입육","0405":"양념가공","0499":"수수료(정육)","0501":"건어일반","0502":"가공식품(건어)","0503":"건강식품","0601":"양곡","2AD3":"잡화류","2BH2":"청소"}; // 2026-11-27 제이가 준 MCH1 이름표(138개)
   var m1Label = function (k) { return k === '-' ? 'MCH1 없음' : MCH1_NM[k] || 'MCH1 ' + k; }; // 이름만(2026-11-28 제이: 'MCH1 0101 과실류' → '과실류') · 이름표에 없는 코드만 코드로
@@ -4300,7 +4304,7 @@ var KIMS = (function () {
     return d.rows.filter(function (r) {
       if (t !== 'store' && c.cat[r[3]] !== t) return false;
       if (hp && !pgs[r[3]]) return false;
-      if (IT.pf !== 'all' && (r[IPF] || '') !== IT.pf) return false; // 매입 필터(직매입·수수료매입)
+      if (IT.pf !== 'all' && (r[IPF] || '') !== (IT.pf === 'cv' ? 'c' : IT.pf)) return false; // 매입 필터(직매입·수수료매입·수수료매입 구매처별)
       if (h1 || hc) { var m = mcOf(d, r[2]); if (h1 && !m1[m[1] || '-']) return false; if (hc && !mc[m[2] || m[0] || '-']) return false; }
       return true;
     });
@@ -4374,11 +4378,12 @@ var KIMS = (function () {
     return list.sort(cmpBy(IT.dir, function (g) { return aggVal(g.t); }));
   }
   // 묶음 열쇠·이름
-  var grpKey = function (d, lvl, r) { if (lvl === 'pg') return r[3] || '-'; var m = mcOf(d, r[2]); return lvl === 'm1' ? (m[1] || '-') : (m[2] || m[0] || '-'); };
-  var grpName = function (d, lvl, key, r) { if (lvl === 'pg') return key === '-' ? '구매그룹 없음' : pgName(key); if (lvl === 'm1') return m1Label(key); return mcOf(d, r[2])[0] || key; };
+  var grpKey = function (d, lvl, r) { if (lvl === 'pg') return r[3] || '-'; if (lvl === 'vd') { var v = vdOf(d, r); return v ? v[0] : '-'; } var m = mcOf(d, r[2]); return lvl === 'm1' ? (m[1] || '-') : (m[2] || m[0] || '-'); };
+  var grpName = function (d, lvl, key, r) { if (lvl === 'pg') return key === '-' ? '구매그룹 없음' : pgName(key); if (lvl === 'vd') { var v = vdOf(d, r); return !v ? '구매처 정보 없음' : v[1] || '구매처 ' + v[0]; } if (lvl === 'm1') return m1Label(key); return mcOf(d, r[2])[0] || key; };
   // 보이는 묶음 단계(2026-11-28 제이): MCH1·MC 로 검색하면 그 단계 묶음 줄이 보이게 — MCH1 검색 = MCH1 › MC › 상품, MC 검색 = MC › 상품(접힌 채, 눌러서 펼침)
   //   상품명 검색·검색 없음 = 고른 보기 방식 그대로
   var itemLv = function () {
+    if (IT.pf === 'cv') return ['vd']; // 수수료매입 구매처별(2026-11-29 제이): 보기 방식과 상관없이 구매처 › 상품
     if (IT.q.replace(/\s/g, '')) { if (IT.qf === 'm1') return ['m1', 'mc']; if (IT.qf === 'mc') return ['mc']; }
     return ILV[IT.view] || [];
   };
@@ -4405,13 +4410,13 @@ var KIMS = (function () {
     var NC = 11;
     var prod = function (r, dep) {
       var on = IT.open[r[0]], v = iv(r, k), m = mcOf(d, r[2]);
-      var tr = line(esc(r[1] || r[0]) + pfTag(r[IPF]),esc(r[0].replace(/^0+(?=\d{6})/, '')) + (lv.indexOf('mc') < 0 ? ' · ' + esc(m[0] || '-') : ''), v, r[ISA + 1], ' data-im="' + esc(r[0]) + '" tabindex="0" aria-expanded="' + (on ? 'true' : 'false') + '"', 'lp d' + dep + (on ? ' on' : ''));
+      var tr = line(esc(r[1] || r[0]) + (IT.pf === 'cv' ? '' : pfTag(r[IPF])),esc(r[0].replace(/^0+(?=\d{6})/, '')) + (lv.indexOf('mc') < 0 ? ' · ' + esc(m[0] || '-') : ''), v, r[ISA + 1], ' data-im="' + esc(r[0]) + '" tabindex="0" aria-expanded="' + (on ? 'true' : 'false') + '"', 'lp d' + dep + (on ? ' on' : ''));
       if (!on) return tr;
       var det = ['M', 'W', 'D'].map(function (kk) {
         var x = iv(r, kk), g = iGr(x[0], x[1]), mr = iMr(x[0], x[4]);
         return '<li><span>' + PNAME[kk] + ' <small>' + esc(d.per[kk][0]) + '</small></span><b>' + manw(x[0]) + '<small>만원</small></b><em class="' + gcls(g) + '">' + (x[1] > 0 ? pct(g) : x[0] ? '신규' : '-') + '</em><i>판매 ' + qn(x[2]) + '개 · 전년 ' + qn(x[3]) + '</i><i>매총율 ' + (mr == null ? '-' : f1(mr * 100) + '%') + '</i></li>';
       }).join('');
-      return tr + '<tr class="itd"><td colspan="' + NC + '"><ul class="itdl">' + det + '<li class="stk"><span>전일 마감 재고 <small>' + esc(d.sbase || d.base) + '</small></span><b>' + qn(r[ISA + 1]) + '<small>개</small></b><i>' + (r[IPF] && IPFN[r[IPF]] ? (r[IPF] === 'c' ? '수수료매입' : IPFN[r[IPF]]) + ' · ' : '') + esc(pgName(r[3])) + (m[1] ? ' · ' + esc(m1Label(m[1])) : '') + (m[2] ? ' · MC ' + esc(m[2]) : '') + '</i></li></ul></td></tr>';
+      return tr + '<tr class="itd"><td colspan="' + NC + '"><ul class="itdl">' + det + '<li class="stk"><span>전일 마감 재고 <small>' + esc(d.sbase || d.base) + '</small></span><b>' + qn(r[ISA + 1]) + '<small>개</small></b><i>' + (r[IPF] && IPFN[r[IPF]] ? (r[IPF] === 'c' ? '수수료매입' + (vdOf(d, r) ? ' ' + esc(vdOf(d, r)[1] || vdOf(d, r)[0]) : '') : IPFN[r[IPF]]) + ' · ' : '') + esc(pgName(r[3])) + (m[1] ? ' · ' + esc(m1Label(m[1])) : '') + (m[2] ? ' · MC ' + esc(m[2]) : '') + '</i></li></ul></td></tr>';
     };
     var arr = function (key) { var on = IT.sort === key; return '<i class="sa' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? (IT.dir < 0 ? '▼' : '▲') : '▲▼') + '</i>'; };
     var sh = function (key, txt, cl, extra) {
@@ -4432,10 +4437,12 @@ var KIMS = (function () {
       rs.forEach(function (r) { var key = grpKey(d, lvl, r), g = G[key]; if (!g) { g = G[key] = { k: key, nm: grpName(d, lvl, key, r), rows: [] }; list.push(g); } g.rows.push(r); });
       list.forEach(function (g) { g.t = itemTotals(g.rows, k); });
       sortAgg(list);
+      if (lvl === 'vd') list.sort(function (a, b) { return (a.k === '-') - (b.k === '-'); }); // 구매처 모르는 상품 묶음은 맨 아래
       if (lvl === 'pg') list.sort(function (a, b) { return pgRank(a.k) - pgRank(b.k); }); // 구매그룹 줄은 체크박스와 같은 순서로 고정(2026-11-28 제이) — 순서 없는 구매그룹은 정렬 기준대로 뒤에
       return list.map(function (g) {
         var p = path + '/' + lvl + ':' + g.k, on = auto || IT.og[p], sub;
         if (lvl === 'mc') sub = 'MC ' + esc(g.k) + ' · 상품 ' + won(g.rows.length) + '개';
+        else if (lvl === 'vd') sub = (g.k === '-' ? '' : '구매처 ' + esc(g.k) + ' · ') + '상품 ' + won(g.rows.length) + '개';
         else {
           var nx = lv[dep + 1], sb = {}; g.rows.forEach(function (r) { var kk = grpKey(d, nx, r); sb[kk] = sb[kk] || { nm: grpName(d, nx, kk, r), a: 0 }; sb[kk].a += iv(r, k)[0]; });
           var top = Object.keys(sb).sort(function (a, b) { return sb[b].a - sb[a].a; });
@@ -4446,7 +4453,8 @@ var KIMS = (function () {
       }).join('');
     };
     body += tree(rows, 0, '');
-    return '<div class="itw' + (lv.length ? ' tree' : '') + '" data-col="' + IT.col + '"><table class="itbl">' + ICOLG + head + '<tbody>' + body + '</tbody></table></div>' + (rows.length ? '' : '<p class="itnone">조건에 맞는 상품이 없습니다.</p>');
+    return (IT.pf === 'cv' && !c.hasVd ? '<p class="note pend itvdn">구매처 데이터는 다음 아침 데이터 갱신부터 보입니다. 지금은 수수료매입 상품을 한 묶음으로 보여 줍니다.</p>' : '') +
+      '<div class="itw' + (lv.length ? ' tree' : '') + '" data-col="' + IT.col + '"><table class="itbl">' + ICOLG + head + '<tbody>' + body + '</tbody></table></div>' + (rows.length ? '' : '<p class="itnone">조건에 맞는 상품이 없습니다.</p>');
   }
   // MCH1·MC 여러 개 고르기(2026-11-27 제이): 버튼을 누르면 위에 검색칸 + 체크 목록 · 검색을 바꿔도 고른 것은 그대로
   var IMS = { open: '', q: '', opts: {} };
@@ -4514,7 +4522,7 @@ var KIMS = (function () {
       imsBox('m1') + imsBox('mc') +
       '<span class="itamt"><span>매출</span><input type="number" id="itamin" inputmode="numeric" min="0" step="1" placeholder="이상" value="' + esc(IT.amin) + '" aria-label="매출 이상(만원)"><span>~</span><input type="number" id="itamax" inputmode="numeric" min="0" step="1" placeholder="이하" value="' + esc(IT.amax) + '" aria-label="매출 이하(만원)"><small>만원</small></span>' +
       '<div class="itchips" role="group" aria-label="매출 증감">' + IFLT.map(function (x) { return '<button type="button" data-iflt="' + x[0] + '" aria-pressed="' + (IT.flt === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
-      '<div class="itview" role="group" aria-label="보기 방식"><span class="itlb">보기</span>' + IVIEW.map(function (x) { return '<button type="button" data-iview="' + x[0] + '" aria-pressed="' + (IT.view === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="itview" role="group" aria-label="보기 방식"><span class="itlb">보기</span>' + IVIEW.map(function (x) { return '<button type="button" data-iview="' + x[0] + '" aria-pressed="' + (IT.pf !== 'cv' && IT.view === x[0]) + '"' + (IT.pf === 'cv' ? ' disabled title="수수료매입 구매처별은 구매처 › 상품으로 보여 줍니다"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="itcols" role="group" aria-label="보는 항목">' + ICOLS.map(function (x) { return '<button type="button" data-icol="' + x[0] + '" aria-pressed="' + (IT.col === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
   }
   // 상품 요약(2026-11-28 제이): 본문 위 카드 → 왼쪽 사이드바 카드로 옮김 · 순위 표시는 뺌 · 성장율·증감은 실적 오른쪽
@@ -4523,7 +4531,7 @@ var KIMS = (function () {
     var k = ST.k, rows = itemScope(c);
     var nmOf = function (id, sel) { var n = setN(sel); if (!n) return ''; var o = IMS.opts[id] || []; return n === 1 ? ((o.filter(function (x) { return sel[x[0]]; })[0] || [0, IMSL[id] + ' ' + Object.keys(sel)[0]])[1]) : IMSL[id] + ' ' + n + '개'; };
     var pl = Object.keys(IT.pgs);
-    var scl = [IT.pf !== 'all' ? (IT.pf === 'c' ? '수수료매입' : '직매입') : '', pl.length ? '구매그룹 ' + (pl.length > 2 ? pl.length + '개' : pl.map(pgName).join(' + ')) : '', nmOf('m1', IT.m1s), nmOf('mc', IT.mcs)].filter(function (x) { return x; });
+    var scl = [IT.pf !== 'all' ? (IT.pf === 'cv' ? '수수료매입 구매처별' : IT.pf === 'c' ? '수수료매입' : '직매입') : '', pl.length ? '구매그룹 ' + (pl.length > 2 ? pl.length + '개' : pl.map(pgName).join(' + ')) : '', nmOf('m1', IT.m1s), nmOf('mc', IT.mcs)].filter(function (x) { return x; });
     var tot = itemTotals(rows, k);
     var mr = iMr(tot.a, tot.g), mrl = iMr(tot.al, tot.gl), g = iGr(tot.a, tot.al);
     var rk = itemNavRank(me);
