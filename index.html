@@ -1990,6 +1990,7 @@ html:not([data-view=report]) body{background:#f4f5f7}
 #portal.calm .hcard,#portal.calm .hacard{animation:none;opacity:1}#portal.calm .hcard.rep{animation:none}
 @media (prefers-reduced-motion:reduce){#portal.calm .hcard.rep{animation:none}}
 
+
 .iwk{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 9px;border:1px solid var(--pl);border-radius:999px;background:#fff;font:inherit;font-size:11.5px;font-weight:600;color:#374151;cursor:pointer}#portal .iwk svg{width:13px;height:13px}.iwk[aria-pressed=true]{background:#111827;border-color:#111827;color:#fff}
 .iwk7{list-style:none;margin:10px 0 0;padding:0;display:grid}
 .iwk7 li{display:grid;grid-template-columns:66px 20px 30px minmax(0,1fr);align-items:center;gap:6px;padding:5px 0;border-top:1px solid #f0f1f3;font-size:12.5px}.iwk7 li:first-child{border-top:0}
@@ -6783,7 +6784,7 @@ var KIMS = (function () {
   //   날씨·미세먼지 = Open-Meteo(키 없음, 30분 보관) · 공휴일 = Nager.Date(해마다 1번) · 뉴스·시세 = Apps Script 'info'(1시간 보관)
   //   넓은 PC(1720px 이상)는 왼쪽(날씨·캘린더)·오른쪽(뉴스·시세) 기둥, 그보다 좁으면 메뉴 아래 카드 줄
   var WXLOC = { n: '성남 야탑', lat: 37.411, lon: 127.128 };
-  var INF = { wx: store('kims-wx'), hol: store('kims-hol'), srv: store('kims-info'), nt: 'biz', pc: '도매', busy: {} };
+  var INF = { wx: store('kims-wx'), hol: store('kims-hol'), srv: store('kims-info'), nt: 'price', pc: '도매', busy: {} };
   var WXBG = false;
   var FX = ['wx-sun', 'wx-part', 'wx-night', 'wx-cloud', 'wx-rain', 'wx-snow', 'wx-fog'];
   function wxKind(c) { // WMO 날씨 코드 → [이름, 그림, 배경]
@@ -6936,7 +6937,7 @@ var KIMS = (function () {
     }).join('') + '</ul>';
     return h + '</section>';
   }
-  var NTABS = [['biz', '유통업계'], ['price', '물가']]; // 2026-11-29 제이: 킴스·이랜드 탭 뺌
+  var NTABS = [['price', '물가'], ['biz', '유통업계']]; // 2026-11-29 제이: 물가 먼저 // 2026-11-29 제이: 킴스·이랜드 탭 뺌
   function ago(iso) {
     var m = (Date.now() - Date.parse(iso)) / 60e3; if (!(m >= 0)) return '';
     return m < 60 ? Math.max(1, Math.round(m)) + '분 전' : m < 1440 ? Math.round(m / 60) + '시간 전' : Math.round(m / 1440) + '일 전';
