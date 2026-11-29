@@ -1328,6 +1328,31 @@ tr.dim>*{opacity:.42}
 #main .sxi.lxi thead th[aria-sort=ascending] .sxs.on .sa::before{content:"▲"}
 #main .sxi.lxi thead th.d .sxs+.sxs{margin-left:14px}
 @media (hover:hover){#main .sxi.lxi thead .sxs:hover{color:var(--ac)}#main .sxi.lxi thead .sxs:hover .sa{opacity:1}}
+#main .sxi-chips .lxk i{display:inline-block;width:14px;height:8px;border-radius:2px;margin:0 4px 0 9px;vertical-align:0}
+#main .sxi-chips .lxk i:first-child{margin-left:5px}
+#main .sxi-chips .lxk i.m{background:#e3a008}#main .sxi-chips .lxk i.d{background:var(--bad)}#main .sxi-chips .lxk i.s{background:#8b5cf6}
+#main .sxi-chips .lxk{color:var(--fg)}
+@media (max-width:700px){body #main .sxi-chips:has(.lxk){flex-wrap:wrap;white-space:normal;row-gap:4px;column-gap:12px}body #main .sxi-chips:has(.lxk) span+span::before{content:none}}
+#main table.lct2{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;table-layout:fixed}
+#main table.lct2 th,#main table.lct2 td{padding:7px 5px;white-space:nowrap;text-align:right;border-bottom:1px solid var(--line)}
+#main table.lct2 th.nm,#main table.lct2 tbody th{text-align:left;width:104px;overflow:hidden;text-overflow:ellipsis;position:sticky;left:0;background:var(--panel);z-index:1}
+#main table.lct2 thead th{font-size:12px;font-weight:600;color:var(--muted);border-bottom:0}
+#main table.lct2 thead tr:last-child th{border-bottom:2px solid var(--line);padding-top:2px;font-weight:500}
+#main table.lct2 th.gh{text-align:center;color:var(--fg);font-size:13px;font-weight:700;padding-bottom:2px}
+#main table.lct2 th.gh small{font-size:11px;font-weight:500;color:var(--muted);margin-left:4px}
+#main table.lct2 .g1{border-left:1px solid var(--line);font-weight:700;color:var(--fg)}
+#main table.lct2 thead .g1{font-weight:500;color:var(--muted)}
+#main table.lct2 th.gh{border-left:1px solid var(--line)}
+#main table.lct2 .g2{color:var(--muted)}
+#main table.lct2 td.g3{font-size:12px;font-weight:600;color:var(--muted)}
+#main table.lct2 td.g3.dn{color:var(--bad)}
+#main table.lct2 td.g3.up{color:var(--good)}
+#main table.lct2 tr.tot>*{background:color-mix(in srgb,var(--fg) 6%,var(--panel));border-bottom:2px solid var(--fg)}
+#main table.lct2 tr.cd>*{background:color-mix(in srgb,var(--ac) 6%,var(--panel))}
+#main table.lct2 tr.tot th,#main table.lct2 tr.cd th{font-weight:700;color:var(--fg)}
+#main table.lct2 tr.pg th{padding-left:20px;font-weight:500;color:var(--fg)}
+#main table.lct2 tr.pg td.g1{font-weight:500}
+@media (min-width:1500px){#main table.lct2{font-size:14px}#main table.lct2 th.nm,#main table.lct2 tbody th{width:150px}}@media (max-width:1100px){#main table.lct2{min-width:980px}}#nav .nlogo-b{display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;text-align:left}#nav .nlogo-b:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
 #main .sxi.lxi .m,#main .sxi.lxi .x,#main .sxi.lxi .h{text-align:right;white-space:nowrap}#main .sxi.lxi thead th.m,#main .sxi.lxi thead th.x,#main .sxi.lxi thead th.h{text-align:right}#main .sxi.lxi td.m,#main .sxi.lxi td.x,#main .sxi.lxi td.h{color:var(--muted)}#main .sxi.lxi td.big{color:var(--fg);font-weight:700}#main .sxi.lxi td.d>b small{display:block;margin-top:1px;font-size:12px;font-weight:500;color:var(--muted)}@media (min-width:701px){#main .sxi.lxi td.d{width:30%}}@media (max-width:700px){#main .sxi.lxi td.d{grid-row:2}#main .sxi.lxi td.d>b small{display:block;margin:1px 0 0;font-size:12px}#main .sxi.lxi td.m{grid-column:2;grid-row:3}#main .sxi.lxi td.x{grid-column:3;grid-row:3}#main .sxi.lxi td.h{grid-column:4;grid-row:3}#main .sxi.lxi td.s{grid-column:2/5;grid-row:4}#main .sxi.lxi td.m,#main .sxi.lxi td.x,#main .sxi.lxi td.h,#main .sxi.lxi td.s{font-size:13px;text-align:left!important}#main .sxi.lxi td.m::before,#main .sxi.lxi td.x::before,#main .sxi.lxi td.h::before,#main .sxi.lxi td.s::before{content:attr(data-l) " ";font-size:12px;color:var(--muted);font-weight:400}}
 @media (max-width:600px){.sdc .dcw[data-kind=lmon] text.mv{display:block}.lct th:nth-child(7),.lct td:nth-child(7){display:none}}
 .st tbody tr.tot th,.st tbody tr.tot td{font-weight:700;background:color-mix(in srgb,var(--fg) 6%,var(--panel));border-bottom:1.5px solid var(--fg)}
@@ -4138,25 +4163,45 @@ var KIMS = (function () {
   }
   // ── 손실 상세 표(CD·구매그룹) ──
   function lCdTable(k, plants, t, who) {
+    // 2026-11-29 제이 2차: 항목마다 금년 · 전년 · 증감 세 칸(2단 머리글). 금년 굵게, 전년 회색, 증감 색(손실 늘면 빨강·줄면 초록 / 매출은 반대)
     var tot = lAgg(k, plants, lCodes(t)); if (!tot) return NOT_YET('손실');
     var cats = t === 'store' ? D.storeCats : D.storeCats.filter(function (c) { return c[0] === t; });
+    var num = function (v) { return v == null ? '-' : Math.abs(v) < 5e4 ? '0.0' : man(v); };
+    var rt = function (v) { return v == null || !isFinite(v) ? '-' : f2(v); };
+    var dAmt = function (v, L) { // 손실 금액 증감(백만)
+      if (v == null || L == null || (!L && !v)) return '<td class="g3">-</td>';
+      var d = v - L; if (Math.abs(d) < 5e4) return '<td class="g3">0.0</td>';
+      return '<td class="g3 ' + (d > 0 ? 'dn' : 'up') + '">' + (d > 0 ? '+' : '−') + man(Math.abs(d)) + '</td>';
+    };
+    var dRate = function (v, L) {
+      if (v == null || L == null || !isFinite(v) || !isFinite(L)) return '<td class="g3">-</td>';
+      var d = v - L; if (Math.abs(d) < 0.005) return '<td class="g3">0.00</td>';
+      return '<td class="g3 ' + (d > 0 ? 'dn' : 'up') + '">' + (d > 0 ? '+' : '−') + Math.abs(d).toFixed(2) + '</td>';
+    };
+    var dSale = function (v, L) {
+      if (v == null || !L) return '<td class="g3">-</td>';
+      var g = (v / L - 1) * 100; if (Math.abs(g) < 0.05) return '<td class="g3">0.0</td>';
+      return '<td class="g3 ' + (g > 0 ? 'up' : 'dn') + '">' + (g > 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '</td>';
+    };
+    var grp = function (v, L, dd) { return '<td class="g1">' + v + '</td><td class="g2">' + L + '</td>' + dd; };
     var row = function (name, y, lvl) {
       if (!y) return '';
-      // 2026-11-29 제이: 값 아래 작은 줄에 전년 대비 증감(손실 줄면 초록, 늘면 빨강)
-      var gp = function (v, L) {
-        if (v == null || L == null || (!L && !v)) return '<small class="lcg">-</small>';
-        var d = v - L; if (Math.abs(d) < 5e4) return '<small class="lcg">±0.0</small>'; // 0.05백만 미만 = 변동 없음(색 없음)
-        return '<small class="lcg ' + (d > 0 ? 'dn' : 'up') + '">' + (d > 0 ? '+' : '−') + man(Math.abs(d)) + '</small>';
-      };
-      return '<tr class="' + lvl + '"><th>' + esc(name) + '</th><td>' + man(y.l) + gp(y.l, y.lL) + '</td><td class="lcr">' + lR(y.r) + '<span class="ly"> / ' + lR(y.rL) + '</span><small class="lcg ' + lPpCls(y.rD) + '">' + pp2(y.rD) + '</small></td><td>' + man(y.md) + gp(y.md, y.mdL) + '</td><td>' + man(y.ds) + gp(y.ds, y.dsL) + '</td><td>' + man(y.sh) + gp(y.sh, y.shL) + '</td><td class="ly">' + man(y.n) + '</td></tr>';
+      return '<tr class="' + lvl + '"><th>' + esc(name) + '</th>' +
+        grp(num(y.l), num(y.lL), dAmt(y.l, y.lL)) + grp(rt(y.r), rt(y.rL), dRate(y.r, y.rL)) +
+        grp(num(y.md), num(y.mdL), dAmt(y.md, y.mdL)) + grp(num(y.ds), num(y.dsL), dAmt(y.ds, y.dsL)) + grp(num(y.sh), num(y.shL), dAmt(y.sh, y.shL)) +
+        grp(num(y.n), num(y.nL), dSale(y.n, y.nL)) + '</tr>';
     };
     var body = row(who + (t === 'store' ? ' 합계' : ' ' + ((cats[0] || [])[1] || '') + ' 합계'), tot, 'tot') + cats.map(function (c) {
       var y = lAgg(k, plants, catCodes(c[0])); if (!y) return '';
       var pgs = c[2].map(function (g) { return [g[1], lAgg(k, plants, [g[0]])]; }).filter(function (x) { return x[1]; });
       return (t === 'store' ? row(c[1], y, 'cd') : '') + (pgs.length > 1 || t !== 'store' ? pgs.map(function (x) { return row(x[0], x[1], 'pg'); }).join('') : '');
     }).join('');
-    return '<p class="note">금액 단위 백만원 · ' + PNAME[k] + (lRngTxt(k) ? ' ' + lRngTxt(k) : '') + ' · 작은 줄 = 전년 대비 증감(손실 늘면 빨강, 줄면 초록) · 손실율 = 금년 / 전년 · 매출 = 정판율 마트 실매출(손실율 분모)</p><div class="hx"><table class="st sct lct"><thead><tr><th>' + (t === 'store' ? 'CD · 구매그룹' : '구매그룹') + '</th><th>손실액<small>증감</small></th><th>손실율 / 전년<small>증감</small></th><th>마크다운<small>증감</small></th><th>폐기<small>증감</small></th><th>재고차이<small>증감</small></th><th>매출</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+    var G = [['손실액', '백만원'], ['손실율', '%'], ['마크다운', '백만원'], ['폐기', '백만원'], ['재고차이', '백만원'], ['매출', '백만원']];
+    var h1 = G.map(function (g) { return '<th colspan="3" class="gh">' + g[0] + '<small>' + g[1] + '</small></th>'; }).join('');
+    var h2 = G.map(function (g, i) { return '<th class="g1">금년</th><th class="g2">전년</th><th class="g3">' + (i === 1 ? '증감 %p' : i === 5 ? '증감 %' : '증감') + '</th>'; }).join('');
+    return '<p class="note">' + PNAME[k] + (lRngTxt(k) ? ' ' + lRngTxt(k) : '') + ' · 증감 = 금년 − 전년(손실은 늘면 빨강·줄면 초록, 매출은 늘면 초록) · 매출 = 정판율 마트 실매출(손실율 분모)</p><div class="hx lctw"><table class="st lct2"><thead><tr><th rowspan="2" class="nm">' + (t === 'store' ? 'CD · 구매그룹' : '구매그룹') + '</th>' + h1 + '</tr><tr>' + h2 + '</tr></thead><tbody>' + body + '</tbody></table></div>';
   }
+
   // ── 전점: 점포별 손실 순위(항목 버튼) ──
   var LRANK = [
     ['손실율', '손실율 높은 순', function (y) { return y.r; }, function (y) { return lR(y.r); }, true],
@@ -4171,9 +4216,11 @@ var KIMS = (function () {
       if (rows.length < 3) return [g[0], NOT_YET('손실')];
       rows.sort(function (a, b) { return g[4] ? g[2](b[1]) - g[2](a[1]) : g[2](a[1]) - g[2](b[1]); });
       var ab = rows.map(function (x) { return Math.abs(g[2](x[1])); }).sort(function (a, b) { return a - b; }), mx = ab[Math.floor(ab.length * 0.9)] || ab[ab.length - 1] || 1;
-      return [g[0], '<p class="note">' + g[1] + ' · ' + PNAME[k] + ' · 막대를 누르면 그 점포로 이동</p><ol class="grk" style="--rows:' + Math.ceil(rows.length / 2) + '">' + rows.map(function (x, i) {
+      return [g[0], '<p class="note">' + g[1] + ' · ' + PNAME[k] + ' · 막대를 누르면 그 점포로 이동</p>' + (gi !== 2 ? '<p class="sxi-chips gtl"><span><i class="t1"></i>좋음(손실 적은 1/3)</span><span><i class="t2"></i>중간</span><span><i class="t3"></i>나쁨(손실 많은 1/3)</span></p>' : '') + '<ol class="grk" style="--rows:' + Math.ceil(rows.length / 2) + '">' + rows.map(function (x, i) {
         var v = g[2](x[1]), w = Math.min(1, Math.abs(v) / mx) * 50, neg = v < 0, bad = gi === 2 ? v > 0 : false;
-        return '<li class="pick" data-s="' + x[0] + '" tabindex="0"><span class="gi">' + (i + 1) + '</span><span class="gn">' + esc(NAME[x[0]]) + '<small>' + GNAME[GRP[x[0]]] + '</small></span><span class="gtk"><i class="' + (neg ? 'n' : 'p') + ' sk' + (bad ? ' hi' : '') + '" style="width:' + w.toFixed(1) + '%"></i></span><b' + (bad ? ' class="dn"' : neg && gi === 2 ? ' class="up"' : '') + '>' + g[3](x[1]) + '</b></li>';
+        // 2026-11-29 제이: 손실율 증감 탭 빼고, 손실 많은 순으로 3등분 → 많은 1/3 빨강 · 중간 노랑 · 적은 1/3 초록
+        var tc = gi !== 2 ? ' t' + (3 - Math.floor(i * 3 / rows.length)) : '';
+        return '<li class="pick" data-s="' + x[0] + '" tabindex="0"><span class="gi">' + (i + 1) + '</span><span class="gn">' + esc(NAME[x[0]]) + '<small>' + GNAME[GRP[x[0]]] + '</small></span><span class="gtk"><i class="' + (neg ? 'n' : 'p') + ' sk' + (bad ? ' hi' : '') + tc + '" style="width:' + w.toFixed(1) + '%"></i></span><b' + (bad ? ' class="dn"' : neg && gi === 2 ? ' class="up"' : '') + '>' + g[3](x[1]) + '</b></li>';
       }).join('') + '</ol>'];
     }));
   }
@@ -4224,7 +4271,7 @@ var KIMS = (function () {
     var filt = lItemFilter(t, cd, by, pgSel);
     var pgRow = '';
     var vbtn = '<div class="lxv" role="group" aria-label="보기 단위">' + LXVIEW.map(function (v) { var off = v[0] !== 'item' && !gb; return '<button type="button" class="lxv-b' + (v[0] === vw ? ' on' : '') + '" data-v="' + v[0] + '"' + (off ? ' disabled title="데이터 준비 중"' : '') + '>' + v[1] + '</button>'; }).join('') + '</div>';
-    var head = '<p class="sxi-chips"><span><i class="dsh" aria-hidden="true"></i>점선 = ' + esc(gnm) + ' 그룹 같은 ' + unitN + ' 손실율</span><span>단위<em> · 금액</em> 만원 · ' + PNAME[k] + (lRngTxt(k) ? ' ' + lRngTxt(k) : '') + '</span></p>';
+    var head = '<p class="sxi-chips"><span class="lxk">막대 색 <i class="m"></i>마크다운<i class="d"></i>폐기<i class="s"></i>재고차이로스</span><span><i class="dsh" aria-hidden="true"></i>점선 = ' + esc(gnm) + ' 그룹 같은 ' + unitN + ' 손실율</span><span>단위<em> · 금액</em> 만원 · ' + PNAME[k] + (lRngTxt(k) ? ' ' + lRngTxt(k) : '') + '</span></p>';
     // 행 = {k 키, nm 이름, sub 설명, md, ds, sh, n, gl, gn}
     var list = [];
     if (vw === 'item') {
@@ -4857,7 +4904,7 @@ var KIMS = (function () {
     var LG = typeof window !== 'undefined' && window.KIMS_LOGO, logo = LG ? '<img class="nlogo" src="' + LG + '" alt="킴스클럽">' : '<b class="nlogo txt">KIM\'S CLUB</b>';
     var meName = me ? esc(NAME[me]) : '킴스클럽 전점';
     var meSub = ST.v === 'stats' ? '접속 현황' : me ? gLabel(GNAME[GRP[me]]) + ' 그룹' : MODE === 'item' ? '점포 선택' : '전점 요약';
-    var out = '<div class="ncard nhead">' + logo +
+    var out = '<div class="ncard nhead"><button type="button" class="nlogo-b" data-go="top" title="전점 첫 화면으로" aria-label="킴스클럽 전점 첫 화면으로">' + logo + '</button>' +
       '<div class="nme"><span class="nav-av" aria-hidden="true">' + (me ? esc(cleanName(NAME[me]).charAt(0)) : '전') + '</span>' +
       '<span class="nmt"><b>' + meName + (ST.t !== 'store' && curTab ? ' · ' + curTab : '') + '</b><small>' + meSub + '</small></span>' +
       '<button type="button" class="nsw" data-go="pick" aria-label="점포 바꾸기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button></div>' +
@@ -5671,6 +5718,23 @@ var KIMS = (function () {
       if (wasStats) { chg(); render(true); } else keepRender(chg);
     });
     doc.addEventListener('click', function (e) { if (!spop.hidden && !spop.contains(e.target)) closeSpop(); });
+    // 키보드(2026-11-29 제이): ←/→ = 아래 막대의 점포·CD 탭 이전/다음, ↑/↓ = 점포 이전/다음(전점 → 그룹 순서). 입력창·메뉴가 열려 있으면 안 함
+    doc.addEventListener('keydown', function (e) {
+      var k = e.key; if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown') return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || (t.closest && t.closest('[role=menu],.sxf-m,.ims,.kpop')))) return;
+      if (!spop.hidden || doc.body.classList.contains('dr-open') || doc.body.classList.contains('nav-open') || doc.querySelector('#main details[open]')) return;
+      if (k === 'ArrowLeft' || k === 'ArrowRight') {
+        var bs = [].filter.call(doc.querySelectorAll('#catbar button'), function (b) { return b.offsetParent !== null && !b.disabled; }); if (bs.length < 2) return;
+        var i = bs.map(function (b) { return b.getAttribute('aria-pressed'); }).indexOf('true'), j = i < 0 ? 0 : (i + (k === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
+        e.preventDefault(); bs[j].click(); return;
+      }
+      var list = (MODE === 'item' ? [] : ['all']).concat([].concat.apply([], D.groups.filter(function (g) { return g[0] !== D.closed; }).map(function (g) { return g[2]; })));
+      var cur = list.indexOf(ST.s), nx = list[cur < 0 ? 0 : (cur + (k === 'ArrowDown' ? 1 : -1) + list.length) % list.length]; if (!nx || nx === ST.s) return;
+      e.preventDefault();
+      var chg = function () { ST.s = nx; ST.v = 'report'; if (nx === 'all' && ALL_TABS.indexOf(ST.t) < 0) ST.t = 'store'; };
+      if (ST.v !== 'report') { chg(); render(true); } else keepRender(chg);
+    });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !spop.hidden) { closeSpop(); ttlBtn.focus({ preventScroll: true }); } });
     window.addEventListener('resize', closeSpop);
     // 휴대폰: 아래로 내리면 오른쪽 아래에 '맨 위로' 버튼
@@ -5844,6 +5908,7 @@ var KIMS = (function () {
       }
       if (b.dataset.store && b.closest('.sdd')) NAVDD = ''; // 고르면 닫힘
       if (b.dataset.go === 'pick') { e.stopPropagation(); if (spop.hidden) openSpop(b); else closeSpop(); return; }
+      if (b.dataset.go === 'top') { closeNav(); swapPage(function () { MODE = 'sales'; ST.s = 'all'; ST.t = 'store'; ST.v = 'report'; render(true); }); return; } // 로고 = 전점 첫 화면(2026-11-29 제이)
       if (b.dataset.go === 'home') { closeNav(); if (WEB && WEB.home) WEB.home(); return; }
       if (b.dataset.go === 'stats') { ST.v = 'stats'; closeNav(); render(true); return; }
       if (b.dataset.go === 'mode') { closeNav(); swapPage(function () { MODE = b.dataset.m || (MODE === 'stock' ? 'sales' : 'stock'); if (MODE === 'loss' && !lossOk()) MODE = 'sales'; ST.v = 'report'; itemEnter(); render(true); }); return; }
