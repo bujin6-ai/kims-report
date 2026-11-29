@@ -1197,7 +1197,7 @@ tr.dim>*{opacity:.42}
 /* 상품 목록(2026-11-28 제이 2차): 제목+검색+버튼 / 구매그룹 체크박스 / 조건+보기 3줄 · PC 는 위쪽 완전 고정, 표만 안에서 스크롤(--itwh = JS 가 잰 높이) */
 #main .ithd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px}#main .ithd .ith3{margin:0;flex:none}
 #main .itctl{display:flex;flex-direction:column;gap:10px;padding:0 0 12px}
-@media (min-width:701px){#main .itw{display:block;max-height:var(--itwh,none);overflow:auto;overscroll-behavior:contain;border-bottom:0;border-radius:12px 12px 0 0}#main .itw.itend .itbl{margin-bottom:76px}#main #sec-ilist{min-width:0;max-width:100%}#main .itbl{table-layout:fixed;min-width:1292px}#main .itbl col.wn{width:300px}#main .itbl col.w1{width:92px}#main .itbl col.w2{width:104px}#main .itbl col.w3{width:84px}#main .itbl col.w4{width:98px}#main .itbl col.w5{width:116px}#main .itbl td.ge{padding-right:26px}#main .itbl th.ge.srt button{padding-right:26px}#main .itbl tbody th{max-width:none;overflow:hidden}#main .itw{max-width:100%}#main:has(#sec-ilist #itbox){padding-bottom:0}#main #sec-ilist:has(#itbox){padding-bottom:0;margin-bottom:0;border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}}
+@media (min-width:701px){#main .itw{display:block;max-height:var(--itwh,none);overflow:auto;overscroll-behavior:contain;border-bottom:0;border-radius:12px 12px 0 0}#main .itw.itend .itbl{margin-bottom:76px}#main #sec-ilist{min-width:0;max-width:100%}#main .itbl{table-layout:fixed;min-width:1396px}#main .itbl col.wn{width:300px}#main .itbl col.w1{width:92px}#main .itbl col.w2{width:104px}#main .itbl col.w3{width:84px}#main .itbl col.w4{width:98px}#main .itbl col.w5{width:116px}#main .itbl td.ge{padding-right:26px}#main .itbl th.ge.srt button{padding-right:26px}#main .itbl tbody th{max-width:none;overflow:hidden}#main .itw{max-width:100%}#main:has(#sec-ilist #itbox){padding-bottom:0}#main #sec-ilist:has(#itbox){padding-bottom:0;margin-bottom:0;border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}}
 #main .itr1b{display:flex;align-items:center;gap:6px;margin-left:auto}
 #main .itexp{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
 #main .itrst{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px 0 11px;border:1px solid var(--ac);border-radius:8px;background:var(--ac-soft);color:var(--ac);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -1989,37 +1989,6 @@ html:not([data-view=report]) body{background:#f4f5f7}
 /* 메뉴 화면을 같은 화면 안에서 다시 그릴 때(공지·반영일 새로 받음 등)는 카드가 사라졌다 나타나지 않게(2026-11-24 깜빡임) — 매출 리포트 카드 떠오르기는 유지 */
 #portal.calm .hcard,#portal.calm .hacard{animation:none;opacity:1}#portal.calm .hcard.rep{animation:none}
 @media (prefers-reduced-motion:reduce){#portal.calm .hcard.rep{animation:none}}
-
-
-.iwk{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 9px;border:1px solid var(--pl);border-radius:999px;background:#fff;font:inherit;font-size:11.5px;font-weight:600;color:#374151;cursor:pointer}#portal .iwk svg{width:13px;height:13px}.iwk[aria-pressed=true]{background:#111827;border-color:#111827;color:#fff}
-.iwk7{list-style:none;margin:10px 0 0;padding:0;display:grid}
-.iwk7 li{display:grid;grid-template-columns:66px 20px 30px minmax(0,1fr);align-items:center;gap:6px;padding:5px 0;border-top:1px solid #f0f1f3;font-size:12.5px}.iwk7 li:first-child{border-top:0}
-#portal .iwk7 svg{width:18px;height:18px}.iwkd{display:flex;align-items:baseline;gap:5px;white-space:nowrap}.iwkd b{font-weight:700}.iwkd small{font-size:11px;color:var(--pm)}.iwk7 li.sun .iwkd b{color:var(--pr)}.iwk7 li.sat .iwkd b{color:#2563eb}
-.iwkp{font-size:11.5px;color:#60a5fa;font-weight:600;text-align:right}.iwkp.hi{color:#2563eb}
-.iwkt{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.iwkt em{font-style:normal;color:#2563eb;text-align:right}.iwkt b{color:var(--pr);font-weight:700}
-.iwkt i{position:relative;height:5px;border-radius:3px;background:#eef0f3}.iwkt u{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#60a5fa,#f59e0b)}
-/* 2026-11-29 제이 2차: 매출 리포트 카드 — 제목·그래프를 아이콘과 반영일 사이 세로 가운데로 */
-.hcard.rep .hdate{margin-top:auto}
-/* 재고 데이터 카드: 제목은 아이콘 아래, 농산·수산·축산·공산 재고일수는 카드 아래쪽 */
-.hcard.stk .hct{margin-top:10px}
-.hsd{display:grid;gap:8px;width:100%;margin-top:auto;padding-top:12px}.hsdh{display:flex;justify-content:space-between;gap:8px}.hsdh small{color:var(--pm);font-size:12px}.hsdh small+small{font-size:11px;color:#9ca3af}
-.hsdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.hsdc{display:grid;gap:1px;padding:9px 8px 9px 10px;border-radius:12px;background:var(--qbw);min-width:0}
-.hsdc small{font-size:12px;font-weight:600;color:var(--qb)}.hsdc b{white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--pt)}.hsdc b i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--pm);margin-left:2px}
-.hsdc em{font-style:normal;font-size:11px;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsdc em.up{color:#dc2626}.hsdc em.dn{color:#2563eb}
-@media (max-width:480px){.hsdg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* 관리자 전용: 일정 등록 추가로 5칸 */
-@media (min-width:768px){.hagrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-/* 유통 캘린더 일정 목록(관리자) */
-.elist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.elist>li{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 16px;background:var(--ps);border:1px solid var(--pl);border-radius:14px}
-.elist>li.past{opacity:.55}.elist time{display:grid;font-weight:700;font-size:14px}.elist time small{font-weight:500;font-size:11px;color:var(--pm)}
-.elist>li>span:not(.prow){display:grid;gap:2px;min-width:0}.elist b{font-size:14.5px}.elist span small{color:var(--pm);font-size:12.5px}
-.elist em{font-style:normal;font-weight:800;font-size:13px;color:var(--pr)}.elist .prow{margin:0;gap:6px}
-@media (max-width:640px){.elist>li{grid-template-columns:72px minmax(0,1fr) auto}.elist .prow{grid-column:1/-1;justify-content:flex-end}}
-.hntt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.hnt .nbad{flex:none}.hns{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;margin-left:6px;padding-left:10px;border-left:1px solid var(--pl);color:var(--pm);font-size:13px}
-.h7h{justify-content:flex-end}.h7h small{font-weight:600}
-.ievl li.u b::after{content:'등록';margin-left:6px;padding:0 5px;border-radius:999px;font-size:10px;font-weight:700;color:var(--qb);background:var(--qbw);vertical-align:1px}
 /* ── 오늘의 정보(2026-11-29 제이): 날씨·유통 캘린더·유통 뉴스·농축산물 시세 ── */
 .hwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .hcol{display:contents}
@@ -2108,6 +2077,35 @@ html:not([data-view=report]) body{background:#f4f5f7}
 .hchip.hq{font:inherit;font-size:12.5px;font-weight:700;color:var(--qb);border-color:var(--qb);background:#fff;cursor:pointer}#portal .hchip.hq svg{width:15px;height:15px}
 .hchip.hqs{color:var(--pm);text-decoration:none}.hqn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--pr);color:#fff;font-size:11px}
 @media (hover:hover){.hchip.hq:hover{background:var(--qbw)}.hchip.hqs:hover{color:var(--pt);border-color:#9ca3af}}
+/* 2026-11-29 제이 2차: 매출 리포트 카드 — 제목·그래프를 아이콘과 반영일 사이 세로 가운데로 */
+.hcard.rep .hdate{margin-top:auto}
+/* 재고 데이터 카드: 제목은 아이콘 아래, 농산·수산·축산·공산 재고일수는 카드 아래쪽 */
+.hcard.stk .hct{margin-top:10px}
+.hsd{display:grid;gap:8px;width:100%;margin-top:auto;padding-top:12px}.hsdh{display:flex;justify-content:space-between;gap:8px}.hsdh small{color:var(--pm);font-size:12px}.hsdh small+small{font-size:11px;color:#9ca3af}
+.hsdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hsdc{display:grid;gap:1px;padding:9px 8px 9px 10px;border-radius:12px;background:var(--qbw);min-width:0}
+.hsdc small{font-size:12px;font-weight:600;color:var(--qb)}.hsdc b{white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--pt)}.hsdc b i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--pm);margin-left:2px}
+.hsdc em{font-style:normal;font-size:11px;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsdc em.up{color:#dc2626}.hsdc em.dn{color:#2563eb}
+@media (max-width:480px){.hsdg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 관리자 전용: 일정 등록 추가로 5칸 */
+@media (min-width:768px){.hagrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* 유통 캘린더 일정 목록(관리자) */
+.elist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.elist>li{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 16px;background:var(--ps);border:1px solid var(--pl);border-radius:14px}
+.elist>li.past{opacity:.55}.elist time{display:grid;font-weight:700;font-size:14px}.elist time small{font-weight:500;font-size:11px;color:var(--pm)}
+.elist>li>span:not(.prow){display:grid;gap:2px;min-width:0}.elist b{font-size:14.5px}.elist span small{color:var(--pm);font-size:12.5px}
+.elist em{font-style:normal;font-weight:800;font-size:13px;color:var(--pr)}.elist .prow{margin:0;gap:6px}
+@media (max-width:640px){.elist>li{grid-template-columns:72px minmax(0,1fr) auto}.elist .prow{grid-column:1/-1;justify-content:flex-end}}
+.hntt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.hnt .nbad{flex:none}.hns{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;margin-left:6px;padding-left:10px;border-left:1px solid var(--pl);color:var(--pm);font-size:13px}
+.h7h{justify-content:flex-end}.h7h small{font-weight:600}
+.iwk{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 9px;border:1px solid var(--pl);border-radius:999px;background:#fff;font:inherit;font-size:11.5px;font-weight:600;color:#374151;cursor:pointer}#portal .iwk svg{width:13px;height:13px}.iwk[aria-pressed=true]{background:#111827;border-color:#111827;color:#fff}
+.iwk7{list-style:none;margin:10px 0 0;padding:0;display:grid}
+.iwk7 li{display:grid;grid-template-columns:66px 20px 30px minmax(0,1fr);align-items:center;gap:6px;padding:5px 0;border-top:1px solid #f0f1f3;font-size:12.5px}.iwk7 li:first-child{border-top:0}
+#portal .iwk7 svg{width:18px;height:18px}.iwkd{display:flex;align-items:baseline;gap:5px;white-space:nowrap}.iwkd b{font-weight:700}.iwkd small{font-size:11px;color:var(--pm)}.iwk7 li.sun .iwkd b{color:var(--pr)}.iwk7 li.sat .iwkd b{color:#2563eb}
+.iwkp{font-size:11.5px;color:#60a5fa;font-weight:600;text-align:right}.iwkp.hi{color:#2563eb}
+.iwkt{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.iwkt em{font-style:normal;color:#2563eb;text-align:right}.iwkt b{color:var(--pr);font-weight:700}
+.iwkt i{position:relative;height:5px;border-radius:3px;background:#eef0f3}.iwkt u{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#60a5fa,#f59e0b)}
+.ievl li.u b::after{content:'등록';margin-left:6px;padding:0 5px;border-radius:999px;font-size:10px;font-weight:700;color:var(--qb);background:var(--qbw);vertical-align:1px}
 </style></head><body><div class="app">
 <header class="hdr">
 <button type="button" class="ib menu" id="menuBtn" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -4568,6 +4566,7 @@ var KIMS = (function () {
       if (!r || r.none || !r.data) { ITC[p] = { st: 'none', local: r && r.local }; }
       else {
         var d = r.data, cat = {};
+        if (d.gr) d.rows.forEach(function (x, i) { if (d.gr[i]) x.gr = d.gr[i]; }); // 그룹 성장율용 같은 그룹 다른 점포 매출 합(2026-11-29)
         d.rows.forEach(function (x) { if (!(x[3] in cat)) cat[x[3]] = pgCat(x[3]); });
         ITC[p] = { st: 'ok', d: d, cat: cat, hasPf: d.rows.some(function (x) { return x[IPF]; }), hasVd: !!(d.vd && d.vd.length) }; // 사입형태가 있는 데이터(v3)만 매입 필터를 보임
       }
@@ -4576,7 +4575,9 @@ var KIMS = (function () {
     });
   }
   // 상품 하나의 기간 값: [매출 금년, 전년, 수량 금년, 전년, 매출총이익 금년, 전년]
-  var iv = function (r, k) { var o = IOFF[k]; return r.slice(o, o + 6); };
+  var IGO = { M: 0, W: 2, D: 4 };
+  // [매출 금년, 전년, 수량 금년, 전년, 매출총이익 금년, 전년, 그룹 매출 금년, 전년]
+  var iv = function (r, k) { var o = IOFF[k], x = r.slice(o, o + 6), g = r.gr; x.push(g ? g[IGO[k]] : 0, g ? g[IGO[k] + 1] : 0); return x; };
   var iGr = function (t, l) { return l > 0 ? t / l - 1 : null; };
   var iMr = function (a, g) { return a > 0 ? g / a : null; };
   var manw = function (v) { return v == null ? '-' : Math.round(v / 10000).toLocaleString('ko-KR'); }; // 만원(2026-11-27 제이: 천원 → 만원)
@@ -4620,6 +4621,7 @@ var KIMS = (function () {
       case 'aL': return v[1];
       case 'aD': return v[0] - v[1];
       case 'g': return iGr(v[0], v[1]);
+      case 'gg': return iGr(v[6], v[7]);
       case 'q': return v[2];
       case 'qg': return iGr(v[2], v[3]);
       case 'qL': return v[3];
@@ -4651,23 +4653,24 @@ var KIMS = (function () {
     return out;
   }
   function itemTotals(rows, k) {
-    var s = [0, 0, 0, 0, 0, 0], sa = 0, sq = 0;
-    rows.forEach(function (r) { var v = iv(r, k); for (var i = 0; i < 6; i++) s[i] += v[i]; sa += r[ISA]; sq += r[ISA + 1]; });
-    return { a: s[0], al: s[1], q: s[2], ql: s[3], g: s[4], gl: s[5], sa: sa, sq: sq };
+    var s = [0, 0, 0, 0, 0, 0, 0, 0], sa = 0, sq = 0;
+    rows.forEach(function (r) { var v = iv(r, k); for (var i = 0; i < 8; i++) s[i] += v[i]; sa += r[ISA]; sq += r[ISA + 1]; });
+    return { a: s[0], al: s[1], q: s[2], ql: s[3], g: s[4], gl: s[5], ga: s[6], gal: s[7], sa: sa, sq: sq };
   }
   // 휴대폰에서 보는 항목(한 번에 한 묶음)
   // 칸 너비 고정(2026-11-28 제이): 월간·주간·전일을 바꿔도 칸 줄이 움직이지 않게 — 너비는 CSS(col.w*)에서, PC 만
-  var ICOLG = '<colgroup><col class="wn"><col class="cs w1"><col class="cs w1"><col class="cs w1"><col class="cs w2"><col class="cm w3"><col class="cm w3"><col class="cm w2"><col class="cq w4"><col class="cq w4"><col class="cq w2"><col class="ck w5"></colgroup>';
+  var ICOLG = '<colgroup><col class="wn"><col class="cs w1"><col class="cs w1"><col class="cs w1"><col class="cs w2"><col class="cs w2"><col class="cm w3"><col class="cm w3"><col class="cm w2"><col class="cq w4"><col class="cq w4"><col class="cq w2"><col class="ck w5"></colgroup>';
   var ICOLS = [['s', '매출'], ['m', '매총율'], ['q', '판매수량'], ['k', '재고']];
   // MC 정보: [MC 이름, MCH1, MC 코드] (v1 데이터는 이름 문자열만)
   var mcOf = function (d, i) { var m = d.mc[i]; return typeof m === 'string' ? [m, '', ''] : m || ['', '', '']; };
-  var tv = function (t) { return [t.a, t.al, t.q, t.ql, t.g, t.gl]; };
+  var tv = function (t) { return [t.a, t.al, t.q, t.ql, t.g, t.gl, t.ga, t.gal]; };
   // 묶음(구매그룹·MCH1·MC) 줄 정렬 값 — 상품 정렬과 같은 기준을 합계에 적용
   function aggVal(t) {
     switch (IT.sort) {
       case 'aL': return t.al;
       case 'aD': return t.a - t.al;
       case 'g': return iGr(t.a, t.al);
+      case 'gg': return iGr(t.ga, t.gal);
       case 'q': return t.q;
       case 'qg': return iGr(t.q, t.ql);
       case 'qL': return t.ql;
@@ -4704,18 +4707,20 @@ var KIMS = (function () {
     var k = ST.k, rows = itemRows(c, k), tot = itemTotals(rows, k), d = c.d, lv = itemLv(), auto = !!IT.q.replace(/\s/g, '') && IT.qf === 'nm'; // 상품명 검색만 묶음을 모두 펼침
     var gcls = function (v) { return v == null ? '' : v >= 0 ? 'up' : 'dn'; };
     // 증감액(2026-11-29 제이): 금년 − 전년(만원) — MC 증감 카드(금액 순)와 같은 기준으로 볼 수 있게
+    // 그룹 성장율(2026-11-29 제이): 같은 그룹 다른 영업 점포들의 같은 상품 매출 합 전년비
+    var iGg = function (a, b) { var gg = iGr(a, b); return '<td class="cs ge gg ' + (gg == null ? '' : gcls(gg)) + '">' + (b > 0 ? pct(gg) : a > 0 ? '신규' : '-') + '</td>'; };
     var iDiff = function (a, b) { if (!a && !b) return '<td class="cs ge">-</td>'; var d = (a || 0) - (b || 0), m = Math.round(d / 10000); return '<td class="cs ge ' + (m ? gcls(d) : '') + '">' + (m ? (m > 0 ? '+' : '−') + Math.abs(m).toLocaleString('ko-KR') : '0') + '</td>'; };
     // 칸 순서(2026-11-28 제이): 매출 만원(금년·전년·성장율) | 매총율(금년·전년·증감) | 판매수량(금년·전년·증감) | 전일 마감 재고수량
     var line = function (nm, sub, v, sq, attr, cl) {
       var g = iGr(v[0], v[1]), mr = iMr(v[0], v[4]), mrl = iMr(v[1], v[5]), qg = iGr(v[2], v[3]);
       return '<tr' + (attr || '') + (cl ? ' class="' + cl + '"' : '') + '><th scope="row"><b>' + nm + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</th>' +
-        '<td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs ge ' + gcls(g) + '">' + (v[1] > 0 ? pct(g) : v[0] ? '신규' : '-') + '</td>' +
+        '<td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs ge ' + gcls(g) + '">' + (v[1] > 0 ? pct(g) : v[0] ? '신규' : '-') + '</td>' + iGg(v[6], v[7]) +
         (MRAMT ? '<td class="cm mrc">' + (v[4] ? manw(v[4]) : '-') + '</td><td class="cm ly mrc">' + (v[5] ? manw(v[5]) : '-') + '</td><td class="cm ge mrc ' + gcls(iGr(v[4], v[5])) + '">' + (v[5] > 0 ? pct(iGr(v[4], v[5])) : v[4] > 0 ? '신규' : '-') + '</td>'
         : '<td class="cm mrc">' + (mr == null ? '-' : f1(mr * 100) + '%') + '</td><td class="cm ly mrc">' + (mrl == null ? '-' : f1(mrl * 100) + '%') + '</td><td class="cm ge mrc ' + (mr == null || mrl == null ? '' : gcls(mr - mrl)) + '">' + (mr == null || mrl == null ? '-' : sPp((mr - mrl) * 100)) + '</td>') +
         '<td class="cq">' + qn(v[2]) + '</td><td class="cq ly">' + qn(v[3]) + '</td><td class="cq ge ' + gcls(qg) + '">' + (v[3] > 0 ? pct(qg) : '-') + '</td>' +
         '<td class="ck' + (sq < 0 ? ' dn' : '') + '">' + qn(sq) + '</td></tr>';
     };
-    var NC = 12;
+    var NC = 13;
     var prod = function (r, dep) {
       var on = IT.open[r[0]], v = iv(r, k), m = mcOf(d, r[2]);
       var tr = line(esc(r[1] || r[0]) + (IT.pf === 'cv' ? '' : pfTag(r[IPF])),esc(r[0].replace(/^0+(?=\d{6})/, '')) + (lv.indexOf('mc') < 0 ? ' · ' + esc(m[0] || '-') : ''), v, r[ISA + 1], ' data-im="' + esc(r[0]) + '" tabindex="0" aria-expanded="' + (on ? 'true' : 'false') + '"', 'lp d' + dep + (on ? ' on' : ''));
@@ -4732,8 +4737,8 @@ var KIMS = (function () {
       return '<th scope="col" class="' + cl + ' srt' + (on ? ' on' : '') + '"' + (extra || '') + ' aria-sort="' + (on ? (IT.dir < 0 ? 'descending' : 'ascending') : 'none') + '"><button type="button" data-isort="' + key + '" title="' + esc(String(txt).replace(/<[^>]+>/g, ' ')) + ' 순으로 정렬">' + txt + arr(key) + '</button></th>';
     };
     var title = lv.length ? lv.map(function (x) { return ILVN[x]; }).join(' › ') + ' › 상품' : '상품';
-    var head = '<thead><tr class="g1">' + sh('nm', title, 'cn', ' rowspan="2"') + '<th colspan="4" class="cs">매출 <small>(만원)</small></th><th colspan="3" class="cm">' + mrtLbl('매총율', '매출총이익 <small>(만원)</small>') + '</th><th colspan="3" class="cq">판매수량</th>' + sh('sq', '전일 마감<br>재고수량', 'ck', ' rowspan="2"') + '</tr>' +
-      '<tr class="g2">' + sh('aT', '금년', 'cs') + sh('aL', '전년', 'cs') + sh('aD', '증감액', 'cs ge') + sh('g', '성장율', 'cs ge') + sh('mr', '금년', 'cm') + sh('mrL', '전년', 'cm') + sh('mrD', MRAMT ? '증감율' : '증감', 'cm ge') + sh('q', '금년', 'cq') + sh('qL', '전년', 'cq') + sh('qg', '증감', 'cq ge') + '</tr></thead>';
+    var head = '<thead><tr class="g1">' + sh('nm', title, 'cn', ' rowspan="2"') + '<th colspan="5" class="cs">매출 <small>(만원)</small></th><th colspan="3" class="cm">' + mrtLbl('매총율', '매출총이익 <small>(만원)</small>') + '</th><th colspan="3" class="cq">판매수량</th>' + sh('sq', '전일 마감<br>재고수량', 'ck', ' rowspan="2"') + '</tr>' +
+      '<tr class="g2">' + sh('aT', '금년', 'cs') + sh('aL', '전년', 'cs') + sh('aD', '증감액', 'cs ge') + sh('g', '성장율', 'cs ge') + sh('gg', '그룹 성장율', 'cs ge') + sh('mr', '금년', 'cm') + sh('mrL', '전년', 'cm') + sh('mrD', MRAMT ? '증감율' : '증감', 'cm ge') + sh('q', '금년', 'cq') + sh('qL', '전년', 'cq') + sh('qg', '증감', 'cq ge') + '</tr></thead>';
     var body = line('합계 <small>' + won(rows.length) + '개</small>', '', tv(tot), tot.sq, '', 'tot');
     var tree = function (rs, dep, path) {
       if (dep >= lv.length) {
@@ -5575,7 +5580,7 @@ var KIMS = (function () {
       top: ['같은 그룹 점포 매출을 합쳐 큰 순으로 고른 상위 상품(처음 10개, 화살표로 20개까지)과 점포별 매출', per],
       // 상품 상세(2026-11-27)
       isum: ['이 점포에서 고른 기간에 매출이 있었던 상품 수와 상품별 매출 합계', '상품 매출 합계 = 상품코드가 있는 매출만 더한 값 · 상품코드 없는 정산(에누리 등)이 빠져 매출 리포트의 점포 매출과 다름', '재고 = 기준일 재고(원가) · 재고일수 = 재고액 ÷ 하루 매출원가(이번 달 누적 매출원가 ÷ 영업일)'],
-      ilist: ['매출 = 실매출(만원) · 증감액 = 금년 − 전년(만원) · 성장율 = 금년 ÷ 전년 같은 요일 기간 − 1 · 전년이 없으면 신규', '매총율 = 매출총이익 ÷ 매출 · 증감 = 금년 − 전년(%p)', '재고 = 기준일 재고액(원가, 천원)·수량 · 일수 = 재고액 ÷ 하루 매출원가', 'CD·구매그룹은 상품 기준(상품 마스터) · 상품을 누르면 월간·주간·전일 값이 펼쳐짐', '처음 100개를 보여 주고 아래 버튼으로 200개씩 더 봄'],
+      ilist: ['매출 = 실매출(만원) · 증감액 = 금년 − 전년(만원) · 그룹 성장율 = 같은 그룹(대형·중형…) 다른 영업 점포들의 같은 상품 매출 합의 전년비 · 성장율 = 금년 ÷ 전년 같은 요일 기간 − 1 · 전년이 없으면 신규', '매총율 = 매출총이익 ÷ 매출 · 증감 = 금년 − 전년(%p)', '재고 = 기준일 재고액(원가, 천원)·수량 · 일수 = 재고액 ÷ 하루 매출원가', 'CD·구매그룹은 상품 기준(상품 마스터) · 상품을 누르면 월간·주간·전일 값이 펼쳐짐', '처음 100개를 보여 주고 아래 버튼으로 200개씩 더 봄'],
       // 재고
       sdrank: ['재고일수가 적은 순으로 점포를 줄 세운 순위 · 재고일수 = 재고액 ÷ 하루 평균 매출원가(최근 30일 매출원가 ÷ 30)', '색 = 평균과 비교: 10% 넘게 적으면 파랑, ±10% 안 노랑, 10% 넘게 많으면 빨강'],
       sday: ['날짜별 그날 마감 재고액(원가) · 막대 = 금년, 점선 = 전년 같은 요일(364일 전)', '이번 달 말일까지 그리며, 기준일 뒤 날짜는 전년 점선만 보임', '빨강 = 이번 달 최고, 초록 = 최저'],
@@ -6016,7 +6021,7 @@ var KIMS = (function () {
       var dock = doc.getElementById('dock'), dtab = doc.getElementById('dockTab'), dst = doc.getElementById('dockStore');
       if (!dock) return;
       var cats = doc.getElementById('catbar'), seg = doc.querySelector('.hdr .seg') || doc.querySelector('.seg'), hdr = doc.querySelector('.hdr'), setB = doc.getElementById('setBtn');
-      var phone = window.matchMedia('(max-width: 640px)'), on = false, hid = false, lastY = 0, hover = false, keep = 0; // keep = 일부러 연 뒤 잠깐(0.8초) 숨기지 않음
+      var phone = window.matchMedia('(max-width: 640px)'), on = false, hid = false, lastY = 0, acc = 0, hover = false, keep = 0; // keep = 일부러 연 뒤 잠깐(0.8초) 숨기지 않음
       var place = function () { // 막대·탭을 리포트 본문(사이드바 오른쪽) 가운데에
         var r = scr.getBoundingClientRect(); var cx = Math.round(r.left + r.width / 2);
         dock.style.left = cx + 'px'; dtab.style.left = cx + 'px';
@@ -6028,7 +6033,7 @@ var KIMS = (function () {
         placePeriod();
       };
       var show = function (hold) { if (hold) keep = Date.now() + 800; if (!on || !hid) return; hid = false; dock.classList.remove('off'); dtab.classList.remove('on'); };
-      var hide = function () { if (!on || hid || hover || Date.now() < keep || !spop.hidden || dock.contains(doc.activeElement)) return; hid = true; dock.classList.add('off'); dtab.classList.add('on'); };
+      var hide = function () { if (!on || hid || hover || Date.now() < keep || !spop.hidden || (dock.contains(doc.activeElement) && doc.activeElement.matches && (function () { try { return doc.activeElement.matches(':focus-visible'); } catch (e) { return true; } })())) return; hid = true; dock.classList.add('off'); dtab.classList.add('on'); };
       var label = function () {
         var tt = [].filter.call(cats.querySelectorAll('button'), function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
         var store = ST.s === 'all' ? '킴스 전점' : NAME[ST.s] || '';
@@ -6044,14 +6049,29 @@ var KIMS = (function () {
       phone.addEventListener ? phone.addEventListener('change', function () { if (on) { arrange(); label(); } }) : phone.addListener(function () { if (on) { arrange(); label(); } });
       window.addEventListener('resize', function () { if (on) place(); });
       scr.addEventListener('scroll', function () {
+        // 2026-11-29 제이: 내리면 숨김 · 올리면 나타남 — 터치패드처럼 조금씩 굴러도 같은 방향으로 모인 거리(24px)로 판단
         var y = scr.scrollTop, d = y - lastY; lastY = y;
-        if (y < 80 || y + scr.clientHeight >= scr.scrollHeight - 40) return show(false);
-        if (d > 6) hide(); else if (d < -6) show(false);
+        if (y < 80) { acc = 0; return show(false); }
+        if (!d) return;
+        if ((d > 0) !== (acc > 0)) acc = 0;
+        acc += d;
+        if (acc > 24) hide(); else if (acc < -24) show(false);
       }, { passive: true });
       doc.addEventListener('mousemove', function (e) { if (on && hid && e.clientY > window.innerHeight - 90) show(true); }, { passive: true });
       dock.addEventListener('mouseenter', function () { hover = true; });
       dock.addEventListener('mouseleave', function () { hover = false; });
       dtab.addEventListener('click', function (e) { e.stopPropagation(); show(true); });
+      // 2026-11-29 제이: 키보드 ←↑→↓로 점포·CD를 넘길 땐 하단 바를 3초 동안 보여 줌(숨어 있었으면 3초 뒤 다시 숨김)
+      var kbHold = null, kbWasHid = false;
+      doc.addEventListener('keydown', function (e) {
+        var k = e.key; if (!on || (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown')) return;
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        if (!kbHold) kbWasHid = hid;
+        keep = Date.now() + 3000; show(false);
+        window.clearTimeout(kbHold);
+        kbHold = window.setTimeout(function () { kbHold = null; if (kbWasHid && scr.scrollTop >= 80) hide(); }, 3000);
+      });
       dst.addEventListener('click', function (e) { e.stopPropagation(); if (spop.hidden) { openSpop(dst, true); dst.setAttribute('aria-expanded', 'true'); } else closeSpop(); });
       if (!cats.hidden) window.kimsDock(true); // 첫 화면이 이미 그려졌으면 바로
     })();
