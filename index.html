@@ -1989,6 +1989,28 @@ html:not([data-view=report]) body{background:#f4f5f7}
 /* 메뉴 화면을 같은 화면 안에서 다시 그릴 때(공지·반영일 새로 받음 등)는 카드가 사라졌다 나타나지 않게(2026-11-24 깜빡임) — 매출 리포트 카드 떠오르기는 유지 */
 #portal.calm .hcard,#portal.calm .hacard{animation:none;opacity:1}#portal.calm .hcard.rep{animation:none}
 @media (prefers-reduced-motion:reduce){#portal.calm .hcard.rep{animation:none}}
+/* 2026-11-29 제이 2차: 매출 리포트 카드 — 제목·그래프를 아이콘과 반영일 사이 세로 가운데로 */
+.hcard.rep .hdate{margin-top:auto}
+/* 재고 데이터 카드: 제목은 아이콘 아래, 농산·수산·축산·공산 재고일수는 카드 아래쪽 */
+.hcard.stk .hct{margin-top:10px}
+.hsd{display:grid;gap:8px;width:100%;margin-top:auto;padding-top:12px}.hsdh{display:flex;justify-content:space-between;gap:8px}.hsdh small{color:var(--pm);font-size:12px}.hsdh small+small{font-size:11px;color:#9ca3af}
+.hsdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hsdc{display:grid;gap:1px;padding:9px 8px 9px 10px;border-radius:12px;background:var(--qbw);min-width:0}
+.hsdc small{font-size:12px;font-weight:600;color:var(--qb)}.hsdc b{white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--pt)}.hsdc b i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--pm);margin-left:2px}
+.hsdc em{font-style:normal;font-size:11px;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsdc em.up{color:#dc2626}.hsdc em.dn{color:#2563eb}
+@media (max-width:480px){.hsdg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 관리자 전용: 일정 등록 추가로 5칸 */
+@media (min-width:768px){.hagrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* 유통 캘린더 일정 목록(관리자) */
+.elist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.elist>li{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 16px;background:var(--ps);border:1px solid var(--pl);border-radius:14px}
+.elist>li.past{opacity:.55}.elist time{display:grid;font-weight:700;font-size:14px}.elist time small{font-weight:500;font-size:11px;color:var(--pm)}
+.elist>li>span:not(.prow){display:grid;gap:2px;min-width:0}.elist b{font-size:14.5px}.elist span small{color:var(--pm);font-size:12.5px}
+.elist em{font-style:normal;font-weight:800;font-size:13px;color:var(--pr)}.elist .prow{margin:0;gap:6px}
+@media (max-width:640px){.elist>li{grid-template-columns:72px minmax(0,1fr) auto}.elist .prow{grid-column:1/-1;justify-content:flex-end}}
+.hntt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.hnt .nbad{flex:none}.hns{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;margin-left:6px;padding-left:10px;border-left:1px solid var(--pl);color:var(--pm);font-size:13px}
+.h7h{justify-content:flex-end}.h7h small{font-weight:600}
+.ievl li.u b::after{content:'등록';margin-left:6px;padding:0 5px;border-radius:999px;font-size:10px;font-weight:700;color:var(--qb);background:var(--qbw);vertical-align:1px}
 /* ── 오늘의 정보(2026-11-29 제이): 날씨·유통 캘린더·유통 뉴스·농축산물 시세 ── */
 .hwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .hcol{display:contents}
@@ -6543,9 +6565,9 @@ var KIMS = (function () {
     if (!a || !a.token) return showGate('login');
     var h = location.hash.replace(/^#/, ''), sub = h.split('/')[0];
     // 메뉴 화면: (없음) · notice · admin / 그 밖의 주소(#report, 리포트가 쓰는 #점포-탭-기간)는 리포트
-    if (h && sub !== 'notice' && sub !== 'admin' && sub !== 'version' && sub !== 'inquiry') return openReport();
+    if (h && sub !== 'notice' && sub !== 'admin' && sub !== 'version' && sub !== 'inquiry' && sub !== 'events') return openReport();
     setView('portal');
-    PV = sub === 'notice' ? 'notice' : sub === 'inquiry' ? 'inquiry' : sub === 'version' && a.admin ? 'version' : sub === 'admin' && a.admin ? 'admin' : 'home';
+    PV = sub === 'notice' ? 'notice' : sub === 'inquiry' ? 'inquiry' : sub === 'version' && a.admin ? 'version' : sub === 'events' && a.admin ? 'events' : sub === 'admin' && a.admin ? 'admin' : 'home';
     if (PV === 'notice' && h.split('/')[1]) OPEN[h.split('/')[1]] = true;
     if (PV === 'inquiry' && h.split('/')[1]) { var q1 = h.split('/')[1]; if (q1 === 'wait') QF = 'wait'; else QOPEN[q1] = true; }
     if (!P) P = store(PK); // 지난번 내용으로 처음부터 그림(빈 화면 → 저장본 → 서버 순으로 세 번 그리며 깜빡이던 것, 2026-11-24)
@@ -6596,13 +6618,14 @@ var KIMS = (function () {
     if (PV === 'notice') body = noticeView();
     else if (PV === 'admin') body = adminView();
     else if (PV === 'version') body = versionView();
+    else if (PV === 'events') body = eventsView();
     else if (PV === 'inquiry') body = inquiryView();
     else body = homeWrap(a);
     var h = topbar() + '<main class="pmain">' + body + '</main>';
     if (h === PHTML) return; // 내용이 같으면 다시 그리지 않음(깜빡임 없음)
     var fx = wxFx(); FX.forEach(function (c) { portal.classList.toggle(c, c === fx); }); // 날씨 배경(메인만)
     portal.classList.toggle('calm', PCALM); // 같은 화면을 다시 그릴 때는 카드가 사라졌다 나타나지 않게
-    portal.innerHTML = h; PHTML = h; PCALM = true;
+    portal.innerHTML = h; PHTML = h; PCALM = true; hAlign();
   }
   // ── 메인 화면 (2026-11-24 개편): 인사·데이터 반영 · 공지 한 줄 · 메뉴 | 문의&요청 · 최근 문의 · 관리자 전용 ──
   function homeView(a) {
@@ -6622,14 +6645,14 @@ var KIMS = (function () {
     if (P && P.failed) nb = '<span class="hnt err">공지를 불러오지 못했습니다</span>';
     else if (!P) nb = '<span class="hnt"><i class="pskel sm"></i></span>';
     else if (!P.notices.length) nb = '<span class="hnt muted">등록된 공지가 없습니다</span>';
-    else { var n0 = P.notices[0]; nb = '<a class="hnt" href="#notice/' + esc(n0.id) + '">' + esc(n0.title) + (n0.unread ? '<i class="nbad">N</i>' : '') + '</a><time>' + md(kst(n0.at).slice(0, 10).replace(/\./g, '-')) + '</time>'; }
+    else { var n0 = P.notices[0]; var nbd = String(n0.body || ''), nk = nbd.indexOf('[업데이트 내용]'), ns = verLines(nk >= 0 ? nbd.slice(nk + 9) : nbd).filter(function (x) { return !/^\[.*\]$/.test(x); }).slice(0, 3).join(' · '); nb = '<a class="hnt" href="#notice/' + esc(n0.id) + '"><span class="hntt">' + esc(n0.title) + '</span>' + (n0.unread ? '<i class="nbad">N</i>' : '') + (ns ? '<span class="hns">' + esc(ns) + '</span>' : '') + '</a><time>' + md(kst(n0.at).slice(0, 10).replace(/\./g, '-')) + '</time>'; }
     var ur = unread().length, qo = P && P.inq ? P.inq.open : 0;
     var menu = '<div class="hgrid">' +
       '<button type="button" class="hcard rep' + (L ? ' late' : '') + '" data-menu="report" style="--i:0"><span class="hic">' + ICON.bars + '</span><span class="hgo">열기 →</span>' +
         '<span class="hct"><b class="shiny">매출 리포트</b><small>킴스클럽 매출 실적</small></span>' + week7() +
         '<span class="hdate"><small>최근 반영일' + (sb && sb > (store(SEENK) || '') ? '<i class="hnew" title="새 실적이 들어왔어요(리포트를 열면 사라짐)">NEW</i>' : '') + '</small><b>' + (sb ? dLab(sb, true) : '확인 중…') + '</b></span>' +
         (L ? '<span class="plag' + (L.pre ? ' pre' : '') + '">' + ICON.late + '<span>' + L.short + (L.pre ? ' 실적은 오전 9시에 반영돼요' : ' 실적은 서버 문제로 반영이 늦어지고 있어요') + '</span></span>' : '') + '</button>' +
-      '<button type="button" class="hcard stk" data-menu="stock" style="--i:1"><span class="hic">' + ICON.stock + '</span><span class="hgo">열기 →</span><span class="hct"><b>재고 데이터</b><small>점포·CD·구매그룹 재고</small></span></button>' +
+      '<button type="button" class="hcard stk" data-menu="stock" style="--i:1"><span class="hic">' + ICON.stock + '</span><span class="hgo">열기 →</span><span class="hct"><b>재고 데이터</b><small>점포·CD·구매그룹 재고</small></span>' + stkDays() + '</button>' +
       (admin ? '<button type="button" class="hcard itm" data-menu="item" style="--i:2"><span class="hic">' + ICON.ver + '</span><span class="hgo">열기 →</span><span class="hct"><b>상품 상세</b><small>점포별 상품 매출·재고 · 관리자</small></span></button>' // 상품 상세는 우선 관리자만(2026-11-27)
         : '<button type="button" class="hcard soon" data-menu="soon1" style="--i:2"><span class="hct"><b>준비중</b><small>새 메뉴 자리</small></span></button>') +
       (lossOpen() ? '<button type="button" class="hcard los" data-menu="loss" style="--i:3"><span class="hic">' + ICON.loss + '</span><span class="hgo">열기 →</span><span class="hct"><b>손실 관리</b><small>마크다운·폐기·재고차이' + (LOSS_PUBLIC ? '' : ' · 관리자') + '</small></span></button>' // 손실 관리는 완성 전까지 관리자만(2026-11-28 제이)
@@ -6638,7 +6661,8 @@ var KIMS = (function () {
       admCard('notice', ICON.notice, '공지사항 등록', '쓰기 · 고정 · 팝업', ur ? 'N ' + ur : '', 4) +
       admCard('admin', ICON.users, '사용자 관리', '승인 · 비밀번호 초기화', P && P.pending ? '대기 ' + P.pending : '', 5) +
       admCard('version', ICON.ver, '버전 관리', '버전 변경 · 업데이트 기록', '', 6) +
-      admCard('inqadm', ICON.chat, '문의 관리', '답변 · 상태 변경', qo ? String(qo) : '', 7) + '</div></section>' : '';
+      admCard('inqadm', ICON.chat, '문의 관리', '답변 · 상태 변경', qo ? String(qo) : '', 7) +
+      admCard('events', WXI.cal, '일정 등록', '유통 캘린더 일정 추가', '', 8) + '</div></section>' : '';
     HV = { head: '<section class="hhello"><div><p>' + today + '</p><h1>' + esc((P && P.name) || a.name || '') + '님, 안녕하세요</h1></div>' + chips + '</section>' +
       '<section class="hnote"><span class="hspk">' + ICON.spk + '</span><em class="htag">공지</em>' + nb + '<a class="hall" href="#notice">전체 보기 ›</a></section>',
       lay: '<section><h2 class="hsec">메뉴</h2>' + menu + '</section>', adm: adm };
@@ -6657,12 +6681,34 @@ var KIMS = (function () {
   // 메뉴 아래 요약 줄(2026-11-29 제이 '빈자리 채우기'): 이번 달 매출 누계 · 문의&요청 · 업데이트 소식
   function myDaily() { // 이 기기에 저장된 실적 데이터 → 내 점포(없으면 전점) 날짜별 매출
     var c = store(DK); if (!c || !c.data) return null;
-    if (W7.ver !== c.ver || !W7.d) { W7.ver = c.ver; W7.d = null; try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores }; } catch (e) { return null; } }
+    if (W7.ver !== c.ver || !W7.d) { W7.ver = c.ver; W7.d = null; try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null }; } catch (e) { return null; } }
     var D7 = W7.d, mine = String((P && P.store) || '').replace(/\s/g, ''), code = null, name = '킴스 전점';
     (D7.stores || []).forEach(function (st) { if (mine && String(st[1]).replace(/\s/g, '') === mine) { code = st[0]; name = st[1]; } });
     var plants = code ? [code] : (D7.stores || []).map(function (st) { return st[0]; });
-    return { base: D7.base, name: name, v: function (dt) { var t = 0, any = false; plants.forEach(function (p) { var x = ((D7.daily[p] || {}).store || {})[dt]; if (x != null) { t += x; any = true; } }); return any ? t : null; } };
+    return { base: D7.base, name: name, plants: plants, v: function (dt) { var t = 0, any = false; plants.forEach(function (p) { var x = ((D7.daily[p] || {}).store || {})[dt]; if (x != null) { t += x; any = true; } }); return any ? t : null; } };
   }
+  // 2026-11-29 제이: 재고 데이터 카드 안에 농산·수산·축산·공산 재고일수(내 점포, 없으면 전점) · 재고일수 = 재고액 ÷ (최근 30일 매출원가 ÷ 30)
+  var SDC = [['nongsan', '농산'], ['susan', '수산'], ['chuksan', '축산'], ['gongsan', '공산']];
+  function stkDays() {
+    var m = myDaily(); if (!m || !W7.d.stk || !W7.d.cats) return '';
+    var sum = W7.d.stk.sum, cells = SDC.map(function (c) {
+      var cat = W7.d.cats.filter(function (x) { return x[0] === c[0]; })[0]; if (!cat) return '';
+      var s = [0, 0, 0, 0], any = false, more = false;
+      m.plants.forEach(function (p) { var r = sum[p] || {}; cat[2].forEach(function (g) { var v = r[g[0]]; if (v) { any = true; s[0] += v[0] || 0; s[1] += v[4] || 0; if (v.length > 8) { more = true; s[2] += v[2] || 0; s[3] += v[8] || 0; } } }); });
+      var d = any && s[1] > 0 ? s[0] / (s[1] / 30) : null, pd = more && s[3] > 0 ? s[2] / (s[3] / 30) : null, dd = d != null && pd != null ? d - pd : null;
+      return '<span class="hsdc"><small>' + c[1] + '</small><b>' + (d == null ? '-' : d.toFixed(1)) + '<i>일</i></b>' +
+        (dd == null ? '' : '<em class="' + (dd > 0.05 ? 'up' : dd < -0.05 ? 'dn' : '') + '" title="전월말 대비">' + (dd > 0.05 ? '+' : dd < -0.05 ? '−' : '±') + Math.abs(dd).toFixed(1) + '일</em>') + '</span>';
+    }).join('');
+    return cells ? '<span class="hsd"><span class="hsdh"><small>재고일수 · ' + esc(m.name) + '</small><small>작은 글씨 = 전월말 대비</small></span><span class="hsdg">' + cells + '</span></span>' : '';
+  }
+  // 2026-11-29 제이: PC에서 오른쪽(날씨·뉴스) 카드 위쪽을 왼쪽 '문의 현황' 배지 줄 위쪽에 맞춤
+  function hAlign() {
+    var sd = doc.querySelector('#portal .hside'), ch = doc.querySelector('#portal .hhello .hchips'), w = doc.querySelector('#portal .hwrap');
+    if (!sd || !ch || !w) return;
+    var off = matchMedia('(min-width:1024px)').matches ? Math.max(0, Math.round(ch.getBoundingClientRect().top - w.getBoundingClientRect().top)) : 0;
+    sd.style.marginTop = off ? off + 'px' : '';
+  }
+  window.addEventListener('resize', hAlign);
   function sumMtd() {
     var m = myDaily(), h = '<section class="scard w smtd"><header><h3>이번 달 매출 누계</h3>';
     if (!m || !m.base) return h + '</header><p class="snone">매출 리포트를 한 번 열면 여기에 누계가 보여요</p></section>';
@@ -6693,7 +6739,7 @@ var KIMS = (function () {
     var c = store(DK); if (!c || !c.data) return '';
     if (W7.ver !== c.ver || !W7.d) {
       W7.ver = c.ver; W7.d = null;
-      try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores }; } catch (e) { return ''; }
+      try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null }; } catch (e) { return ''; }
     }
     var D7 = W7.d, mine = String((P && P.store) || '').replace(/\s/g, ''), code = null, name = '킴스 전점';
     (D7.stores || []).forEach(function (st) { if (mine && String(st[1]).replace(/\s/g, '') === mine) { code = st[0]; name = st[1]; } });
@@ -6711,7 +6757,7 @@ var KIMS = (function () {
     var last = pts[pts.length - 1], man = function (v) { return Math.round(v / 1e6).toLocaleString('ko-KR'); };
     var g = last.l ? last.v / last.l - 1 : null;
     var lab = function (iso) { var x = new Date(iso + 'T00:00:00Z'); return (x.getUTCMonth() + 1) + '/' + x.getUTCDate() + '(' + WD[x.getUTCDay()] + ')'; };
-    return '<span class="h7"><span class="h7h"><small>최근 7일 매출 · ' + esc(name) + '</small><b>' + man(last.v) + '<i>백만</i>' + (g == null ? '' : '<em class="' + (g >= 0 ? 'up' : 'dn') + '">' + (g >= 0 ? '+' : '−') + Math.abs(g * 100).toFixed(1) + '%</em>') + '</b></span>' +
+    return '<span class="h7"><span class="h7h" title="최근 7일 매출 · ' + esc(name) + '"><small>전일실적</small><b>' + man(last.v) + '<i>백만</i>' + (g == null ? '' : '<em class="' + (g >= 0 ? 'up' : 'dn') + '">' + (g >= 0 ? '+' : '−') + Math.abs(g * 100).toFixed(1) + '%</em>') + '</b></span>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-label="최근 7일 매출 선 그래프"><path class="l" d="' + path('l') + '"/><path class="t" pathLength="1" d="' + path('v') + '"/></svg>' + // 2026-11-27 제이: 점 없앰(늘어난 그래프에서 끝 점이 타원으로 보임)
       '<span class="h7x"><span>' + lab(pts[0].dt) + '</span><span class="h7k"><i class="t"></i>금년<i class="l"></i>전년 같은 요일</span><span>' + lab(last.dt) + '</span></span></span>';
   }
@@ -6842,6 +6888,8 @@ var KIMS = (function () {
   function calEvents() {
     var today = kdate(), y = Number(today.slice(0, 4)), ev = [], seen = {};
     var push = function (d, n, t, tip) { if (d < today || seen[d + n]) return; seen[d + n] = 1; ev.push({ d: d, n: n, t: t, tip: tip == null ? TIPS[n] || '' : tip }); };
+    // 관리자가 등록한 일정(2026-11-29 제이) — 기본 일정과 함께 날짜순, 같은 날 겹쳐도 빠지지 않음
+    ((P && P.events) || []).forEach(function (x) { push(x.d, x.n, 'u', x.tip || ''); });
     var hol = INF.hol && INF.hol.l ? INF.hol.l : HOL0;
     hol.forEach(function (x) { if (!/설날|추석/.test(x[1])) push(x[0], x[1].replace('기독탄신일', '크리스마스'), 'h'); });
     MYUNG.forEach(function (x) { push(x[0], x[1], 'm'); if (x[1] === '설날') push(addD(x[0], 14), '정월대보름', 's'); });
@@ -6852,7 +6900,7 @@ var KIMS = (function () {
     SUNEUNG.forEach(function (d) { push(d, '수능', 's'); });
     ev.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
     // 같은 날 겹치면(크리스마스·공휴일) 하나만
-    return ev.filter(function (e, i) { return !i || e.d !== ev[i - 1].d || e.t === 'm'; });
+    return ev.filter(function (e, i) { return !i || e.d !== ev[i - 1].d || e.t === 'm' || e.t === 'u'; });
   }
   var dd = function (iso) { return Math.round((Date.parse(iso + 'T00:00:00Z') - Date.parse(kdate() + 'T00:00:00Z')) / 864e5); };
   var mdw = function (iso) { var x = new Date(iso + 'T00:00:00Z'); return (x.getUTCMonth() + 1) + '.' + x.getUTCDate() + '(' + WD[x.getUTCDay()] + ')'; };
@@ -7053,6 +7101,37 @@ var KIMS = (function () {
     }).join('') + '</ol>';
     return subHead('버전 · 업데이트 내역', admin && !VEDIT ? '<button type="button" class="pbtn pri" data-act="vnew">새 버전</button>' : '') + (VEDIT && admin ? versionForm() : '') + list;
   }
+  // ── 유통 캘린더 일정 등록(2026-11-29 제이) ── 관리자만. 서버 '일정' 시트 · 모든 사용자의 메인 화면 캘린더에 기본 일정과 함께 보임
+  var EEDIT = null;
+  function eventForm() {
+    var e = EEDIT === 'new' ? { d: kdate(), n: '', tip: '' } : ((P.events || []).filter(function (x) { return x.id === EEDIT; })[0] || {});
+    return '<form class="pform" id="eForm"><h3>' + (EEDIT === 'new' ? '새 일정' : '일정 수정') + '</h3>' +
+      '<div class="pvrow"><label>날짜<input id="eD" type="date" required value="' + esc(e.d || '') + '"></label><label>일정 이름<input id="eN" maxlength="30" required placeholder="예: 창립 기념 행사" value="' + esc(e.n || '') + '"></label></div>' +
+      '<label>준비 품목·메모<input id="eT" maxlength="60" placeholder="예: 행사 상품 진열 · 전단 확인" value="' + esc(e.tip || '') + '"></label>' +
+      '<p class="phint">등록한 일정은 모든 사용자의 메인 화면 \'유통 캘린더\'에 기본 일정(공휴일·명절·기념일)과 함께 날짜순으로 보입니다. 지난 일정은 캘린더에서 자동으로 빠집니다.</p>' +
+      '<div class="prow"><button type="button" class="pbtn ghost" data-act="ecancel">취소</button><button type="submit" class="pbtn pri" id="eSave">' + (EEDIT === 'new' ? '등록' : '저장') + '</button></div></form>';
+  }
+  function eventsView() {
+    var es = P && P.events, list, today = kdate();
+    if (!P) list = '<div class="pskel"></div><div class="pskel"></div>';
+    else if (!es) list = '<p class="pempty">일정을 불러오지 못했습니다(서버 업데이트 전)</p>';
+    else if (!es.length) list = '<p class="pempty">등록한 일정이 없습니다 · 기본 일정(공휴일·명절·기념일)만 보입니다</p>';
+    else list = '<ol class="elist">' + es.map(function (e) {
+      var n = dd(e.d), past = e.d < today;
+      return '<li' + (past ? ' class="past"' : '') + '><time>' + mdw(e.d) + '<small>' + e.d.slice(0, 4) + '</small></time><span><b>' + esc(e.n) + '</b>' + (e.tip ? '<small>' + esc(e.tip) + '</small>' : '') + '</span>' +
+        '<em>' + (past ? '지남' : n === 0 ? '오늘' : 'D-' + n) + '</em><span class="prow end"><button type="button" class="pbtn ghost" data-act="eedit" data-id="' + esc(e.id) + '">수정</button><button type="button" class="pbtn danger" data-act="edel" data-id="' + esc(e.id) + '">삭제</button></span></li>';
+    }).join('') + '</ol>';
+    return subHead('유통 캘린더 일정', !EEDIT ? '<button type="button" class="pbtn pri" data-act="enew">새 일정</button>' : '') + (EEDIT ? eventForm() : '') + list;
+  }
+  function saveEvent() {
+    var d = $('eD').value, n = $('eN').value.trim(), b = $('eSave'), isNew = EEDIT === 'new';
+    if (!d || !n) { toast('날짜와 일정 이름을 입력해 주세요', true); return; }
+    b.disabled = true; b.textContent = '저장 중…';
+    authApi({ action: 'eventSave', id: isNew ? '' : EEDIT, d: d, n: n, tip: $('eT').value.trim() }).then(function (r) {
+      if (!r.ok) throw new Error(r.err);
+      EEDIT = null; toast(isNew ? '일정을 등록했습니다' : '일정을 수정했습니다'); return refreshPortal();
+    }, function (err) { b.disabled = false; b.textContent = isNew ? '등록' : '저장'; toast(err.message, true); });
+  }
   function verLines(note) { return String(note || '').split(/\n+/).map(function (x) { return x.replace(/^\s*[-·•*]\s*/, '').trim(); }).filter(Boolean); }
   // 메인 화면 오른쪽 위 버전 문구: 관리자 → 버전 관리 화면 / 그 외 → 버전별 변경 내용만 팝업으로
   function verPop() {
@@ -7214,6 +7293,7 @@ var KIMS = (function () {
       else if (m === 'notice') go('notice');
       else if (m === 'admin') go('admin');
       else if (m === 'version') go('version');
+      else if (m === 'events') go('events');
       else if (m === 'inqadm') { QF = 'wait'; go('inquiry'); }
       else toast('준비중입니다');
     }
@@ -7230,6 +7310,14 @@ var KIMS = (function () {
     else if (act === 'vnew') { VEDIT = 'new'; drawPortal(); var vf = $('vNote'); if (vf) vf.focus(); }
     else if (act === 'vedit') { VEDIT = t.dataset.id; drawPortal(); portal.scrollTop = 0; }
     else if (act === 'vcancel') { VEDIT = null; drawPortal(); }
+    else if (act === 'enew') { EEDIT = 'new'; drawPortal(); var ef = $('eN'); if (ef) ef.focus(); }
+    else if (act === 'eedit') { EEDIT = t.dataset.id; drawPortal(); portal.scrollTop = 0; }
+    else if (act === 'ecancel') { EEDIT = null; drawPortal(); }
+    else if (act === 'edel') {
+      if (CONFIRM !== 'edel' + t.dataset.id) { CONFIRM = 'edel' + t.dataset.id; t.textContent = '한 번 더 누르면 삭제'; setTimeout(function () { if (CONFIRM === 'edel' + t.dataset.id) { CONFIRM = null; t.textContent = '삭제'; } }, 3000); return; }
+      CONFIRM = null; t.disabled = true;
+      authApi({ action: 'eventDelete', id: t.dataset.id }).then(function (r) { if (!r.ok) throw new Error(r.err); toast('삭제했습니다'); return refreshPortal(); }, function (err) { t.disabled = false; toast(err.message, true); });
+    }
     else if (act === 'vdel') {
       if (CONFIRM !== 'vdel' + t.dataset.id) { CONFIRM = 'vdel' + t.dataset.id; t.textContent = '한 번 더 누르면 삭제'; setTimeout(function () { if (CONFIRM === 'vdel' + t.dataset.id) { CONFIRM = null; t.textContent = '삭제'; } }, 3000); return; }
       CONFIRM = null; t.disabled = true;
@@ -7265,6 +7353,7 @@ var KIMS = (function () {
       return;
     }
     if (e.target.id === 'vForm') { e.preventDefault(); return saveVersion(); }
+    if (e.target.id === 'eForm') { e.preventDefault(); return saveEvent(); }
     if (e.target.id !== 'nForm') return; e.preventDefault();
     var title = $('nTitle').value.trim(), b = $('nSave');
     if (!title) { toast('제목을 입력해 주세요', true); return; }
