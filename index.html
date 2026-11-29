@@ -4693,12 +4693,13 @@ var KIMS = (function () {
     IMS.opts.m1 = Object.keys(m1s).sort().map(function (x) { var n = m1Label(x); return [x, n + (m1n[n] > 1 ? ' (' + x + ')' : '')]; }); // 이름이 같은 MCH1(과채류 등)만 고르기 목록에서 코드로 구분
     IMS.opts.mc = Object.keys(mcs).sort(function (a, b) { return String(mcs[a]).localeCompare(String(mcs[b]), 'ko'); }).map(function (x) { return [x, mcs[x] + (x !== mcs[x] ? ' (' + x + ')' : '')]; });
     var none = !setN(IT.pgs);
+    IT.pgOrd = pgl.slice(); // Shift+클릭 범위 선택용 순서
     var chk = function (g) {
       var on = g ? !!IT.pgs[g] : none;
       return '<label class="itck' + (on ? ' on' : '') + '"' + (g ? ' title="상품 ' + won(pgs[g]) + '개"' : '') + '><input type="checkbox" data-ipgc="' + esc(g) + '"' + (on ? ' checked' : '') + '><span>' + esc(g ? pgName(g) : '전체') + '</span></label>';
     };
     return '<div class="itctl">' +
-      '<div class="itpgs" role="group" aria-label="구매그룹"><span class="itlb">구매그룹</span><div class="itpgl">' + [''].concat(pgl).map(chk).join('') + '</div></div>' +
+      '<div class="itpgs" role="group" aria-label="구매그룹" title="클릭 = 한 개만 · Shift+클릭 = 범위 · Ctrl(맥 ⌘)+클릭 = 여러 개"><span class="itlb">구매그룹</span><div class="itpgl">' + [''].concat(pgl).map(chk).join('') + '</div></div>' +
       '<div class="itr3"><div class="itfl" role="group" aria-label="상품 조건"><span class="itlb">조건</span>' +
       (c.hasPf ? '<select id="itpf" class="itpfs' + (IT.pf !== 'all' ? ' on' : '') + '" aria-label="매입 구분">' + IPFL.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === IT.pf ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' : '') +
       imsBox('m1') + imsBox('mc') +
@@ -5701,14 +5702,24 @@ var KIMS = (function () {
       if (id === 'itq') { clearTimeout(itT); itT = setTimeout(function () { IT.q = e.target.value; IT.lim = 100; if (IT.qf !== 'nm') { IT.og = {}; IT.mlim = {}; } itemRedraw(); }, 180); } // MCH1·MC 검색은 늘 접힌 채로 시작(예전에 펼친 묶음이 남지 않게, 2026-11-28 제이)
       else if (id === 'itamin' || id === 'itamax') { clearTimeout(itT); itT = setTimeout(function () { IT[id === 'itamin' ? 'amin' : 'amax'] = e.target.value.replace(/[^0-9]/g, ''); IT.lim = 100; itemRedraw(); }, 300); }
     });
+    var pgMod = {};
+    main0.addEventListener('click', function (e) { if (MODE === 'item' && e.target.closest && e.target.closest('.itck')) pgMod = { shift: e.shiftKey, ctrl: e.ctrlKey || e.metaKey, t: Date.now() }; }, true);
+    main0.addEventListener('mousedown', function (e) { if (e.shiftKey && e.target.closest && e.target.closest('.itck')) e.preventDefault(); }); // Shift 누를 때 글자 선택 막기
     main0.addEventListener('change', function (e) {
       if (MODE !== 'item') return;
       var t = e.target;
       if (t.dataset && t.dataset.imsv) { var id = t.dataset.imsv, sel = id === 'm1' ? IT.m1s : IT.mcs; if (t.checked) sel[t.value] = 1; else delete sel[t.value]; if (id === 'm1') IT.mcs = {}; IT.lim = 100; IT.og = {}; imsLive(id); return; }
-      // 구매그룹 체크박스(2026-11-28 제이: Shift+클릭 대신) — '전체' = 모두 풀기, 나머지는 켜고 끄기(여러 개)
+      // 구매그룹(2026-11-29 제이): 클릭 = 한 개만 · Shift+클릭 = 범위 · Ctrl(맥 Cmd)+클릭 = 여러 개 켜고 끄기 · '전체' = 모두 풀기
       if (t.dataset && t.dataset.ipgc != null) {
-        var g = t.dataset.ipgc;
-        if (!g) IT.pgs = {}; else if (t.checked) IT.pgs[g] = 1; else delete IT.pgs[g];
+        var g = t.dataset.ipgc, md = (Date.now() - pgMod.t < 800) ? pgMod : {};
+        if (!g) { IT.pgs = {}; IT.pgAnc = null; }
+        else if (md.shift && IT.pgAnc && (IT.pgOrd || []).indexOf(IT.pgAnc) >= 0) {
+          var o = IT.pgOrd, a = o.indexOf(IT.pgAnc), b = o.indexOf(g), lo = Math.min(a, b), hi = Math.max(a, b);
+          IT.pgs = {}; for (var gi = lo; gi <= hi; gi++) IT.pgs[o[gi]] = 1;
+        }
+        else if (md.ctrl || window.matchMedia('(hover:none) and (pointer:coarse)').matches) { /* 휴대폰(키보드 없음)은 눌러서 여러 개 켜고 끄기 그대로 */ if (IT.pgs[g]) delete IT.pgs[g]; else IT.pgs[g] = 1; IT.pgAnc = g; }
+        else { IT.pgs = {}; IT.pgs[g] = 1; IT.pgAnc = g; }
+        pgMod = {};
         IT.m1s = {}; IT.mcs = {}; IT.lim = 100; IT.og = {}; IT.mlim = {}; itemRedraw(true); return;
       }
       if (t.id === 'itpf') { IT.pf = t.value; IT.m1s = {}; IT.mcs = {}; IT.lim = 100; IT.og = {}; IT.mlim = {}; itemRedraw(true); return; }
