@@ -1353,6 +1353,10 @@ tr.dim>*{opacity:.42}
 #main table.lct2 tr.pg th{padding-left:20px;font-weight:500;color:var(--fg)}
 #main table.lct2 tr.pg td.g1{font-weight:500}
 @media (min-width:1500px){#main table.lct2{font-size:14px}#main table.lct2 th.nm,#main table.lct2 tbody th{width:150px}}@media (max-width:1100px){#main table.lct2{min-width:980px}}#nav .nlogo-b{display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;text-align:left}#nav .nlogo-b:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+#kbt{position:fixed;left:50%;top:64%;transform:translate(-50%,8px);z-index:60;display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:16px;background:color-mix(in srgb,var(--fg) 86%,transparent);color:var(--panel);font-size:20px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+#kbt.on{opacity:1;transform:translate(-50%,0)}
+#kbt b{font-weight:800}
+#kbt span::before{content:"·";margin-right:10px;opacity:.6}
 #main .sxi.lxi .m,#main .sxi.lxi .x,#main .sxi.lxi .h{text-align:right;white-space:nowrap}#main .sxi.lxi thead th.m,#main .sxi.lxi thead th.x,#main .sxi.lxi thead th.h{text-align:right}#main .sxi.lxi td.m,#main .sxi.lxi td.x,#main .sxi.lxi td.h{color:var(--muted)}#main .sxi.lxi td.big{color:var(--fg);font-weight:700}#main .sxi.lxi td.d>b small{display:block;margin-top:1px;font-size:12px;font-weight:500;color:var(--muted)}@media (min-width:701px){#main .sxi.lxi td.d{width:30%}}@media (max-width:700px){#main .sxi.lxi td.d{grid-row:2}#main .sxi.lxi td.d>b small{display:block;margin:1px 0 0;font-size:12px}#main .sxi.lxi td.m{grid-column:2;grid-row:3}#main .sxi.lxi td.x{grid-column:3;grid-row:3}#main .sxi.lxi td.h{grid-column:4;grid-row:3}#main .sxi.lxi td.s{grid-column:2/5;grid-row:4}#main .sxi.lxi td.m,#main .sxi.lxi td.x,#main .sxi.lxi td.h,#main .sxi.lxi td.s{font-size:13px;text-align:left!important}#main .sxi.lxi td.m::before,#main .sxi.lxi td.x::before,#main .sxi.lxi td.h::before,#main .sxi.lxi td.s::before{content:attr(data-l) " ";font-size:12px;color:var(--muted);font-weight:400}}
 @media (max-width:600px){.sdc .dcw[data-kind=lmon] text.mv{display:block}.lct th:nth-child(7),.lct td:nth-child(7){display:none}}
 .st tbody tr.tot th,.st tbody tr.tot td{font-weight:700;background:color-mix(in srgb,var(--fg) 6%,var(--panel));border-bottom:1.5px solid var(--fg)}
@@ -5718,6 +5722,17 @@ var KIMS = (function () {
       if (wasStats) { chg(); render(true); } else keepRender(chg);
     });
     doc.addEventListener('click', function (e) { if (!spop.hidden && !spop.contains(e.target)) closeSpop(); });
+    // 키보드로 바꾸면 화면 가운데 아래쪽에 '분당점 · 농산'을 1초 보여 줌(2026-11-29 제이)
+    var kbT = 0, kbToast = function () {
+      window.setTimeout(function () {
+        var el = doc.getElementById('kbt'); if (!el) { el = doc.createElement('div'); el.id = 'kbt'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); doc.body.appendChild(el); }
+        var tt = [].filter.call(doc.querySelectorAll('#catbar button'), function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+        var cd = tt ? tt.textContent.trim() : '', st = ST.s === 'all' ? '킴스 전점' : NAME[ST.s] || '';
+        el.innerHTML = '<b>' + esc(st) + '</b>' + (cd ? '<span>' + esc(cd) + '</span>' : '');
+        var sc = doc.getElementById('scroller'), r = sc ? sc.getBoundingClientRect() : null; if (r) el.style.left = Math.round(r.left + r.width / 2) + 'px';
+        el.classList.add('on'); window.clearTimeout(kbT); kbT = window.setTimeout(function () { el.classList.remove('on'); }, 1000);
+      }, 30);
+    };
     // 키보드(2026-11-29 제이): ←/→ = 아래 막대의 점포·CD 탭 이전/다음, ↑/↓ = 점포 이전/다음(전점 → 그룹 순서). 입력창·메뉴가 열려 있으면 안 함
     doc.addEventListener('keydown', function (e) {
       var k = e.key; if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown') return;
@@ -5727,13 +5742,14 @@ var KIMS = (function () {
       if (k === 'ArrowLeft' || k === 'ArrowRight') {
         var bs = [].filter.call(doc.querySelectorAll('#catbar button'), function (b) { return b.offsetParent !== null && !b.disabled; }); if (bs.length < 2) return;
         var i = bs.map(function (b) { return b.getAttribute('aria-pressed'); }).indexOf('true'), j = i < 0 ? 0 : (i + (k === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
-        e.preventDefault(); bs[j].click(); return;
+        e.preventDefault(); bs[j].click(); kbToast(); return;
       }
       var list = (MODE === 'item' ? [] : ['all']).concat([].concat.apply([], D.groups.filter(function (g) { return g[0] !== D.closed; }).map(function (g) { return g[2]; })));
       var cur = list.indexOf(ST.s), nx = list[cur < 0 ? 0 : (cur + (k === 'ArrowDown' ? 1 : -1) + list.length) % list.length]; if (!nx || nx === ST.s) return;
       e.preventDefault();
       var chg = function () { ST.s = nx; ST.v = 'report'; if (nx === 'all' && ALL_TABS.indexOf(ST.t) < 0) ST.t = 'store'; };
       if (ST.v !== 'report') { chg(); render(true); } else keepRender(chg);
+      kbToast();
     });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !spop.hidden) { closeSpop(); ttlBtn.focus({ preventScroll: true }); } });
     window.addEventListener('resize', closeSpop);
