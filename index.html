@@ -1989,6 +1989,7 @@ html:not([data-view=report]) body{background:#f4f5f7}
 /* 메뉴 화면을 같은 화면 안에서 다시 그릴 때(공지·반영일 새로 받음 등)는 카드가 사라졌다 나타나지 않게(2026-11-24 깜빡임) — 매출 리포트 카드 떠오르기는 유지 */
 #portal.calm .hcard,#portal.calm .hacard{animation:none;opacity:1}#portal.calm .hcard.rep{animation:none}
 @media (prefers-reduced-motion:reduce){#portal.calm .hcard.rep{animation:none}}
+
 .iwk{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 9px;border:1px solid var(--pl);border-radius:999px;background:#fff;font:inherit;font-size:11.5px;font-weight:600;color:#374151;cursor:pointer}#portal .iwk svg{width:13px;height:13px}.iwk[aria-pressed=true]{background:#111827;border-color:#111827;color:#fff}
 .iwk7{list-style:none;margin:10px 0 0;padding:0;display:grid}
 .iwk7 li{display:grid;grid-template-columns:66px 20px 30px minmax(0,1fr);align-items:center;gap:6px;padding:5px 0;border-top:1px solid #f0f1f3;font-size:12.5px}.iwk7 li:first-child{border-top:0}
@@ -6834,11 +6835,11 @@ var KIMS = (function () {
         .then(function (rs) { INF.hol = { y: y, l: [].concat(rs[0], rs[1]).map(function (x) { return [x.date, x.localName]; }) }; store('kims-hol', INF.hol); redrawHome(); })
         .catch(function () {}).then(function () { INF.busy.hol = 0; });
     }
-    if (!INF.busy.srv && (!INF.srv || now - INF.srv.got > 60 * 60e3)) {
+    if (!INF.busy.srv && (!INF.srv || now - INF.srv.got > (INF.srv.na || !INF.srv.news || !Object.keys(INF.srv.news).some(function (k) { return INF.srv.news[k].length; }) ? 3 : 60) * 60e3)) { // 못 받았을 때(서버 업데이트 전 등)는 3분 뒤 다시(2026-11-29 PC에 옛 실패 저장본이 1시간 남던 것)
       INF.busy.srv = 1;
       authApi({ action: 'info' }).then(function (r) {
         INF.srv = r && r.ok ? { got: Date.now(), news: r.news || {}, price: r.price || null, perr: r.priceErr || '' } : { got: Date.now(), na: true };
-        store('kims-info', INF.srv); redrawHome();
+        if (!INF.srv.na) store('kims-info', INF.srv); else store('kims-info', null); redrawHome();
       }).catch(function () {}).then(function () { INF.busy.srv = 0; });
     }
   }
