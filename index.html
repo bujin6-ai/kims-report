@@ -572,8 +572,8 @@ tr.pick:active>*{background-color:color-mix(in srgb,var(--ac) 12%,var(--panel))!
 #nav .nsr input{width:100%;box-sizing:border-box;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
 #nav .nsr input:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
 #nav .nsrr{margin:0 0 10px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}#nav .nsrr button span small{font-size:11px;color:var(--muted);font-weight:500;margin-left:3px}#nav .nsrn{padding:8px 10px;font-size:13px;color:var(--muted);list-style:none}
-@keyframes fxIn{from{opacity:.6}to{opacity:1}}
-#main.fx .panel,#main.fx .kpis{animation:fxIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes fxIn{from{opacity:.35}to{opacity:1}}
+#main.fx .panel,#main.fx .kpis{animation:fxIn .2s ease-out}
 tr.dim>*{opacity:.42}
 @media (prefers-reduced-motion:reduce){#main.fx .panel,#main.fx .kpis,.qtip{animation:none}}
 /* CD 재고액 막대 색: 평균 이상 빨강 · 미만 파랑 / 전점은 CD 제목 아래 그룹 4줄(2026-11-24 제이) */
@@ -793,7 +793,7 @@ tr.dim>*{opacity:.42}
 .dpb em{font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dpb .dp0{background:color-mix(in srgb,var(--ac) 22%,var(--panel));color:var(--fg)}.dpb .dp1{background:var(--ac);color:#fff}.dpb .dp2{background:color-mix(in srgb,var(--ac) 62%,#000);color:#fff}.dpb .dp3{background:color-mix(in srgb,var(--ac) 48%,var(--panel));color:var(--fg)}
 .dpl{margin:2px 0 0 52px;font-size:12px;color:var(--muted)}
-.dpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dpg span{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 8px;padding:7px 6px;border-radius:8px;background:color-mix(in srgb,var(--fg) 4%,transparent);border-top:3px solid}
+.dpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dpg span{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 8px;padding:7px 6px;border-radius:8px;background:color-mix(in srgb,var(--fg) 4%,transparent)}
 .dpg .dp0{border-color:color-mix(in srgb,var(--ac) 22%,var(--panel))}.dpg .dp1{border-color:var(--ac)}.dpg .dp3{border-color:color-mix(in srgb,var(--ac) 48%,var(--panel))}
 .dpg small{font-size:12px;font-weight:600;color:var(--muted)}.dpg b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.dpg i{font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media (max-width:640px){.dpg b{font-size:14px}.dpg i{font-size:11px}}
@@ -1353,7 +1353,7 @@ tr.dim>*{opacity:.42}
 #main table.lct2 tr.pg th{padding-left:20px;font-weight:500;color:var(--fg)}
 #main table.lct2 tr.pg td.g1{font-weight:500}
 @media (min-width:1500px){#main table.lct2{font-size:14px}#main table.lct2 th.nm,#main table.lct2 tbody th{width:150px}}@media (max-width:1100px){#main table.lct2{min-width:980px}}#nav .nlogo-b{display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;text-align:left}#nav .nlogo-b:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
-#kbt{position:fixed;left:50%;top:64%;transform:translate(-50%,8px);z-index:60;display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:16px;background:color-mix(in srgb,var(--fg) 86%,transparent);color:var(--panel);font-size:20px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
+#kbt{position:fixed;left:50%;top:64%;transform:translate(-50%,8px);z-index:60;display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:16px;background:color-mix(in srgb,var(--panel) 35%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 60%,transparent);color:var(--fg);font-size:20px;font-weight:600;box-shadow:0 4px 16px rgba(17,24,39,.10);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap}
 #kbt.on{opacity:1;transform:translate(-50%,0)}
 #kbt b{font-weight:800}
 #kbt span::before{content:"·";margin-right:10px;opacity:.6}
@@ -5206,16 +5206,18 @@ var KIMS = (function () {
       var raw = tn.nodeValue, m = raw.match(/^([+\-\u2212]?)([\d,]+)(\.\d+)?(%?)$/); if (!m) return;
       var dec = m[3] ? m[3].length - 1 : 0, end = parseFloat(m[2].replace(/,/g, '') + (m[3] || '')), comma = m[2].indexOf(',') >= 0;
       var fmt = function (v) { var x = v.toFixed(dec), pr = x.split('.'); if (comma) pr[0] = pr[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return m[1] + pr.join('.') + m[4]; };
-      var t0 = null, D0 = 1300; // 1.3초(2026-11-24 제이)
+      var from = el.dataset.from != null ? parseFloat(el.dataset.from) : 0; delete el.dataset.from; if (!isFinite(from)) from = 0;
+      if (from && Math.abs(from - end) < 1e-9) return;
+      var t0 = null, D0 = from ? 380 : 1300; // 1.3초(2026-11-24 제이) · 바꿀 때는 이전 값부터 0.38초(2026-11-29)
       el.style.minWidth = el.offsetWidth + 'px'; // 숫자가 늘어나며 옆 글자가 흔들리지 않게
       var step = function (ts) {
         if (!tn.isConnected) return;
         if (t0 == null) t0 = ts;
         var q = Math.min(1, (ts - t0) / D0), e = 1 - Math.pow(1 - q, 3);
-        tn.nodeValue = q < 1 ? fmt(end * e) : raw;
+        tn.nodeValue = q < 1 ? fmt(from + (end - from) * e) : raw;
         if (q < 1) window.requestAnimationFrame(step); else el.style.minWidth = '';
       };
-      tn.nodeValue = fmt(0); window.requestAnimationFrame(step);
+      tn.nodeValue = fmt(from); window.requestAnimationFrame(step);
     };
     var io = new window.IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { root: doc.getElementById('scroller'), threshold: 0.4 });
     els.forEach(function (el) { io.observe(el); });
@@ -5421,6 +5423,47 @@ var KIMS = (function () {
       (h3.querySelector(':scope > .vss') || h3).appendChild(w); // 우리점 VS 비교점: 제목 줄이 칸으로 나뉘어 있어 설명 줄 끝에 붙임
     });
   }
+  // 화면 전환 효과(2026-11-29 제이: 1 페이드 + 4 숫자 카운트 + 5 막대 늘고 줄기). 보이는 영역만, 움직임 줄이기 설정이면 끔
+  var FXNUM = /^([+−-]?)([\d,]*\.?\d+)(%p|%|일|개|위|만|백만)?$/;
+  function fxSnap() {
+    if (RM) return null;
+    var doc = window.document, sc = doc.getElementById('scroller'); if (!sc) return null;
+    var r0 = sc.getBoundingClientRect(), top = r0.top - 40, bot = r0.bottom + 40, nums = {}, bars = {};
+    [].forEach.call(doc.querySelectorAll('#main section[id^=sec-], #main .kpis'), function (sec, si) {
+      var q = sec.getBoundingClientRect(); if (q.bottom < top || q.top > bot) return;
+      var key = sec.id || ('k' + si);
+      [].forEach.call(sec.querySelectorAll('b, em, td, strong, .v'), function (el, i) { if (el.children.length) return; var t = el.textContent.trim(); if (FXNUM.test(t)) nums[key + ':' + i] = t; });
+      [].forEach.call(sec.querySelectorAll('i[style*="width"], span[style*="width"]'), function (el, i) { bars[key + ':' + i] = el.style.width; });
+    });
+    var kv = [].map.call(doc.querySelectorAll('#main .kpis .kpi .kv'), function (el) { var tn = el.firstChild; return tn && tn.nodeType === 3 ? tn.nodeValue : null; });
+    return { nums: nums, bars: bars, kv: kv };
+  }
+  function fxPlay(snap) {
+    if (!snap) return;
+    var doc = window.document, anim = [];
+    // 요약 카드 큰 숫자는 countUp 이 0부터 올리던 것을 이전 값부터 짧게(data-from)
+    [].forEach.call(doc.querySelectorAll('#main .kpis .kpi .kv'), function (el, i) { var a = snap.kv[i]; if (a == null) return; var v = parseFloat(String(a).replace(/[,+]/g, '').replace('\u2212', '-')); if (isFinite(v)) el.dataset.from = v; });
+    [].forEach.call(doc.querySelectorAll('#main section[id^=sec-], #main .kpis'), function (sec, si) {
+      var key = sec.id || ('k' + si);
+      [].forEach.call(sec.querySelectorAll('b, em, td, strong, .v'), function (el, i) {
+        var a = snap.nums[key + ':' + i]; if (!a || el.children.length) return; var b = el.textContent.trim(); if (a === b) return;
+        var ma = FXNUM.exec(a), mb = FXNUM.exec(b); if (!ma || !mb || (ma[3] || '') !== (mb[3] || '')) return;
+        var va = Number(ma[2].replace(/,/g, '')) * (ma[1] && ma[1] !== '+' ? -1 : 1), vb = Number(mb[2].replace(/,/g, '')) * (mb[1] && mb[1] !== '+' ? -1 : 1);
+        if (!isFinite(va) || !isFinite(vb)) return;
+        var dec = (mb[2].split('.')[1] || '').length, com = mb[2].indexOf(',') >= 0 || Math.abs(vb) >= 1000, plus = mb[1] === '+', suf = mb[3] || '';
+        anim.push(function (k) { var v = va + (vb - va) * k, x = Math.abs(v), str = com ? x.toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : x.toFixed(dec); el.textContent = (v < 0 && x >= Math.pow(10, -dec) / 2 ? '−' : plus && v > 0 ? '+' : '') + str + suf; if (k >= 1) el.textContent = b; });
+      });
+      [].forEach.call(sec.querySelectorAll('i[style*="width"], span[style*="width"]'), function (el, i) {
+        var w0 = snap.bars[key + ':' + i], w1 = el.style.width; if (!w0 || w0 === w1) return;
+        el.style.transition = 'none'; el.style.width = w0; void el.offsetWidth;
+        el.style.transition = 'width .4s cubic-bezier(.2,.7,.2,1)'; el.style.width = w1;
+        window.setTimeout(function () { el.style.transition = ''; }, 450);
+      });
+    });
+    if (!anim.length || anim.length > 400) return;
+    var t0 = 0, D0 = 380, step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / D0), e = 1 - Math.pow(1 - k, 3); anim.forEach(function (f) { f(e); }); if (k < 1) window.requestAnimationFrame(step); };
+    window.requestAnimationFrame(step);
+  }
   function keepRender(change) {
     // 화면 맨 위 근처에 보이던 항목 제목을 기준으로, 바뀐 뒤에도 같은 화면 위치에 오도록 맞춤
     var doc = window.document, sc = doc.getElementById('scroller'), main = doc.getElementById('main');
@@ -5434,6 +5477,7 @@ var KIMS = (function () {
     var cands = vis.filter(function (x) { return x.t >= -1; }).concat(vis.filter(function (x) { return x.t < -1; }));
     var before = sc.scrollTop;
     if (before < 4) cands = [];
+    var fxs = fxSnap();
     change();
     render(false);
     var hit = cands.filter(function (x) { return doc.getElementById(x.id); })[0];
@@ -5445,6 +5489,7 @@ var KIMS = (function () {
     var bot = st + vh;
     [].forEach.call(main.querySelectorAll('.row.rv'), function (r) { var q = r.getBoundingClientRect(); if (q.top < bot && q.bottom > st - 20) { r.classList.remove('rv'); if (rv) rv.unobserve(r); } });
     main.classList.remove('fx'); void main.offsetWidth; main.classList.add('fx');
+    fxPlay(fxs);
   }
   function goSec(id) {
     var doc = window.document, el = doc.getElementById('sec-' + id), sc = doc.getElementById('scroller');
