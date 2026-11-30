@@ -1213,7 +1213,7 @@ tr.dim>*{opacity:.42}
 #main .itck:focus-within{outline:2px solid var(--ac);outline-offset:1px}
 /* 매입 구분(2026-11-28 제이): 조건 줄 select + 상품 이름 옆 표시 — 직매입 회색, 수수료 주황 */
 #main .itfl select.itpfs{max-width:none;font-weight:600}#main .itfl select.itpfs.on{border-color:var(--ac);color:var(--ac);background:var(--ac-soft)}
-#main .itbl em.ipf{display:inline-block;margin-left:5px;padding:0 5px;border-radius:5px;font-style:normal;font-size:11px;font-weight:700;line-height:17px;vertical-align:1px;white-space:nowrap}#main .itbl em.ipf.d{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted)}#main .itbl em.ipf.c{background:color-mix(in srgb,#f59e0b 18%,transparent);color:#b45309}:root[data-mode=dark] #main .itbl em.ipf.c{color:#fbbf24}#main .itbl em.ipf.o{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted)}
+#main .itbl em.ipf{display:inline-block;margin-left:5px;padding:0 5px;border-radius:5px;font-style:normal;font-size:11px;font-weight:700;line-height:17px;vertical-align:1px;white-space:nowrap}#main .itbl em.ipf.d{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted)}#main .itbl em.ipf.c{background:color-mix(in srgb,#f59e0b 18%,transparent);color:#b45309}:root[data-mode=dark] #main .itbl em.ipf.c{color:#fbbf24}#main .itbl em.ipf.o{background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--muted)}#main .itbl tbody th small em.ipf{margin:0 5px 0 0;vertical-align:0}
 #main .itr3{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 #main .itfl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #main .itfl select{height:36px;max-width:220px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg);font:inherit;font-size:13px}
@@ -4622,7 +4622,7 @@ var KIMS = (function () {
   // 매입 구분(2026-11-28 제이): 조건 줄 필터 + 상품 이름 옆 표시
   var IPFL = [['all', '매입 전체'], ['d', '직매입'], ['c', '수수료매입'], ['cv', '수수료매입 구매처별']]; // cv(2026-11-29 제이): 수수료매입 상품을 구매처 › 상품으로 묶음
   var IPFN = { d: '직매입', c: '수수료', o: '기타 매입' };
-  var pfTag = function (x) { return x && IPFN[x] ? ' <em class="ipf ' + x + '">' + IPFN[x] + '</em>' : ''; };
+  var pfTag = function (x) { return x && IPFN[x] ? '<em class="ipf ' + x + '">' + IPFN[x] + '</em>' : ''; };
   var IQF = [['nm', '상품명', '상품명 · 코드 검색'], ['m1', 'MCH1', 'MCH1 이름 · 코드 검색'], ['mc', 'MC', 'MC 이름 · 코드 검색']];
   // 구매그룹 체크박스 순서(2026-11-28 제이) — 이름 공백 무시, 목록에 없는 구매그룹은 맨 뒤
   var PGORD = ['채소', '청과', '양곡', '수산', '건식', '축산', '공산식품', '공산비식품', '리빙패브릭', '에코마트', 'TO-GO', '즉석델리', '하이퍼공통'];
@@ -4745,9 +4745,10 @@ var KIMS = (function () {
     var iGg = function (a, b) { var gg = iGr(a, b); return '<td class="cs ge gg ' + (gg == null ? '' : gcls(gg)) + '">' + (b > 0 ? pct(gg) : a > 0 ? '신규' : '-') + '</td>'; };
     var iDiff = function (a, b) { if (!a && !b) return '<td class="cs ge">-</td>'; var d = (a || 0) - (b || 0), m = Math.round(d / 10000); return '<td class="cs ge ' + (m ? gcls(d) : '') + '">' + (m ? (m > 0 ? '+' : '−') + Math.abs(m).toLocaleString('ko-KR') : '0') + '</td>'; };
     // 칸 순서(2026-11-28 제이): 매출 만원(금년·전년·성장율) | 매총율(금년·전년·증감) | 판매수량(금년·전년·증감) | 전일 마감 재고수량
-    var line = function (nm, sub, v, sq, attr, cl) {
+    // tag(2026-11-30 제이): 매입 구분 표시는 이름(두 줄에서 잘림) 밖, 코드 줄 맨 앞 — 긴 상품명이면 '수수료'가 잘려 안 보였음
+    var line = function (nm, sub, v, sq, attr, cl, tag) {
       var g = iGr(v[0], v[1]), mr = iMr(v[0], v[4]), mrl = iMr(v[1], v[5]), qg = iGr(v[2], v[3]);
-      return '<tr' + (attr || '') + (cl ? ' class="' + cl + '"' : '') + '><th scope="row"><b>' + nm + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</th>' +
+      return '<tr' + (attr || '') + (cl ? ' class="' + cl + '"' : '') + '><th scope="row"><b>' + nm + '</b>' + (sub || tag ? '<small>' + (tag || '') + (sub || '') + '</small>' : '') + '</th>' +
         '<td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs ge ' + gcls(g) + '">' + (v[1] > 0 ? pct(g) : v[0] ? '신규' : '-') + '</td>' + iGg(v[6], v[7]) +
         (MRAMT ? '<td class="cm mrc">' + (v[4] ? manw(v[4]) : '-') + '</td><td class="cm ly mrc">' + (v[5] ? manw(v[5]) : '-') + '</td><td class="cm ge mrc ' + gcls(iGr(v[4], v[5])) + '">' + (v[5] > 0 ? pct(iGr(v[4], v[5])) : v[4] > 0 ? '신규' : '-') + '</td>'
         : '<td class="cm mrc">' + (mr == null ? '-' : f1(mr * 100) + '%') + '</td><td class="cm ly mrc">' + (mrl == null ? '-' : f1(mrl * 100) + '%') + '</td><td class="cm ge mrc ' + (mr == null || mrl == null ? '' : gcls(mr - mrl)) + '">' + (mr == null || mrl == null ? '-' : sPp((mr - mrl) * 100)) + '</td>') +
@@ -4757,7 +4758,7 @@ var KIMS = (function () {
     var NC = 13;
     var prod = function (r, dep) {
       var on = IT.open[r[0]], v = iv(r, k), m = mcOf(d, r[2]);
-      var tr = line(esc(r[1] || r[0]) + (IT.pf === 'cv' ? '' : pfTag(r[IPF])),esc(r[0].replace(/^0+(?=\d{6})/, '')) + (lv.indexOf('mc') < 0 ? ' · ' + esc(m[0] || '-') : ''), v, r[ISA + 1], ' data-im="' + esc(r[0]) + '" tabindex="0" aria-expanded="' + (on ? 'true' : 'false') + '"', 'lp d' + dep + (on ? ' on' : ''));
+      var tr = line(esc(r[1] || r[0]), esc(r[0].replace(/^0+(?=\d{6})/, '')) + (lv.indexOf('mc') < 0 ? ' · ' + esc(m[0] || '-') : ''), v, r[ISA + 1], ' data-im="' + esc(r[0]) + '" tabindex="0" aria-expanded="' + (on ? 'true' : 'false') + '"', 'lp d' + dep + (on ? ' on' : ''), IT.pf === 'cv' ? '' : pfTag(r[IPF]));
       if (!on) return tr;
       var det = ['M', 'W', 'D'].map(function (kk) {
         var x = iv(r, kk), g = iGr(x[0], x[1]), mr = iMr(x[0], x[4]);
