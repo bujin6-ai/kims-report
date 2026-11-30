@@ -6138,7 +6138,7 @@ var KIMS = (function () {
         qr.addEventListener('pointerover', function (e) { var b = e.target.closest && e.target.closest('.qb'); if (!b) return; qHover = b; if (b._hover && !b.disabled) b._hover(); });
         qr.addEventListener('pointerout', function (e) { var b = e.target.closest && e.target.closest('.qb'); if (b && (!e.relatedTarget || !b.contains(e.relatedTarget))) qHover = null; });
         wrap.addEventListener('pointerdown', function (e) { // 원 바깥을 누르면 닫기(띠 사이 빈칸은 그대로)
-          if (e.target !== wrap) return;
+          if (e.target !== wrap || e.button === 1) return; // 휠 버튼은 아래 mousedown에서 처리
           var dx = e.clientX - qCx, dy = e.clientY - qCy; if (Math.sqrt(dx * dx + dy * dy) > (qFan ? QR + 6 : 222) * qSc) { e.preventDefault(); close(); }
         });
         var inp = qs.querySelector('input');
@@ -6177,6 +6177,16 @@ var KIMS = (function () {
         if (nx) { var key = nx.dataset.ring + '|' + nx.dataset.ang; if (nx._hover) nx._hover(); var f = qr.querySelector('.qb[data-ring="' + key.split('|')[0] + '"][data-ang="' + key.split('|')[1] + '"]'); if (f) f.focus({ preventScroll: true }); }
       };
       doc.addEventListener('mousemove', function (e) { qMouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
+      // 마우스 휠 버튼(가운데 버튼) 클릭으로도 그 자리에서 열기/닫기(2026-11-30 제이). 링크 위에서는 새 탭 열기 그대로, 자동 스크롤은 막음
+      var midHit = false;
+      doc.addEventListener('mousedown', function (e) {
+        if (e.button !== 1) return;
+        var t = e.target; if (t && t.closest && t.closest('a[href]')) return;
+        if (qOpen) { e.preventDefault(); e.stopPropagation(); midHit = true; close(); return; }
+        if (!qOk() || typing(t)) return;
+        e.preventDefault(); e.stopPropagation(); midHit = true; qDown = 0; open(e.clientX, e.clientY);
+      }, true);
+      doc.addEventListener('auxclick', function (e) { if (e.button === 1 && midHit) { midHit = false; e.preventDefault(); } }, true);
       // 한글 입력 상태(ㅂ)에서도 열리게 키 이름이 아니라 키 위치(KeyQ)로 봄 · 열려 있는 동안 화살표는 메뉴가 씀(아래 바 화살표 동작 멈춤)
       window.addEventListener('keydown', function (e) {
         if (e.code === 'KeyQ' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !typing(e.target)) {
