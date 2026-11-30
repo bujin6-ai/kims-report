@@ -214,6 +214,9 @@ body{background:var(--bg)}
 /* 일별 그래프 날짜 팝업 */
 .dcw{position:relative}
 .h3s{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+/* 카드 제목 뒤 위치(2026-11-30 제이): '· 야탑점 · 농산' — 제목보다 작고 흐리게, 한 덩어리로 줄바꿈 */
+.hctx{display:inline-block;margin-left:6px;font-size:.78em;font-weight:600;letter-spacing:-.01em;color:var(--muted);white-space:nowrap;vertical-align:baseline}
+.hctx+small{margin-left:8px}.hctx+.h3s{white-space:nowrap}
 /* 일별 그래프: 왼쪽 → 오른쪽으로 서서히 그려짐 (리빌 전 줄은 들어올 때 시작) */
 .dc svg{animation:wipe 1.4s cubic-bezier(.4,.1,.2,1) .1s both}
 .row.rv:not(.in) .dc svg{animation:none;clip-path:inset(0 100% 0 0)}
@@ -5468,7 +5471,7 @@ var KIMS = (function () {
     var cs = window.getComputedStyle(main), pad = window.innerWidth <= 600 ? 28 : 36;
     CHART_W = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - pad - 2;
     main.innerHTML = html();
-    noteTips(); kpiAcc(); if (!QUIET) countUp();
+    ctxTitles(); noteTips(); kpiAcc(); if (!QUIET) countUp();
     doc.getElementById('nav').innerHTML = navHtml();
     // 차례 등장(0.1초 간격, 9번째부터는 같이) — 처음 열 때·맨 위로 갈 때만. 탭·기간만 바꿀 때는 사이드바·본문이 다시 올라오며 깜빡이지 않게 생략
     if (toTop || !render.done) [].forEach.call(doc.querySelectorAll('#main .kpis, #main .bars, #main .pts, #main .prods, #main .mcl, #main .who, #main .row, #nav .nv'), function (box) {
@@ -5644,6 +5647,27 @@ var KIMS = (function () {
   };
   var tipBox = function (lines) { return '<span class="ifo"><button type="button" class="ifb" aria-label="설명 보기">i</button><span class="ift" role="tooltip">' + lines.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</span></span>'; };
   var kTip = function (label) { var k = String(label).split('<')[0]; return KTIP[k] ? tipBox(KTIP[k]) : ''; };
+  // 카드 제목 뒤 위치 표시(2026-11-30 제이): 점포 화면 '· 야탑점', CD 화면 '· 야탑점 · 농산', 전점 '· 전점'(CD면 '· 전점 · 농산')
+  //   제목 글자 바로 뒤(작은 설명·i·버튼 앞)에 흐린 글씨로. 일부만 다시 그리는 카드도 잡도록 #main 변화를 지켜봄
+  function ctxLabel() {
+    if (ST.v !== 'report') return '';
+    var st = ST.s === 'all' ? '전점' : NAME[ST.s]; if (!st) return '';
+    var tb = ST.t !== 'store' ? TABS.filter(function (t) { return t[0] === ST.t; })[0] : null;
+    return st + (tb ? ' · ' + tb[1] : '');
+  }
+  function ctxTitles() {
+    var doc = window.document, lb = ctxLabel();
+    [].forEach.call(doc.querySelectorAll('#main section.panel > h3, #main section.panel > .ithd > h3'), function (h3) {
+      var old = h3.querySelector(':scope > .hctx');
+      if (old && old.dataset.l === lb) return;
+      if (old) old.remove();
+      if (!lb) return;
+      if (ST.s === 'all' && /킴스 합계/.test(h3.textContent)) return; // '일별 매출 킴스 합계 29점'은 이미 전점이라 적혀 있음
+      var sp = doc.createElement('span'); sp.className = 'hctx'; sp.dataset.l = lb; sp.textContent = '· ' + lb;
+      var at = [].filter.call(h3.childNodes, function (n) { return n.nodeType === 1; })[0];
+      h3.insertBefore(sp, at || null);
+    });
+  }
   function noteTips() {
     var doc = window.document;
     [].forEach.call(doc.querySelectorAll('#main section.panel'), function (sec) {
@@ -5808,6 +5832,7 @@ var KIMS = (function () {
     window.kimsMode = function (m, instant) { m = m === 'stock' || (m === 'item' && itemOk()) || (m === 'loss' && lossOk()) ? m : 'sales'; if (m === MODE && ST.v === 'report') return; var go = function () { MODE = m; ST.v = 'report'; itemEnter(); render(true); }; if (instant) go(); else swapPage(go); };
     if (valid(h[0]) && h[0] !== 'all') { ST.s = h[0]; if (h[1]) ST.t = h[1]; if (D.per[h[2]]) ST.k = h[2]; }
     if (!TABS.some(function (t) { return t[0] === ST.t; })) ST.t = 'store';
+    if (window.MutationObserver) new window.MutationObserver(function () { ctxTitles(); }).observe(doc.getElementById('main'), { childList: true, subtree: true }); // 카드 일부만 다시 그려도 제목 뒤 위치 표시 유지
     doc.querySelector('.seg').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || b.dataset.k === ST.k) return;
       keepRender(function () { ST.k = b.dataset.k; SEGANIM = true; });
