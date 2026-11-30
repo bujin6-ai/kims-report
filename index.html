@@ -3228,7 +3228,7 @@ var KIMS = (function () {
           per.length < 2 ? null : secG('mix', '매출 구성비', c[1] + ' 구매그룹 구성비', mixChart(per.map(function (p) { return [p.name, p.y.gsT, p.y.gsL]; })), 'mix')] : [],
         [sec('detail', '우리점 VS 비교점', '우리점 VS 비교점' + VSSUB + CMPBTN, tables, 'detail')],
         [sec('gb', '잘한·부족한 점', '', gbHtml(gd, bd), 'gb')],
-        [sec('rank', '점포 상세 실적', '점포별 ' + c[1] + ' 실적', rtTable(k, rankTblOf(k, OPEN(), sc, D.groups.filter(function (x) { return x[0] !== D.closed; }), me)))],
+        [rankPgSec(k, c, sc, me)],
         [sec('bars', '그룹 매출 성장율', gn + ' 점포 ' + c[1] + ' 매출', bars(k, me, sc), 'bars'), sec('mc', 'MC 증감', '품목(MC)별 전년 대비 증감', '<p class="note">' + esc(NAME[me]) + ' · 매출 기준 · 백만원 · 그룹 성장율 = ' + gn + ' 다른 점포 합산 전년비' + (mcHasG(mc.up.concat(mc.dn)) ? '' : ' (현재 데이터에 없어 다음 갱신부터 표시)') + '</p>' + (hasData('mc', id) ? mcPgTabs(mc, me + '-' + id, c[2]) : NOT_YET(c[1] + ' MC')), 'mc')],
         [sec('top', '상위 상품', gn + ' 합계 매출 상위 상품', '<p class="note">' + pr.ty + ' 매출 · 백만원 · 점포 중 최고값 파랑, 최저값 빨강 · 밑줄 = ' + esc(NAME[me]) + '</p>' + (hasData('top', id) ? '<ol class="prods">' + items + '</ol>' + (top.length > 10 ? '<button type="button" class="mcmore" aria-expanded="false" title="' + top.length + '개까지 펼치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>' + top.length + '개까지 보기</span></button>' : '') : NOT_YET(c[1] + ' 상품')), 'top')],
       ],
@@ -3281,6 +3281,19 @@ var KIMS = (function () {
   // 점포별 실적 표: 목표 데이터가 있는 기간이면 매출 왼쪽에 목표·달성율
   var hasTg = function (k) { var t = D.target && D.target[k]; return !!(t && Object.keys(t).length); };
   var rtTable = function (k, body) { var w = hasTg(k); return mtab('ms-rank', '<table class="rt mtbl' + (w ? ' tg' : '') + '">' + metricHead('점포', true, true, w) + body + '</table>'); };
+  // 점포 상세 실적 구매그룹 고르기(2026-11-30 제이 "CD로는 볼 수 있는데 구매그룹으로 볼 수가 없네"): CD 화면에서 칩으로 구매그룹 하나만 — CD마다 고른 값 기억
+  function rankPgSec(k, c, sc, me) {
+    var pgs = c[2].filter(function (pg) { var m = M(k, ALL(), scopePg(pg[0])); return m.gsT || m.gsL; });
+    var key = 'rpg-' + c[0], sel = TABSEL[key] || '', cur = pgs.filter(function (pg) { return pg[0] === sel; })[0] || null;
+    if (!cur) sel = '';
+    // 2026-11-30 제이: 우리점 VS 비교점 탭과 같은 모양(회색 틀 + 흰 알약) · '수산 합계 | 수산(DDA) | 건식(DFA)'
+    var chips = pgs.length > 1 ? '<div class="dtbw rpg"><div class="dtb" role="tablist" aria-label="' + esc(c[1]) + ' 구매그룹 고르기"><span class="sgi" aria-hidden="true"></span>' + [['', c[1] + ' 합계']].concat(pgs.map(function (pg) { return [pg[0], pg[1] + '(' + pg[0] + ')']; })).map(function (pg) {
+      return '<label><input type="radio" name="' + key + '" value="' + esc(pg[0]) + '"' + (pg[0] === sel ? ' checked' : '') + '><span>' + esc(pg[1]) + '</span></label>';
+    }).join('') + '</div></div>' : '';
+    var s = sec('rank', '점포 상세 실적', 'x', chips + rtTable(k, rankTblOf(k, OPEN(), cur ? scopePg(cur[0]) : sc, D.groups.filter(function (x) { return x[0] !== D.closed; }), me)));
+    if (cur) s.html = s.html.replace('<section ', '<section data-ctx="' + esc(cur[1]) + '" '); // 제목 뒤 위치 표시에 구매그룹까지(· 대전유성점 · 수산 · 생선)
+    return s;
+  }
   function rankTblOf(k, K, sc, openGroups, me) { // me = 점포 화면에서 내 점포 줄 강조(2026-11-26)
     var gs = K.map(function (p) { return Math.abs(M(k, [p], sc).growth || 0); }).sort(function (a, b) { return a - b; });
     var gmax = gs.length ? gs[Math.floor(gs.length * 0.9)] || gs[gs.length - 1] : 0; // 상위 10% 튀는 값은 막대 끝까지
@@ -3447,7 +3460,7 @@ var KIMS = (function () {
           sec('grpc', '그룹 증감 기여', '그룹별 ' + c[1] + ' 증감 비교', grpChart(k, sc), 'grpc')],
         [secG('grank', '점포 실적 순위', '점포별 ' + c[1] + ' 순위', grankChart(k, sc), 'grank')],
         [sec('mc', 'MC 증감', 'MC 증감', allMc(k, id), 'mc')],
-        [sec('rank', '점포 상세 실적', '점포별 ' + c[1] + ' 실적', rtTable(k, rankTbl))],
+        [rankPgSec(k, c, sc)],
         [sec('quad', '건수×건단가 현황', '건수 × 건단가 증감', quadChart(k, sc), 'quad')],
         [sec('cdheat', '실적 신호등', '점포 × 구매그룹 실적', heatPg)],
       ],
@@ -5400,9 +5413,10 @@ var KIMS = (function () {
       var tbl = [].filter.call(sec.querySelectorAll('table'), function (t) { return t.offsetParent && t.querySelector('thead th') && !t.classList.contains('mxl') && !t.classList.contains('rdt') && !t.classList.contains('itbl'); })[0]; // itbl = 상품 상세 표(위에 검색·필터가 있어 자체 고정) · rdt = 성장율 비교 작은 표(머리 고정하면 위 그래프를 가림)
       if (!tbl || tbl.closest('.hx:not(.mt .hx)')) return;
       var thd = tbl.querySelector('thead');
-      var items = [], h3 = sec.querySelector(':scope > h3'), note = sec.querySelector(':scope > p.note'), seg = sec.querySelector('.msegw, .dtbw');
+      var items = [], h3 = sec.querySelector(':scope > h3'), note = sec.querySelector(':scope > p.note'), seg = sec.querySelector('.msegw, .dtbw:not(.rpg)');
       if (h3) items.push(h3);
       if (note && note.compareDocumentPosition(tbl) & 4) items.push(note);
+      var rpg = sec.querySelector(':scope > .rpg'); if (rpg && rpg.offsetHeight) items.push(rpg); // 점포 상세 실적 구매그룹 칩도 제목과 함께 고정(2026-11-30)
       if (seg && seg.offsetHeight && (seg.compareDocumentPosition(tbl) & 4)) items.push(seg);
       // 우리점 VS 비교점 점포 범례도 제목과 함께 고정(빈틈 덮개에 가려지지 않게)
       var lg = [].filter.call(sec.querySelectorAll('.vsl'), function (x) { return x.offsetHeight && (x.compareDocumentPosition(tbl) & 4); })[0];
@@ -5669,9 +5683,9 @@ var KIMS = (function () {
     return st + (tb ? ' · ' + tb[1] : '');
   }
   function ctxTitles() {
-    var doc = window.document, lb = ctxLabel();
+    var doc = window.document, lb0 = ctxLabel();
     [].forEach.call(doc.querySelectorAll('#main section.panel > h3, #main section.panel > .ithd > h3'), function (h3) {
-      var old = h3.querySelector(':scope > .hctx');
+      var old = h3.querySelector(':scope > .hctx'), px = h3.closest('section.panel'), lb = lb0 && px && px.dataset.ctx ? lb0 + ' · ' + px.dataset.ctx : lb0;
       if (old && old.dataset.l === lb) return;
       if (old) old.remove();
       if (!lb) return;
@@ -5944,6 +5958,11 @@ var KIMS = (function () {
     };
     doc.getElementById('main').addEventListener('click', function (e) { var tr = e.target.closest && e.target.closest('tr.lxr'); if (tr && !e.target.closest('button,a')) lxToggle(tr); });
     doc.getElementById('main').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('lxr')) { e.preventDefault(); lxToggle(e.target); } });
+    // 점포 상세 실적: 구매그룹 탭(2026-11-30) — CD마다 기억
+    doc.getElementById('main').addEventListener('change', function (e) {
+      var n = e.target.name || ''; if (!/^rpg-/.test(n)) return;
+      var v = e.target.value; keepRender(function () { TABSEL[n] = v; saveTabs(); });
+    });
     // 손실 관리 관리 필요 상품: 구매그룹 칩(2026-11-29)
     doc.getElementById('main').addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('.lxpg [data-lpg]'); if (!b) return;
