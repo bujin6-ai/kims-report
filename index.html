@@ -1580,7 +1580,7 @@ tr.dim>*{opacity:.42}
 #main .vsl span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 #main .vsl i{display:inline-block;width:9px;height:9px;border-radius:50%;box-sizing:border-box}
 #main .vsl i.me,#main .vsr b.me{background:var(--ac)}#main .vsl i.c1,#main .vsr i.c1{background:#6b7280}#main .vsl i.c2,#main .vsr i.c2{background:var(--panel);border:2px solid #d97706}
-#main .vsl .vsl-g{margin-left:auto}#main .vsl .vsl-g i{width:18px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--good) 40%,transparent)}
+#main .vsl .vsl-g{margin-left:auto}#main .vsl .vsl-g i{width:18px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--good) 45%,transparent)}
 #main .vsx{border:1px solid var(--line);border-radius:0 0 14px 14px;overflow:clip}
 #main table.vst{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 #main .vst thead th{padding:12px 16px;font-size:13px;font-weight:600;color:var(--muted);text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);box-shadow:none}
@@ -1602,6 +1602,7 @@ tr.dim>*{opacity:.42}
 #main .vsr{padding-top:26px}
 #main .vsr-t{position:relative;height:4px;border-radius:2px;background:color-mix(in srgb,var(--fg) 10%,transparent)}
 #main .vsr-g{position:absolute;left:0;top:0;bottom:0;width:33.3%;border-radius:2px;background:color-mix(in srgb,var(--good) 45%,transparent)}
+#main .vsr-av{position:absolute;top:-5px;width:2px;height:14px;margin-left:-1px;border-radius:1px;background:color-mix(in srgb,var(--good) 85%,var(--fg))}
 #main .vsr i{position:absolute;top:-3px;width:10px;height:10px;border-radius:50%;box-sizing:border-box;transform:translateX(-50%)}
 #main .vsr b.me{position:absolute;top:-7px;width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--ac);transform:translateX(-50%);z-index:1}
 #main .vsr em{position:absolute;top:-28px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;color:var(--ac);white-space:nowrap}
@@ -2586,16 +2587,28 @@ var KIMS = (function () {
       if (r0.r == null || r0.n < 2) return '';
       var pos = function (r) { return ((r.r - 1) / (r.n - 1) * 100).toFixed(1); };
       var dots = rs.slice(1).map(function (r, i) { return r.r == null ? '' : '<i class="c' + (i + 1) + '" style="left:' + pos(r) + '%" title="' + esc(NAME[who[i + 1]]) + ' ' + r.r + '위"></i>'; }).reverse().join('');
-      var x = pos(r0);
-      return '<div class="vsr" role="img" aria-label="' + esc(NAME[me]) + ' 영업 ' + r0.n + '점 중 ' + r0.r + '위"><span class="vsr-a">1위</span><div class="vsr-t"><span class="vsr-g"></span>' + dots +
+      var x = pos(r0), av = avgCut(key), gw = av == null ? null : (av * 100).toFixed(1);
+      var gbar = gw == null ? '<span class="vsr-g"></span>' : '<span class="vsr-g" style="width:' + gw + '%"></span><span class="vsr-av" style="left:' + gw + '%" title="그룹평균 — 여기보다 왼쪽(초록)이 평균보다 좋은 점포"></span>';
+      return '<div class="vsr" role="img" aria-label="' + esc(NAME[me]) + ' 영업 ' + r0.n + '점 중 ' + r0.r + '위"><span class="vsr-a">1위</span><div class="vsr-t">' + gbar + dots +
         '<b class="me" style="left:' + x + '%"></b><em style="left:' + Math.max(9, Math.min(91, Number(x))).toFixed(1) + '%">' + esc(short(me)) + ' ' + r0.r + '위</em></div>' +
         '<span class="vsr-a">' + r0.n + '위</span></div>';
+    };
+    // 2026-11-30 제이: 초록 구간 = 전점 평균(킴스 영업 점포 합계 기준 값)보다 좋은 순위 — 끝은 평균값이 놓이는 자리(앞뒤 점포 값 사이 비례)
+    var avgCut = function (key) {
+      var v = KO.map(function (p) { return M(k, [p], sc)[key]; }).filter(function (x) { return x != null && isFinite(x); }).sort(function (a, b) { return b - a; });
+      var n = v.length; if (n < 2) return null;
+      var a = M(k, KO, sc)[key];
+      if (a == null || !isFinite(a)) a = v.reduce(function (s, x) { return s + x; }, 0) / n; // 합계로 못 구하면 단순 평균
+      var m = v.filter(function (x) { return x > a; }).length;
+      if (m === 0) return 0; if (m === n) return 1;
+      var rr = m + (v[m - 1] - a) / ((v[m - 1] - v[m]) || 1); // m위와 m+1위 사이
+      return Math.max(0, Math.min(1, (rr - 1) / (n - 1)));
     };
     var maxN = 0, nOf = {};
     R.forEach(function (x) { if (x[3]) { var r = rankIn(k, KO, sc, x[3], me); if (r.r != null) { nOf[x[3]] = [x[0].replace(/<small>.*$/, ''), r.n]; maxN = Math.max(maxN, r.n); } } });
     var foot = Object.keys(nOf).filter(function (q) { return nOf[q][1] < maxN; }).map(function (q) { return nOf[q][0] + ' 순위는 ' + nOf[q][1] + '개점 기준'; });
     var ncol = cols.length;
-    var legend = '<div class="vsl">' + who.map(function (p, i) { return '<span><i class="' + (i ? 'c' + i : 'me') + '"></i>' + esc(NAME[p]) + '</span>'; }).join('') + '</div>';
+    var legend = '<div class="vsl">' + who.map(function (p, i) { return '<span><i class="' + (i ? 'c' + i : 'me') + '"></i>' + esc(NAME[p]) + '</span>'; }).join('') + '<span class="vsl-g"><i></i>초록 막대 : 그룹평균</span></div>';
     return '<div class="dtw vsw">' + (caption ? '<h4>' + esc(caption) + '</h4>' : '') + legend +
       '<div class="vsx"><table class="vst n' + ncol + '"><thead><tr><th class="vh">지표</th><th class="dist">' + esc(NAME[me]) + ' 순위 위치 <small>1위 ← → 최하위</small></th><th class="ya">' + esc(NAME[me]) + '</th>' +
       CC.map(function (c, i) { return '<th' + (i === CC.length - 1 ? ' class="gtc"' : '') + '>' + esc(c.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -2618,7 +2631,7 @@ var KIMS = (function () {
           }).join('') + '</tr>';
         }).join('');
       }).join('') + '</tbody></table></div>' +
-      '<p class="vsf">순위 위치 막대의 초록 구간 = 상위 1/3' + (foot.length ? ' · ' + foot.join(' · ') : '') + ' · 값에 마우스를 올리면 전년 값</p></div>';
+      '<p class="vsf">순위 위치 막대의 초록 구간 = 그룹평균보다 좋은 순위' + (foot.length ? ' · ' + foot.join(' · ') : '') + ' · 값에 마우스를 올리면 전년 값</p></div>';
   }
   // 우리점 VS 비교점 펼침(2026-11-24 제이, 11/21 1ac46f5 방식 재사용): 점포 합계 → CD(구매그룹 2개 이상이면 그 아래 구매그룹) / CD 합계 → 구매그룹
   var DEXOPEN = {};
