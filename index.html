@@ -6454,7 +6454,8 @@ var KIMS = (function () {
     gate.hidden = false;
     var first = $(em ? (view === 'request' ? 'aName' : 'aPw') : 'aEmail'); if (first && !('ontouchstart' in window)) first.focus();
     // 처음 접속(이 기기에서 로그인·요청한 적 없음)이면 이용 방법 안내를 자동으로 보여 줌
-    if (view === 'login' && !msg && !em && !store(CK)) setTimeout(function () { if (gate.querySelector('#aForm[data-view=login]')) coach(); }, 700);
+    // 2026-11-30 제이: 0.7초 기다리던 것을 없애고 화면이 그려지는 다음 프레임에 바로(글꼴이 늦게 와서 버튼 위치가 바뀌면 다시 맞춤)
+    if (view === 'login' && !msg && !em && !store(CK)) requestAnimationFrame(function () { if (gate.querySelector('#aForm[data-view=login]')) { coach(); if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(coachPlace); } });
     else closeCoach();
   }
 
@@ -6605,6 +6606,8 @@ var KIMS = (function () {
     PCALM = false; PHTML = ''; lastCheck = Date.now(); // 화면에 들어올 때만 카드 등장 움직임
     drawPortal();
     portal.scrollTop = 0;
+    // 2026-11-30 제이 "팝업이 3초 뒤에 뜸": 서버(약 3초) 응답을 기다리지 않고 저장본으로 공지·데이터 지연 팝업을 바로 띄움 → 서버 응답이 다르면 그때 고침
+    if (P && !P.failed) { maybePop(true); maybeLag(true); }
     refreshPortal();
     if (PV === 'admin') loadUsers();
   }
@@ -6628,7 +6631,10 @@ var KIMS = (function () {
     if (PV === 'home') loadInfo(); // 날씨·뉴스·시세(각자 보관 시간이 지났을 때만 받음)
     return authApi({ action: 'portal' }).then(function (r) {
       if (!r.ok) throw new Error(r.err);
+      r._at = Date.now(); // 받은 시각(저장본의 데이터 지연 팝업을 믿어도 되는지 판단)
+      if (r.notices) r.notices.forEach(function (n) { if (READ[n.key]) n.unread = false; }); // 응답을 기다리는 사이 팝업에서 읽은 공지
       P = r; store(PK, r); SRV = { base: r.base || '', at: Date.now() };
+      fixPop(); // 저장본으로 띄운 팝업이 서버 내용과 다르면 고치거나 닫음
       var a = get() || {}; put({ token: a.token, name: r.name, admin: r.admin, email: a.email });
       if (root.getAttribute('data-view') === 'portal') { if (PV === 'admin' && !r.admin) PV = 'home'; drawPortal(); maybePop(); maybeLag(); }
       prefetchReport(); // 실적 데이터를 미리 받아 둠
@@ -7215,19 +7221,36 @@ var KIMS = (function () {
   function markRead(keys) {
     if (!keys.length) return;
     P.notices.forEach(function (n) { if (keys.indexOf(n.key) >= 0) n.unread = false; });
+    keys.forEach(function (k) { READ[k] = 1; });
     store(PK, P);
     authApi({ action: 'noticeRead', keys: keys }).catch(function () {});
   }
 
   // ── 공지 팝업: 안 본 '팝업' 공지를 메뉴 화면에 들어올 때 한 번 ──
-  var popList = [], popI = 0;
+  var popList = [], popI = 0, popCache = false, lagCache = false, READ = {};
   // 2026-11-27 제이: 팝업 공지 중 가장 최근(작성 시각) 1개만 — 그것을 이미 읽었으면 더 예전 공지는 띄우지 않음
-  function maybePop() {
-    if (popShown || !P || !P.notices) return;
-    var last = P.notices.filter(function (n) { return n.popup && !MINE[n.id]; }).sort(function (a, b) { return (+new Date(b.at) || 0) - (+new Date(a.at) || 0); })[0];
-    popList = last && last.unread ? [last] : [];
+  function popTarget() {
+    var last = P && P.notices ? P.notices.filter(function (n) { return n.popup && !MINE[n.id]; }).sort(function (a, b) { return (+new Date(b.at) || 0) - (+new Date(a.at) || 0); })[0] : null;
+    return last && last.unread ? last : null;
+  }
+  function maybePop(fromCache) {
+    if (popShown || !P || !P.notices || !pop.hidden || root.getAttribute('data-view') !== 'portal') return;
+    var last = popTarget();
+    popList = last ? [last] : [];
     if (!popList.length) return;
-    popShown = true; popI = 0; drawPop();
+    popShown = true; popCache = !!fromCache; popI = 0; drawPop();
+  }
+  // 서버 응답이 왔을 때: 저장본으로 띄운 팝업이 아직 열려 있으면 서버 내용과 맞춰 봄(다른 기기에서 읽음·새 공지·데이터 반영됨)
+  function fixPop() {
+    if (pop.hidden) { popCache = lagCache = false; return; }
+    if (popCache && pop.querySelector('#popT')) {
+      var t = popTarget(), cur = popList[popI];
+      if (!t) { closePop(); } else if (!cur || t.key !== cur.key) { popList = [t]; popI = 0; drawPop(); }
+    } else if (lagCache && pop.querySelector('.plagm')) {
+      var L = lagInfo(P.base);
+      if (!L) closePop(); else if (popTarget() && !popShown) { closePop(); lagShown = false; } // 새 공지가 먼저(공지 닫으면 지연 안내가 이어서 뜸) else if (L.key !== lagCache) { closePop(); lagShown = false; maybeLag(); }
+    }
+    popCache = lagCache = false;
   }
   function drawPop() {
     var n = popList[popI]; if (!n) return closePop();
@@ -7237,16 +7260,18 @@ var KIMS = (function () {
     pop.hidden = false;
     var b = pop.querySelector('[data-pop=ok]'); if (b) b.focus();
   }
-  function closePop() { pop.hidden = true; pop.innerHTML = ''; }
+  function closePop() { pop.hidden = true; pop.innerHTML = ''; popCache = lagCache = false; }
   // ── 데이터 지연 팝업: 기준일이 어제보다 이전이면 접속할 때마다 한 번 ──
   // 2026-11-29 제이: '리포트 보기'·'확인'은 닫기만(다시 접속하면 또 뜸), '오늘 다시 보지 않기'는 이 기기에서 오늘(한국 날짜) 하루 안 뜸
   var LK = 'kims-lag-off', lagShown = false;
   function kstToday() { return ymd(Date.now() + 9 * 3600e3); }
   var LAG_OFF = '<button type="button" class="pbtn plagx" data-pop="lag-off">오늘 다시 보지 않기</button>';
-  function maybeLag() {
+  function maybeLag(fromCache) {
     if (lagShown || !pop.hidden || !P || P.failed || root.getAttribute('data-view') !== 'portal') return;
+    // 저장본은 오늘(오전 9시 갱신 기준 같은 날 = UTC 날짜) 받은 것만 믿음 — 어제 받은 저장본이면 그사이 데이터가 바뀌었을 수 있어 서버 응답을 기다림
+    if (fromCache && !(P._at && ymd(P._at) === ymd(Date.now()))) return;
     var L = lagInfo(P.base); if (!L || store(LK) === kstToday()) return;
-    lagShown = true;
+    lagShown = true; lagCache = fromCache ? L.key : false;
     if (L.pre) {
       pop.innerHTML = '<div class="pmod plagm pre" role="dialog" aria-modal="true" aria-labelledby="lagT" aria-describedby="lagD"><span class="plagi">' + ICON.late + '</span>' +
         '<p class="plagk">데이터 업데이트 안내</p><h2 id="lagT">아직 어제 실적이 반영되지 않았어요</h2>' +
@@ -7550,6 +7575,8 @@ var KIMS = (function () {
   }
 
   if (!API || /API_URL_HERE/.test(API)) { setView('gate'); gate.innerHTML = '<div class="gw one"><form class="gcard"><h2>설정 필요</h2><p class="gm err">Apps Script 웹 앱 주소가 아직 들어 있지 않습니다.</p></form></div>'; gate.hidden = false; return; }
-  dataInit().then(route, route);
+  // 로그인 전이면 저장본(IndexedDB)을 기다리지 않고 바로 로그인 화면·처음 접속 안내를 보여 줌(2026-11-30)
+  var boot = dataInit(); if (!(get() || {}).token) route();
+  boot.then(function () { if ((get() || {}).token) route(); }, function () { if ((get() || {}).token) route(); });
 })();
 </script></body></html>
