@@ -3676,8 +3676,8 @@ var KIMS = (function () {
   // 화면 종류(사이드 메뉴 버튼): [id, 이름, 아이콘] — 상품 상세(item)는 2026-11-27
   var MODES = [['sales', '매출 리포트', 'stats'], ['stock', '재고 데이터', 'box'], ['item', '상품 상세', 'tag'], ['loss', '손실 관리', 'loss']]; // 손실 관리 2026-11-28
   // 상품 상세로 들어올 때 전점이면 설정의 기준 점포로(없으면 점포 고르기 화면)
-  // 상품 상세는 우선 관리자만(2026-11-27 제이): 웹 = 관리자 로그인, 로컬 미리보기 = KIMS_ITEM_SRC 가 있을 때만 · 서버(Apps Script item)도 관리자만 내려줌
-  var itemOk = function () { return WEB ? !!WEB.admin : typeof window !== 'undefined' && !!window.KIMS_ITEM_SRC; };
+  // 상품 상세: 2026-12-02 제이 — 관리자만 → 로그인한 모든 사용자(Apps Script item_ 도 같이 열림)
+  var itemOk = function () { return WEB ? true : typeof window !== 'undefined' && !!window.KIMS_ITEM_SRC; };
   function itemEnter() { if (MODE === 'item' && ST.s === 'all' && S && S.store && S.store !== 'all' && NAME[S.store] && GRP[S.store] !== D.closed) ST.s = S.store; }
   var SDAYS = function (a, c) { return c > 0 ? a / (c / 30) : null; };
   var catCodes = function (id) { var c = D.storeCats.filter(function (x) { return x[0] === id; })[0]; return c ? c[2].map(function (g) { return g[0]; }) : []; };
@@ -7002,8 +7002,7 @@ var KIMS = (function () {
         '<span class="hdate"><small>최근 반영일' + (sb && sb > (store(SEENK) || '') ? '<i class="hnew" title="새 실적이 들어왔어요(리포트를 열면 사라짐)">NEW</i>' : '') + '</small><b>' + (sb ? dLab(sb, true) : '확인 중…') + '</b></span>' +
         (L ? '<span class="plag' + (L.pre ? ' pre' : '') + '">' + ICON.late + '<span>' + L.short + (L.pre ? ' 실적은 오전 9시에 반영돼요' : ' 실적은 서버 문제로 반영이 늦어지고 있어요') + '</span></span>' : '') + '</button>' +
       '<button type="button" class="hcard stk" data-menu="stock" style="--i:1"><span class="hic">' + ICON.stock + '</span><span class="hgo">열기 →</span><span class="hct"><b>재고 데이터</b><small>점포·CD·구매그룹 재고</small></span>' + stkDays() + '</button>' +
-      (admin ? '<button type="button" class="hcard itm" data-menu="item" style="--i:2"><span class="hic">' + ICON.ver + '</span><span class="hgo">열기 →</span><span class="hct"><b>상품 상세</b><small>점포별 상품 매출·재고 · 관리자</small></span></button>' // 상품 상세는 우선 관리자만(2026-11-27)
-        : '<button type="button" class="hcard soon" data-menu="soon1" style="--i:2"><span class="hct"><b>준비중</b><small>새 메뉴 자리</small></span></button>') +
+      '<button type="button" class="hcard itm" data-menu="item" style="--i:2"><span class="hic">' + ICON.ver + '</span><span class="hgo">열기 →</span><span class="hct"><b>상품 상세</b><small>점포별 상품 매출·재고</small></span></button>' + // 상품 상세: 2026-12-02 제이 — 로그인한 모든 사용자
       (lossOpen() ? '<button type="button" class="hcard los" data-menu="loss" style="--i:3"><span class="hic">' + ICON.loss + '</span><span class="hgo">열기 →</span><span class="hct"><b>손실 관리</b><small>마크다운·폐기·재고차이' + (LOSS_PUBLIC ? '' : ' · 관리자') + '</small></span></button>' // 손실 관리는 완성 전까지 관리자만(2026-11-28 제이)
         : '<button type="button" class="hcard soon" data-menu="soon2" style="--i:3"><span class="hct"><b>준비중</b><small>새 메뉴 자리</small></span></button>') + '</div>';
     var adm = admin ? '<section class="hadm"><h2 class="hsec adm">관리자 전용</h2><div class="hagrid">' +
@@ -7686,7 +7685,7 @@ var KIMS = (function () {
       var m = t.dataset.menu;
       if (m === 'report') go('report');
       else if (m === 'stock') go('stk');
-      else if (m === 'item' && (P ? P.admin : (get() || {}).admin)) go('itm');
+      else if (m === 'item') go('itm');
       else if (m === 'loss' && lossOpen()) go('los');
       else if (m === 'notice') go('notice');
       else if (m === 'admin') go('admin');
