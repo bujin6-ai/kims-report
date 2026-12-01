@@ -2178,6 +2178,9 @@ var KIMS = (function () {
   var D = null, CHART_W = 0; // 일별 그래프 그릴 폭(px, 화면에서 잼)
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var PNAME = { L: '전월', M: '월간', W: '주간', D: '전일' }; // L 전월(2026-12-01 제이)
+  // 일별 그래프·날씨·추세선의 달(2026-12-01 제이): 전월을 고르면 지난달 1일~말일, 아니면 이번 달 — mm 날짜 짝, base 그 달 마지막 실적일, lym 전년 월마감
+  var CM = function () { return ST.k === 'L' && D.mmL ? { L: 1, mm: D.mmL, base: D.mmL[D.mmL.length - 1].ty, lym: D.lymonthL || {} } : { mm: D.mm, base: D.base, lym: D.lymonth }; };
+  var wxK = function (city) { return ST.k === 'L' && D.mmL ? city + '|L' : city; };
 
   // ── 표기 ──
   // 매출 금액 = 백만원 단위 (1천만원 미만은 소수 1자리)
@@ -2315,7 +2318,7 @@ var KIMS = (function () {
   function dailyChart(me, cid, lym) {
     var src = ((D.daily[me] || {})[cid]) || {};
     if (!Object.keys(src).length) return '';
-    var map = D.mm, L = map.length, bd = Number(D.base.slice(8));
+    var cm = CM(), map = cm.mm, L = map.length, bd = Number(cm.base.slice(8));
     var wdi = function (s) { return new Date(s + 'T00:00:00Z').getUTCDay(); };
     var md = function (s) { return Number(s.slice(5, 7)) + '/' + Number(s.slice(8)); };
     var pts = map.map(function (r) {
@@ -2348,7 +2351,7 @@ var KIMS = (function () {
       return out.join('');
     };
     var svg = '<svg class="' + (COL < 42 && !ST ? 'tight' : '') + (ST ? ' stg' : '') + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(NAME[me]) + ' 일별 매출, 금년과 전년">' +
-      '<rect class="bd" x="' + (PL + (bd - 1) * COL) + '" y="4" width="' + COL + '" height="' + (H - 8) + '" rx="8"/>' +
+      (cm.L ? '' : '<rect class="bd" x="' + (PL + (bd - 1) * COL) + '" y="4" width="' + COL + '" height="' + (H - 8) + '" rx="8"/>') +
       '<line class="ax" x1="' + PL + '" x2="' + (W - PR) + '" y1="' + (TOP + PH) + '" y2="' + (TOP + PH) + '"/>' +
       '<path class="ly" d="' + path(lyP.map(function (p) { return [x(p.d), y(p.lyAmt)]; })) + '"/>' +
       lyP.map(function (p) { return '<circle class="ly" cx="' + x(p.d).toFixed(1) + '" cy="' + y(p.lyAmt).toFixed(1) + '" r="3"><title>전년 ' + md(p.ly) + '(' + WD[wdi(p.ly)] + ') ' + man(p.lyAmt) + '백만</title></circle>'; }).join('') +
@@ -2360,7 +2363,7 @@ var KIMS = (function () {
       (tyP.map(function (p) { return '<rect class="hit" data-d="' + p.d + '" tabindex="0" role="button" aria-label="' + md(p.ty) + ' 실적 보기" x="' + (PL + (p.d - 1) * COL) + '" y="0" width="' + COL + '" height="' + H + '"/>'; }).join('')) +
       (pts.filter(function (p) { return p.tyAmt == null && p.lyAmt != null; }).map(function (p) { return '<rect class="hit fut" data-d="' + p.d + '" data-fut="1" tabindex="0" role="button" aria-label="' + md(p.ty) + ' 전년 실적 보기" x="' + (PL + (p.d - 1) * COL) + '" y="0" width="' + COL + '" height="' + H + '"/>'; }).join('')) +
       pts.map(function (p) { var w = wdi(p.ty); return '<text class="dt' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + '" x="' + x(p.d).toFixed(1) + '" y="' + DY + '" text-anchor="middle">' + (ST ? p.d + '<tspan x="' + x(p.d).toFixed(1) + '" dy="16">' + WD[w] + '</tspan>' : p.d + '(' + WD[w] + ')') + '</text>'; }).join('') + '</svg>';
-    return '<section class="panel dc"><h3>일별 매출</h3><p class="lg"><span class="sw ty"></span>금년 <span class="sw lyl"></span>전년 <span class="unit">· ' + (me === 'ALL' ? '억원' : '백만원') + '</span>' +
+    return '<section class="panel dc"><h3>일별 매출</h3><p class="lg">' + (cm.L ? '<b>' + Number(cm.base.slice(5, 7)) + '월(전월)</b> · ' : '') + '<span class="sw ty"></span>금년 <span class="sw lyl"></span>전년 <span class="unit">· ' + (me === 'ALL' ? '억원' : '백만원') + '</span>' +
       (lym ? ' <span class="lym">전년 월마감 매출 <b>' + (me === 'ALL' ? (lym[0] / 1e8).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '억원' : man(lym[0]) + '백만원') + '</b> · 전년 월마감 매총율 <b>' + (lym[0] ? (lym[1] / lym[0] * 100).toFixed(1) : '-') + '%</b></span>' : '') +
       '</p><div class="dcs"><div class="dcw" data-me="' + me + '" data-cid="' + cid + '" style="width:' + W + 'px">' + svg + '<div class="tip" hidden></div></div></div></section>';
   }
@@ -2412,8 +2415,8 @@ var KIMS = (function () {
   // 매출 카드 미니 추세선: 이번 달 최근 7일 금년(파랑)·전년(회색)
   function spark(me, cid) {
     if (me === 'ALL') aggDaily();
-    var src = ((D.daily[me] || {})[cid]) || {}, bd = Number(D.base.slice(8));
-    var rows = D.mm.filter(function (r) { return r.d <= bd; }).slice(-7);
+    var cm = CM(), src = ((D.daily[me] || {})[cid]) || {}, bd = Number(cm.base.slice(8));
+    var rows = cm.mm.filter(function (r) { return r.d <= bd; }).slice(-7);
     var ty = rows.map(function (r) { return src[r.ty]; }), ly = rows.map(function (r) { return r.ly ? src[r.ly] : null; });
     if (rows.length < 2 || ty.every(function (v) { return v == null; })) return '';
     var all = ty.concat(ly).filter(function (v) { return v != null; }), mx = Math.max.apply(null, all), mn = Math.min.apply(null, all.concat([mx * 0.6]));
@@ -2763,24 +2766,25 @@ var KIMS = (function () {
   var kstToday = function () { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); };
   var addDay = function (d, n) { return new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); };
   function wxLoad(city) {
-    if (WX.data[city] || WX.busy[city]) return WX.busy[city] || Promise.resolve(WX.data[city]);
-    var c = WXCITY[city], mm = D.mm, today = kstToday(), key = 'kims-wx-' + city + '-' + D.base + '-' + today;
-    try { var hit = window.localStorage.getItem(key); if (hit) { WX.data[city] = JSON.parse(hit); return Promise.resolve(WX.data[city]); } } catch (e) {}
+    var wk = wxK(city);
+    if (WX.data[wk] || WX.busy[wk]) return WX.busy[wk] || Promise.resolve(WX.data[wk]);
+    var c = WXCITY[city], mm = CM().mm, today = kstToday(), key = 'kims-wx-' + city + '-' + CM().base + '-' + today;
+    try { var hit = window.localStorage.getItem(key); if (hit) { WX.data[wk] = JSON.parse(hit); return Promise.resolve(WX.data[wk]); } } catch (e) {}
     var q = function (u) { return window.fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
     var ll = 'latitude=' + c[1] + '&longitude=' + c[2] + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FSeoul';
     var tyFrom = mm[0].ty, tyTo = mm[mm.length - 1].ty, fcTo = addDay(today, 15); if (tyTo > fcTo) tyTo = fcTo;
     var lys = mm.map(function (r) { return r.ly; }).filter(Boolean).sort();
     var pick = function (j) { var o = {}; if (j && j.daily) j.daily.time.forEach(function (t, i) { o[t] = [j.daily.weather_code[i], j.daily.temperature_2m_max[i], j.daily.temperature_2m_min[i], j.daily.precipitation_sum[i]]; }); return o; };
-    WX.busy[city] = Promise.all([
+    WX.busy[wk] = Promise.all([
       q('https://api.open-meteo.com/v1/forecast?' + ll + '&start_date=' + tyFrom + '&end_date=' + tyTo),
       q('https://archive-api.open-meteo.com/v1/archive?' + ll + '&start_date=' + lys[0] + '&end_date=' + lys[lys.length - 1])
     ]).then(function (r) {
       var o = pick(r[0]), l = pick(r[1]); for (var k in l) o[k] = l[k];
-      WX.data[city] = o; delete WX.busy[city];
+      WX.data[wk] = o; delete WX.busy[wk];
       try { window.localStorage.setItem(key, JSON.stringify(o)); } catch (e) {}
       return o;
-    }, function (e) { delete WX.busy[city]; WX.err[city] = true; throw e; });
-    return WX.busy[city];
+    }, function (e) { delete WX.busy[wk]; WX.err[wk] = true; throw e; });
+    return WX.busy[wk];
   }
   // 날씨 아이콘(SVG, 기기마다 같은 모양)
   function wxSvg(c, sz) {
@@ -2798,7 +2802,7 @@ var KIMS = (function () {
     return '<svg class="wi" viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" aria-hidden="true">' + inner + '</svg>';
   }
   function wxHtml(city, dp, today) {
-    var w = WX.data[city] || {}, mm = D.mm, first = new Date(Date.parse(mm[0].ty + 'T00:00:00Z')).getUTCDay(), base = D.base;
+    var cm = CM(), w = WX.data[wxK(city)] || {}, mm = cm.mm, first = new Date(Date.parse(mm[0].ty + 'T00:00:00Z')).getUTCDay(), base = cm.base;
     var tip = function (x) { return wxTxt(x[0]) + ' · 최고 ' + Math.round(x[1]) + '° 최저 ' + Math.round(x[2]) + '°' + (x[3] ? ' · 강수 ' + f1(x[3]) + 'mm' : ''); };
     var rain = function (x) { return x[3] >= 1 ? '<em>' + Math.round(x[3]) + 'mm</em>' : ''; };
     var tyCell = function (x) {
@@ -2862,13 +2866,13 @@ var KIMS = (function () {
       if (p === 'ALL') aggDaily();
       var dp = (D.daily[p] || {})[k];
       var draw = function () { if (box.isConnected) { box.innerHTML = wxHtml(city, dp, today); stickHeads(); } };
-      if (WX.data[city]) { draw(); return; }
+      if (WX.data[wxK(city)]) { draw(); return; }
       if (!window.fetch) { box.innerHTML = '<p class="note pend">이 화면에서는 날씨를 불러올 수 없습니다.</p>'; return; }
       wxLoad(city).then(draw, function () { if (box.isConnected) box.innerHTML = '<p class="note pend">날씨를 불러오지 못했습니다(인터넷 연결 또는 날씨 서비스 접속이 막혀 있을 수 있음). 웹 주소로 열면 표시됩니다.</p>'; });
     });
   }
   var dailySec = function (me, cid) {
-    var h = dailyChart(me, cid, (D.lymonth[me] || {})[cid]);
+    var h = dailyChart(me, cid, (CM().lym[me] || {})[cid]);
     return h ? { id: 'daily', nav: '일별 매출', opt: 'daily', html: wxInDaily(h.replace('<section class="panel dc">', '<section class="panel dc" id="sec-daily">'), [me], cid, cid === 'store' ? '점포' : (D.storeCats.filter(function (x) { return x[0] === cid; })[0] || [0, ''])[1]) } : null;
   };
   function gbHtml(gd, bd) {
@@ -3419,19 +3423,21 @@ var KIMS = (function () {
   // ── 전점 일별 합계 (킴스 합계 29점, 영업중단 점포 포함) ──
   function aggDaily() {
     if (D.daily.ALL) return;
-    var agg = {}, lym = {};
+    var agg = {}, lym = {}, lymL = {};
     ALL().forEach(function (p) {
       var dp = D.daily[p] || {};
       for (var cat in dp) { var a = agg[cat] = agg[cat] || {}; for (var dt in dp[cat]) a[dt] = (a[dt] || 0) + dp[cat][dt]; }
-      var lp = D.lymonth[p] || {};
-      for (var c2 in lp) { var l = lym[c2] = lym[c2] || [0, 0]; l[0] += lp[c2][0]; l[1] += lp[c2][1]; }
+      [[D.lymonth, lym], [D.lymonthL || {}, lymL]].forEach(function (z) {
+        var lp = z[0][p] || {};
+        for (var c2 in lp) { var l = z[1][c2] = z[1][c2] || [0, 0]; l[0] += lp[c2][0]; l[1] += lp[c2][1]; }
+      });
     });
-    D.daily.ALL = agg; D.lymonth.ALL = lym; NAME.ALL = '킴스 ' + ALL().length + '점';
+    D.daily.ALL = agg; D.lymonth.ALL = lym; if (D.lymonthL) D.lymonthL.ALL = lymL; NAME.ALL = '킴스 ' + ALL().length + '점';
   }
   function allDailySec(cid, cname) {
     aggDaily();
     if (!hasData('daily', cid)) return sec('daily', '일별 매출', '일별 매출', NOT_YET(cname + ' 일별'), 'daily');
-    var h = dailyChart('ALL', cid, (D.lymonth.ALL || {})[cid]);
+    var h = dailyChart('ALL', cid, (CM().lym.ALL || {})[cid]);
     if (!h) return null;
     return { id: 'daily', nav: '일별 매출', opt: 'daily', html: wxInDaily(h.replace('<section class="panel dc">', '<section class="panel dc" id="sec-daily">').replace('<h3>일별 매출</h3>', '<h3>일별 매출 <small class="h3s">킴스 합계 ' + ALL().length + '점</small></h3>'), OPEN(), cid, cid === 'store' ? '킴스 합계' : '킴스 ' + cname) };
   }
@@ -3513,11 +3519,11 @@ var KIMS = (function () {
   // ── 일별 그래프 날짜 팝업: 그날 CD별 매출 성장율 (전년 비교일 = 그래프와 같은 규칙) ──
   var TIP_CATS = [['nongsan', '농산'], ['susan', '수산'], ['chuksan', '축산'], ['gongsan', '공산'], ['living', '리빙'], ['deli', '델리']];
   function tipHtml(me, d, cid) {
-    var r = D.mm[d - 1], dd = D.daily[me] || {};
+    var cm = CM(), r = cm.mm[d - 1], dd = D.daily[me] || {};
     var wd = function (s) { return WD[new Date(s + 'T00:00:00Z').getUTCDay()]; };
     var lab = function (s) { return Number(s.slice(5, 7)) + '/' + Number(s.slice(8)) + '(' + wd(s) + ')'; };
     // 잔여 기간(아직 실적 없는 날): 전년 같은 요일 실적만
-    if (r.d > Number(D.base.slice(8))) {
+    if (r.d > Number(cm.base.slice(8))) {
       var who2 = me === 'ALL' ? '킴스 전체' : esc(NAME[me] || '');
       var lv = function (key) { var v = r.ly && dd[key] ? dd[key][r.ly] : null; return v == null ? '-' : man(v) + '백만'; };
       var one = function (name, key, c2) { return dd[key] ? '<li' + (c2 ? ' class="' + c2 + '"' : '') + '><span>' + esc(name) + '</span><em>' + lv(key) + '</em></li>' : ''; };
