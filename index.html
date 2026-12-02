@@ -4852,7 +4852,7 @@ var KIMS = (function () {
         var x = iv(r, kk), g = iGr(x[0], x[1]), mr = iMr(x[0], x[4]);
         return '<li><span>' + PNAME[kk] + ' <small>' + esc(d.per[kk][0]) + '</small></span><b>' + manw(x[0]) + '<small>만원</small></b><em class="' + gcls(g) + '">' + (x[1] > 0 ? pct(g) : x[0] ? '신규' : '-') + '</em><i>판매 ' + qn(x[2]) + '개 · 전년 ' + qn(x[3]) + '</i><i>매총율 ' + (mr == null ? '-' : f1(mr * 100) + '%') + '</i></li>';
       }).join('');
-      return tr + '<tr class="itd"><td colspan="' + NC + '"><ul class="itdl">' + det + '<li class="stk"><span>전일 마감 재고 <small>' + esc(d.sbase || d.base) + '</small></span><b>' + qn(r[ISA + 1]) + '<small>개</small></b><i>' + (r[IPF] && IPFN[r[IPF]] ? (r[IPF] === 'c' ? '수수료매입' + (vdOf(d, r) ? ' ' + esc(vdOf(d, r)[1] || vdOf(d, r)[0]) : '') : IPFN[r[IPF]]) + ' · ' : '') + esc(pgName(r[3])) + (m[1] ? ' · ' + esc(m1Label(m[1])) : '') + (m[2] ? ' · MC ' + esc(m[2]) : '') + '</i></li></ul></td></tr>';
+      return tr + '<tr class="itd"><td colspan="' + NC + '"><ul class="itdl">' + det + '</ul></td></tr>'; // 전일 마감 재고 카드 제거(2026-12-02 제이)
     };
     var arr = function (key) { var on = IT.sort === key; return '<i class="sa' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? (IT.dir < 0 ? '▼' : '▲') : '▲▼') + '</i>'; };
     var sh = function (key, txt, cl, extra) {
