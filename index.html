@@ -6696,7 +6696,7 @@ var KIMS = (function () {
     });
   }
   function idbDo(mode, fn) { return new Promise(function (ok) { try { var t = IDB.transaction('kv', mode), st = t.objectStore('kv'), q = fn(st); t.oncomplete = function () { ok(q && q.result); }; t.onerror = t.onabort = function () { ok(undefined); }; } catch (e) { ok(undefined); } }); }
-  function dataInit() { // 시작할 때 한 번: IndexedDB 에서 저장본을 꺼내 메모리에(예전 localStorage 저장본은 옮기고 지움). 1.5초 넘게 걸리면 그냥 진행
+  function dataInit() { // 시작할 때 한 번: IndexedDB 에서 저장본을 꺼내 메모리에(예전 localStorage 저장본은 옮기고 지움). 다 읽으면 끝나는 약속(최대 6초)
     var done = idbOpen().then(function (db) {
       if (!db) return; IDB = db;
       return idbDo('readonly', function (st) { return st.get('data'); }).then(function (v) {
@@ -6706,10 +6706,10 @@ var KIMS = (function () {
         MEM = v || null; MEMOK = true;
       });
     });
-    return Promise.race([done, new Promise(function (ok) { setTimeout(ok, 1500); })]);
+    return Promise.race([done, new Promise(function (ok) { setTimeout(ok, 6000); })]);
   }
   function wipeLocal() { // 로그아웃: 실적 저장본·상품 상세 저장본(IndexedDB 'kv' 전체)과 상품 저장 목록 지움
-    MEM = null; lsStore('kims-data', null); lsStore('kims-item-keys', null);
+    MEM = null; HC = {}; lsStore('kims-data', null); lsStore('kims-item-keys', null); lsStore(HCK, null);
     return IDB ? idbDo('readwrite', function (st) { return st.clear(); }) : Promise.resolve();
   }
   var store = function (k, v) {
@@ -6972,6 +6972,7 @@ var KIMS = (function () {
     if (!P) P = store(PK); // 지난번 내용 먼저
     if (P) drawPortal();
     if (PV === 'home') loadInfo(); // 날씨·뉴스·시세(각자 보관 시간이 지났을 때만 받음)
+    prefetchReport(); // 2026-12-02: 메뉴 정보(약 3초) 응답을 기다리지 않고 실적 데이터도 동시에 받기 시작(예전엔 차례로 받아 3~5초 더 걸림)
     return authApi({ action: 'portal' }).then(function (r) {
       if (!r.ok) throw new Error(r.err);
       r._at = Date.now(); // 받은 시각(저장본의 데이터 지연 팝업을 믿어도 되는지 판단)
@@ -7029,10 +7030,10 @@ var KIMS = (function () {
     var ur = unread().length, qo = P && P.inq ? P.inq.open : 0;
     var menu = '<div class="hgrid">' +
       '<button type="button" class="hcard rep' + (L ? ' late' : '') + '" data-menu="report" style="--i:0"><span class="hic">' + ICON.bars + '</span><span class="hgo">열기 →</span>' +
-        '<span class="hct"><b class="shiny">매출 리포트</b><small>킴스클럽 매출 실적</small></span>' + week7() +
+        '<span class="hct"><b class="shiny">매출 리포트</b><small>킴스클럽 매출 실적</small></span>' + hc('w7', week7) +
         '<span class="hdate"><small>최근 반영일' + (sb && sb > (store(SEENK) || '') ? '<i class="hnew" title="새 실적이 들어왔어요(리포트를 열면 사라짐)">NEW</i>' : '') + '</small><b>' + (sb ? dLab(sb, true) : '확인 중…') + '</b></span>' +
         (L ? '<span class="plag' + (L.pre ? ' pre' : '') + '">' + ICON.late + '<span>' + L.short + (L.pre ? ' 실적은 오전 9시에 반영돼요' : ' 실적은 서버 문제로 반영이 늦어지고 있어요') + '</span></span>' : '') + '</button>' +
-      '<button type="button" class="hcard stk" data-menu="stock" style="--i:1"><span class="hic">' + ICON.stock + '</span><span class="hgo">열기 →</span><span class="hct"><b>재고 데이터</b><small>점포·CD·구매그룹 재고</small></span>' + stkDays() + '</button>' +
+      '<button type="button" class="hcard stk" data-menu="stock" style="--i:1"><span class="hic">' + ICON.stock + '</span><span class="hgo">열기 →</span><span class="hct"><b>재고 데이터</b><small>점포·CD·구매그룹 재고</small></span>' + hc('sd', stkDays) + '</button>' +
       '<button type="button" class="hcard itm" data-menu="item" style="--i:2"><span class="hic">' + ICON.ver + '</span><span class="hgo">열기 →</span><span class="hct"><b>상품 상세</b><small>점포별 상품 매출·재고</small></span></button>' + // 상품 상세: 2026-12-02 제이 — 로그인한 모든 사용자
       (lossOpen() ? '<button type="button" class="hcard los" data-menu="loss" style="--i:3"><span class="hic">' + ICON.loss + '</span><span class="hgo">열기 →</span><span class="hct"><b>손실 관리</b><small>마크다운·폐기·재고차이' + (LOSS_PUBLIC ? '' : ' · 관리자') + '</small></span></button>' // 손실 관리는 완성 전까지 관리자만(2026-11-28 제이)
         : '<button type="button" class="hcard soon" data-menu="soon2" style="--i:3"><span class="hct"><b>준비중</b><small>새 메뉴 자리</small></span></button>') + '</div>';
@@ -7053,7 +7054,7 @@ var KIMS = (function () {
   function homeWrap(a) {
     homeView(a);
     return '<div class="hwrap"><div class="hcol"><div class="hhead">' + HV.head + '</div><div class="hmid">' + HV.lay + '</div>' +
-      '<div class="hsum">' + sumMtd() + sumClock() + '</div>' + (HV.adm ? '<div class="hbot">' + HV.adm + '</div>' : '') + '</div>' +
+      '<div class="hsum">' + hc('mtd', sumMtd) + sumClock() + '</div>' + (HV.adm ? '<div class="hbot">' + HV.adm + '</div>' : '') + '</div>' +
       '<div class="hside"><div class="hrail l" aria-label="오늘의 정보">' + wxCard() + calCard() + '</div>' +
       '<div class="hrail r" aria-label="유통 소식">' + newsCard() + priceCard() + '</div></div></div>';
   }
@@ -7133,6 +7134,20 @@ var KIMS = (function () {
   // 매출 리포트 카드: 최근 7일 매출 선 그래프(2026-11-26 제이) — 이 기기에 저장된 실적 데이터로 그림(서버 요청 없음)
   //   내 점포(사용자 정보의 점포 이름)가 있으면 그 점포, 없으면 킴스 전점 합계 · 점선 = 전년 같은 요일 · 데이터가 아직 없으면 그리지 않음
   var W7 = { ver: null, d: null };
+  // 2026-12-02 제이 "처음 접속하면 실적이 3~5초 뒤에 나옴": 메인 카드 실적(전일실적·재고일수·이번 달 누계)은 큰 실적 데이터(IndexedDB, 수 MB)를
+  //   다 읽어야 그릴 수 있었음 → 그린 결과(작은 글자 조각)를 localStorage 'kims-home' 에 따로 저장해 두고, 큰 데이터를 읽기 전에도 바로 보여 줌
+  //   (내 점포 설정이 같을 때만). 큰 데이터가 준비되면 다시 계산해 바뀐 것만 고침
+  var HCK = 'kims-home', HC = lsStore(HCK) || {};
+  function hc(k, fn) {
+    var c = store(DK), mine = String((P && P.store) || '');
+    if (c && c.data) {
+      var h = fn();
+      if (HC.ver !== c.ver || HC.mine !== mine) HC = { ver: c.ver, mine: mine };
+      if (HC[k] !== h) { HC[k] = h; lsStore(HCK, HC); }
+      return h;
+    }
+    return HC.mine === mine && HC[k] != null ? HC[k] : fn();
+  }
   function week7() {
     var c = store(DK); if (!c || !c.data) return '';
     if (W7.ver !== c.ver || !W7.d) {
@@ -7842,6 +7857,7 @@ var KIMS = (function () {
   // 2026-11-27 제이: 메뉴 카드 'NEW' — 리포트를 열면 그 기준일을 본 것으로 저장
   var SEENK = 'kims-seen-base';
   function openReport() {
+    if (!DREADY && FULL) { FULL.then(openReport, openReport); return; } // 기기 저장본을 다 읽은 뒤 리포트를 엶(보통 1초 안)
     try { var sb0 = salesBase(); if (sb0 && sb0 > (store(SEENK) || '')) store(SEENK, sb0); } catch (e) {}
     setView('report');
     if (started) { if (window.kimsMode) window.kimsMode(/^#?stk/.test(location.hash) ? 'stock' : /^#?itm/.test(location.hash) ? 'item' : /^#?los/.test(location.hash) ? 'loss' : 'sales', true); window.dispatchEvent(new Event('resize')); checkFresh(); return; } // 숨겨져 있던 사이 크기 바뀐 것 반영 + 새 데이터 확인
@@ -7905,12 +7921,14 @@ var KIMS = (function () {
     return PEND;
   }
   function prefetchReport() {
+    if (!DREADY) { DWAIT = true; return; } // 기기 저장본을 다 읽은 뒤 판단(덜 읽은 채로 판단하면 있는 데이터를 또 통째로 받음)
     var a = get(); if (!a || !a.token || started || loading || PEND || haveToday()) return;
     // 2026-11-30 제이 "처음 열어도 실적이 보이게": 받아 오면 메인 카드(전일실적·재고일수·이번 달 누계)를 바로 다시 그림
     var fail = function () { if (store(DK)) return; MTDF = true; homeRedraw(); };
     MTDF = false; fetchData(a, true).then(function (r) { if (!r || !r.ok) fail(); }, fail);
   }
   var MTDF = false; // 미리 받기 실패(메인 누계 카드 안내 문구용)
+  var DREADY = false, DWAIT = false, FULL = null; // 기기 저장본(IndexedDB)을 다 읽었는지 · 그 사이 미리 받기를 미뤘는지
   function homeRedraw() { if (root.getAttribute('data-view') === 'portal' && PV === 'home') drawPortal(); }
   function loadReport() {
     var a = get();
@@ -7941,7 +7959,13 @@ var KIMS = (function () {
 
   if (!API || /API_URL_HERE/.test(API)) { setView('gate'); gate.innerHTML = '<div class="gw one"><form class="gcard"><h2>설정 필요</h2><p class="gm err">Apps Script 웹 앱 주소가 아직 들어 있지 않습니다.</p></form></div>'; gate.hidden = false; return; }
   // 로그인 전이면 저장본(IndexedDB)을 기다리지 않고 바로 로그인 화면·처음 접속 안내를 보여 줌(2026-11-30)
-  var boot = dataInit(); if (!(get() || {}).token) route();
-  boot.then(function () { if ((get() || {}).token) route(); }, function () { if ((get() || {}).token) route(); });
+  // 2026-12-02 제이 "처음 접속 3~5초": 메인 화면도 큰 저장본을 기다리지 않고 바로 그림(카드 실적은 'kims-home' 작은 저장본) → 다 읽으면 다시 그림
+  //   리포트 주소(#report 등)로 바로 들어올 때만 예전처럼 저장본을 기다림(최대 1.5초)
+  var full = FULL = dataInit(), tok = !!(get() || {}).token, hsub = location.hash.replace(/^#/, '').split('/')[0];
+  var early = !tok || !hsub || /^(notice|admin|version|inquiry|events)$/.test(hsub);
+  if (early) route();
+  var ready = function () { DREADY = true; if (DWAIT) { DWAIT = false; prefetchReport(); } homeRedraw(); };
+  full.then(ready, ready);
+  if (!early) Promise.race([full, new Promise(function (ok) { setTimeout(ok, 1500); })]).then(function () { if ((get() || {}).token) route(); }, function () { if ((get() || {}).token) route(); });
 })();
 </script></body></html>
