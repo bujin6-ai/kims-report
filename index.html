@@ -1275,6 +1275,11 @@ tr.dim>*{opacity:.42}
 #main .itbl tbody tr.on{background:var(--hov)}
 #main .itbl tbody tr.tot th,#main .itbl tbody tr.tot td{background:color-mix(in srgb,var(--fg) 5%,var(--panel));font-weight:700}
 #main .itbl tbody tr.tot th small{display:inline;margin-left:4px}
+/* 정산·에누리 줄(2026-12-02 제이): 상품 합계 → 정산(옅게) → 점포 실매출(매출 리포트와 같음, 굵게 + 위 선) */
+#main .itbl tbody tr.tot.ist th,#main .itbl tbody tr.tot.ist td{font-weight:400;color:var(--muted)}
+#main .itbl tbody tr.tot.isr th,#main .itbl tbody tr.tot.isr td{border-top:1.5px solid var(--fg)}
+#nav .nist{margin:4px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}#nav .nist em{font-style:normal;font-weight:600}#nav .nist em.up{color:var(--good)}#nav .nist em.dn{color:var(--bad)}#nav .nist small{font-size:12px}
+#nav .nisx{font-size:12px;font-weight:400;color:var(--muted);margin-left:4px}
 #main .itbl td.ly{color:var(--muted)}#main .itbl td.up{color:var(--good)}#main .itbl td.dn{color:var(--bad)}
 #main .itbl tr.itd td{padding:0 8px 10px;background:var(--hov);text-align:left;white-space:normal}
 #main .itdl{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -4753,6 +4758,24 @@ var KIMS = (function () {
     rows.forEach(function (r) { var v = iv(r, k); for (var i = 0; i < 8; i++) s[i] += v[i]; sa += r[ISA]; sq += r[ISA + 1]; });
     return { a: s[0], al: s[1], q: s[2], ql: s[3], g: s[4], gl: s[5], ga: s[6], gal: s[7], sa: sa, sq: sq };
   }
+  // 정산·에누리(2026-12-02 제이): 상품코드 없이 구매그룹에 붙은 매출(사입형태 빈칸 = paph '0', 에누리·할인 차감 등) — 상품 데이터에는 없어
+  //   상품 합계가 매출 리포트(점포 실매출)보다 크게 나옴(야탑 11월 상품 +3.3% vs 실매출 +0.5%). 범위가 구매그룹 단위일 때만 붙임
+  //   → [매출 금년, 전년, 매총 금년, 전년] 또는 null(상품 조건·검색·매출 범위를 건 때, 상품 데이터 기준일이 다를 때)
+  //   side = 사이드바 요약(검색·매출 범위·증감 필터를 안 따르는 범위)이면 그 조건은 보지 않음
+  function itemSettle(c, me, k, side) {
+    if (!D.paph || !me || c.d.base !== D.base || IT.pf !== 'all' || setN(IT.m1s) || setN(IT.mcs)) return null;
+    if (!side && (IT.flt !== 'all' || IT.amin !== '' || IT.amax !== '' || IT.q.replace(/\s/g, ''))) return null;
+    var by = (D.paph[k] || {})[me]; if (!by) return null;
+    var hp = setN(IT.pgs), t = ST.t, o = [0, 0, 0, 0], any = false;
+    Object.keys(by).forEach(function (g) {
+      var z = by[g]['0']; if (!z) return;
+      if (t !== 'store' && pgCat(g) !== t) return;
+      if (hp && !IT.pgs[g]) return;
+      for (var i = 0; i < 4; i++) o[i] += z[i] || 0;
+      any = true;
+    });
+    return any && (o[0] || o[1]) ? o : null;
+  }
   // 휴대폰에서 보는 항목(한 번에 한 묶음)
   // 칸 너비 고정(2026-11-28 제이): 월간·주간·전일을 바꿔도 칸 줄이 움직이지 않게 — 너비는 CSS(col.w*)에서, PC 만
   var ICOLG = '<colgroup><col class="wn"><col class="cs w1"><col class="cs w1"><col class="cs w1"><col class="cs w2"><col class="cs w2"><col class="cm w3"><col class="cm w3"><col class="cm w2"><col class="cq w4"><col class="cq w4"><col class="cq w2"><col class="ck w5"></colgroup>';
@@ -4808,8 +4831,11 @@ var KIMS = (function () {
     var iDiff = function (a, b) { if (!a && !b) return '<td class="cs ge">-</td>'; var d = (a || 0) - (b || 0), m = Math.round(d / 10000); return '<td class="cs ge ' + (m ? gcls(d) : '') + '">' + (m ? (m > 0 ? '+' : '−') + Math.abs(m).toLocaleString('ko-KR') : '0') + '</td>'; };
     // 칸 순서(2026-11-28 제이): 매출 만원(금년·전년·성장율) | 매총율(금년·전년·증감) | 판매수량(금년·전년·증감) | 전일 마감 재고수량
     // tag(2026-11-30 제이): 매입 구분 표시는 이름(두 줄에서 잘림) 밖, 코드 줄 맨 앞 — 긴 상품명이면 '수수료'가 잘려 안 보였음
-    var line = function (nm, sub, v, sq, attr, cl, tag) {
+    var line = function (nm, sub, v, sq, attr, cl, tag, noG) {
       var g = iGr(v[0], v[1]), mr = iMr(v[0], v[4]), mrl = iMr(v[1], v[5]), qg = iGr(v[2], v[3]);
+      if (noG) return '<tr' + (cl ? ' class="' + cl + '"' : '') + '><th scope="row"><b>' + nm + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</th><td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs ge">-</td><td class="cs ge gg">-</td>' +
+        (MRAMT ? '<td class="cm mrc">' + manw(v[4]) + '</td><td class="cm ly mrc">' + manw(v[5]) + '</td><td class="cm ge mrc">-</td>' : '<td class="cm mrc">-</td><td class="cm ly mrc">-</td><td class="cm ge mrc">-</td>') +
+        '<td class="cq">-</td><td class="cq ly">-</td><td class="cq ge">-</td><td class="ck">-</td></tr>'; // 정산 줄: 금액만(성장율·수량·재고 없음)
       return '<tr' + (attr || '') + (cl ? ' class="' + cl + '"' : '') + '><th scope="row"><b>' + nm + '</b>' + (sub || tag ? '<small>' + (tag || '') + (sub || '') + '</small>' : '') + '</th>' +
         '<td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs ge ' + gcls(g) + '">' + (v[1] > 0 ? pct(g) : v[0] ? '신규' : '-') + '</td>' + iGg(v[6], v[7]) +
         (MRAMT ? '<td class="cm mrc">' + (v[4] ? manw(v[4]) : '-') + '</td><td class="cm ly mrc">' + (v[5] ? manw(v[5]) : '-') + '</td><td class="cm ge mrc ' + gcls(iGr(v[4], v[5])) + '">' + (v[5] > 0 ? pct(iGr(v[4], v[5])) : v[4] > 0 ? '신규' : '-') + '</td>'
@@ -4836,7 +4862,10 @@ var KIMS = (function () {
     var title = lv.length ? lv.map(function (x) { return ILVN[x]; }).join(' › ') + ' › 상품' : '상품';
     var head = '<thead><tr class="g1">' + sh('nm', title, 'cn', ' rowspan="2"') + '<th colspan="5" class="cs">매출 <small>(만원)</small></th><th colspan="3" class="cm">' + mrtLbl('매총율', '매출총이익 <small>(만원)</small>') + '</th><th colspan="3" class="cq">판매수량</th>' + sh('sq', '전일 마감<br>재고수량', 'ck', ' rowspan="2"') + '</tr>' +
       '<tr class="g2">' + sh('aT', '금년', 'cs') + sh('aL', '전년', 'cs') + sh('aD', '증감액', 'cs ge') + sh('g', '성장율', 'cs ge') + sh('gg', '그룹 성장율', 'cs ge') + sh('mr', '금년', 'cm') + sh('mrL', '전년', 'cm') + sh('mrD', MRAMT ? '증감율' : '증감', 'cm ge') + sh('q', '금년', 'cq') + sh('qL', '전년', 'cq') + sh('qg', '증감', 'cq ge') + '</tr></thead>';
-    var body = line('합계 <small>' + won(rows.length) + '개</small>', '', tv(tot), tot.sq, '', 'tot');
+    var st = itemSettle(c, ST.s, k);
+    var body = line((st ? '상품 합계' : '합계') + ' <small>' + won(rows.length) + '개</small>', '', tv(tot), tot.sq, '', 'tot');
+    if (st) body += line('정산·에누리', '상품코드 없는 금액', [st[0], st[1], null, null, st[2], st[3], null, null], null, '', 'tot ist', '', true) +
+      (function (t) { return line('점포 실매출', '매출 리포트와 같은 기준', [t.a + st[0], t.al + st[1], null, null, t.g + st[2], t.gl + st[3], null, null], null, '', 'tot isr'); })(itemTotals(itemScope(c), k)); // 매출 없는 상품의 매총(조정 등)까지 — 사이드바·매출 리포트와 같은 값
     var tree = function (rs, dep, path) {
       if (dep >= lv.length) {
         var lim = path ? (IT.mlim[path] || 50) : IT.lim, ps = rs.slice(0, lim), step = path ? 100 : 200;
@@ -4943,12 +4972,14 @@ var KIMS = (function () {
     var nmOf = function (id, sel) { var n = setN(sel); if (!n) return ''; var o = IMS.opts[id] || []; return n === 1 ? ((o.filter(function (x) { return sel[x[0]]; })[0] || [0, IMSL[id] + ' ' + Object.keys(sel)[0]])[1]) : IMSL[id] + ' ' + n + '개'; };
     var pl = Object.keys(IT.pgs);
     var scl = [IT.pf !== 'all' ? (IT.pf === 'cv' ? '수수료매입 구매처별' : IT.pf === 'c' ? '수수료매입' : '직매입') : '', pl.length ? '구매그룹 ' + (pl.length > 2 ? pl.length + '개' : pl.map(pgName).join(' + ')) : '', nmOf('m1', IT.m1s), nmOf('mc', IT.mcs)].filter(function (x) { return x; });
-    var tot = itemTotals(rows, k);
+    var tot = itemTotals(rows, k), st = itemSettle(c, me, k, true), pa = tot.a, pal = tot.al;
+    if (st) tot = { a: tot.a + st[0], al: tot.al + st[1], g: tot.g + st[2], gl: tot.gl + st[3] }; // 정산 포함 = 매출 리포트 실매출(2026-12-02 제이)
     var mr = iMr(tot.a, tot.g), mrl = iMr(tot.al, tot.gl), g = iGr(tot.a, tot.al);
+    var stx = st ? '<p class="nist">상품 합계 ' + man(pa) + ' <em class="' + cls(iGr(pa, pal)) + '">' + (pal > 0 ? pct(iGr(pa, pal)) : '-') + '</em> · 정산·에누리 ' + man(st[0]) + ' <small>(전년 ' + man(st[1]) + ')</small></p>' : '';
     var rk = itemNavRank(me);
     var row = function (l, v, u, dv, dc, ly, x) { return '<div class="nisk"><p class="nisl">' + l + '</p><p class="nisv"><b>' + v + '</b><small>' + u + '</small><em class="' + (dc || '') + '">' + dv + '</em></p><p class="nisd">' + ly + '</p>' + (x || '') + '</div>'; };
     return (scl.length ? '<p class="nisc"><span>선택 범위</span>' + esc(scl.join(' · ')) + '</p>' : '') +
-      row('매출', man(tot.a), '백만원', tot.al > 0 ? pct(g) : tot.a ? '신규' : '-', cls(g), '전년 ' + man(tot.al) + '백만원', rk.s) +
+      row(st ? '매출 <small class="nisx">실매출 · 정산 포함</small>' : '매출', man(tot.a), '백만원', tot.al > 0 ? pct(g) : tot.a ? '신규' : '-', cls(g), '전년 ' + man(tot.al) + '백만원', stx + rk.s) +
       (MRAMT ? row(mrtLbl('매총율', '매출총이익'), man(tot.g), '백만원', tot.gl > 0 ? pct(iGr(tot.g, tot.gl)) : tot.g ? '신규' : '-', cls(iGr(tot.g, tot.gl)), '전년 ' + man(tot.gl) + '백만원', rk.m)
         : row(mrtLbl('매총율', '매출총이익'), mr == null ? '-' : f1(mr * 100), mr == null ? '' : '%', mr == null || mrl == null ? '-' : sPp((mr - mrl) * 100), mr == null || mrl == null ? '' : cls(mr - mrl), '전년 ' + (mrl == null ? '-' : f1(mrl * 100) + '%'), rk.m));
   }
