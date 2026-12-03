@@ -2136,6 +2136,46 @@ html:not([data-view=report]) body{background:#f4f5f7}
 .hsdc{display:grid;gap:1px;padding:9px 8px 9px 10px;border-radius:12px;background:var(--qbw);min-width:0}
 .hsdc small{font-size:12px;font-weight:600;color:var(--qb)}.hsdc b{white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--pt)}.hsdc b i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--pm);margin-left:2px}
 .hsdc em{font-style:normal;font-size:11px;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsdc em.up{color:#dc2626}.hsdc em.dn{color:#2563eb}
+/* 2026-12-03 제이: 메인 메뉴 카드 실적 요약 — 매출 카드 점포 이름·최근 5일 막대 / 재고 합계 재고일수 / 상품 상세 6각 그래프 / 손실 합계 손실율 */
+.hrw{display:flex;align-items:center;gap:12px;max-width:calc(100% - 64px)}
+.hstn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px 6px 10px;border-radius:999px;background:var(--prw);color:var(--pr);font-size:15px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#portal .hstn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.h5b{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.h5d{display:grid;justify-items:center;gap:2px;min-width:0}
+.h5p{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:100%;height:108px;padding-top:16px;border-bottom:1px solid var(--pl)}
+.h5p i{position:relative;display:block;width:min(20px,34%);border-radius:4px 4px 0 0;transform-origin:bottom;animation:h5up .7s cubic-bezier(.22,.8,.24,1) .3s both}
+.h5p i.t{background:var(--pr)}.h5p i.l{background:#cfd3da}.h5p i.nil{height:0}
+.h5p i b{font-style:normal;position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding-bottom:2px;font-size:11px;font-weight:700;color:var(--pt);white-space:nowrap;letter-spacing:-.3px}
+#portal.calm .h5p i{animation:none}
+@keyframes h5up{from{transform:scaleY(0)}to{transform:none}}
+.h5d small{font-size:11px;color:var(--pm);white-space:nowrap}.h5d small i{font-style:normal}.h5d small i.sun{color:#dc2626}.h5d small i.sat{color:#2563eb}
+.h5d em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--pm)}.h5d em.up{color:#16a34a}.h5d em.dn{color:#dc2626}
+.h5 .h7x{margin-top:6px;gap:8px}.h5 .h7x>span:last-child{font-size:10.5px;color:#9ca3af;white-space:nowrap}
+.h5 .h7k i{width:10px;height:10px;border:0;border-radius:2px;background:var(--pr)}.h5 .h7k i.l{border:0;background:#cfd3da}
+.hsdt{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--pm)}.hsdt b{font-size:15px;font-weight:800;color:var(--pt)}.hsdt em{font-style:normal;font-size:12px;color:var(--pm)}.hsdt em.up{color:#dc2626}.hsdt em.dn{color:#2563eb}
+.hrd,.hls{display:grid;align-content:start;gap:4px;width:100%;min-width:0}
+/* PC·태블릿: 오른쪽 세로 3장(재고 · 상품 상세 · 손실 관리) — 상품 상세·손실 관리는 왼쪽 제목 | 오른쪽 그래프·숫자 */
+@media (min-width:821px){.hmid .hgrid{grid-template-rows:auto 1fr auto}.hcard.rep{grid-row:1/span 3}.hcard.itm,.hcard.los,.hcard.soon{grid-column:span 2}
+.hcard.rep .hct{margin-top:22px}.hcard.rep .h5{margin-top:auto}.hcard.rep .h5p{height:clamp(140px,22vh,200px)}.hcard.rep .hdate{margin-top:auto}}
+.hcard.itm,.hcard.los{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr);grid-template-rows:auto 1fr;column-gap:14px;align-items:start}
+.hcard.itm .hic,.hcard.los .hic{grid-column:1;grid-row:1}.hcard.itm .hct,.hcard.los .hct{grid-column:1;grid-row:2;align-self:end;margin-top:10px}
+.hcard.itm .hrd,.hcard.los .hls{grid-column:2;grid-row:1/3;align-self:center;padding-top:22px}
+.hcard.los .hls{align-self:end}
+#portal .hrd svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;overflow:visible}
+.hrd .rg{fill:none;stroke:#e5e7eb;stroke-width:1}.hrd .rz{fill:none;stroke:#9ca3af;stroke-width:1.1;stroke-dasharray:4 3}.hrd .rs{stroke:#e5e7eb;stroke-width:1}
+.hrd .rt{font-size:9.5px;font-weight:700;fill:var(--pm)}
+.hrd .pb{fill:rgba(107,114,128,.12);stroke:rgba(107,114,128,.85);stroke-width:1.4}.hrd .pa{fill:rgba(211,47,47,.12);stroke:#d32f2f;stroke-width:2.2;stroke-linejoin:round}
+.hrd .pc{fill:none;stroke:#1e6fd9;stroke-width:1.6;stroke-dasharray:5 3;stroke-linejoin:round}.hrd .ra{fill:#d32f2f}
+.hrd text{stroke:none}.hrd .rl{font-size:12.5px;font-weight:700;fill:var(--pt)}.hrd .rl tspan.up{fill:#16a34a;font-size:11.5px}.hrd .rl tspan.dn{fill:#dc2626;font-size:11.5px}
+.hrdl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:11px;color:var(--pm)}.hrdl span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hrdl i{display:inline-block;width:12px;height:0;border-top:2.2px solid #d32f2f}.hrdl i.kb{border-top:2px solid rgba(107,114,128,.85)}.hrdl i.kc{border-top:2px dashed #1e6fd9}.hrdl i.kz{border-top:1.5px dashed #9ca3af}
+.hlv{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:2px}.hlv b{font-size:30px;font-weight:800;letter-spacing:-.8px;color:#c2410c}.hlv b i{font-style:normal;font-size:16px;font-weight:700;margin-left:1px}
+.hlv em{font-style:normal;font-size:13px;font-weight:700;color:var(--pm);white-space:nowrap}.hlv em.up{color:#dc2626}.hlv em.dn{color:#2563eb}
+.hlx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}.hlx>span{display:grid;gap:1px;padding:8px 10px;border-radius:12px;background:#fdf2e9;min-width:0}
+.hlx small{font-size:11.5px;font-weight:600;color:#c2410c}.hlx b{font-size:14px;font-weight:800;color:var(--pt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:820px){.hcard.itm,.hcard.los{grid-column:1/-1}}
+@media (max-width:480px){.hcard.itm,.hcard.los{grid-template-columns:minmax(0,1fr)}.hcard.itm .hrd,.hcard.los .hls{grid-column:1;grid-row:auto;padding-top:12px}.hstn{font-size:14px;padding:5px 11px 5px 9px}}
+@media (prefers-reduced-motion:reduce){.h5p i{animation:none}}
 @media (max-width:480px){.hsdg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 관리자 전용: 일정 등록 추가로 5칸 */
 @media (min-width:768px){.hagrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -7055,13 +7095,13 @@ var KIMS = (function () {
     else { var n0 = P.notices[0]; var nbd = String(n0.body || ''), nk = nbd.indexOf('[업데이트 내용]'), ns = verLines(nk >= 0 ? nbd.slice(nk + 9) : nbd).filter(function (x) { return !/^\[.*\]$/.test(x); }).slice(0, 3).join(' · '); nb = '<a class="hnt" href="#notice/' + esc(n0.id) + '"><span class="hntt">' + esc(n0.title) + '</span>' + (n0.unread ? '<i class="nbad">N</i>' : '') + (ns ? '<span class="hns">' + esc(ns) + '</span>' : '') + '</a><time>' + md(kst(n0.at).slice(0, 10).replace(/\./g, '-')) + '</time>'; }
     var ur = unread().length, qo = P && P.inq ? P.inq.open : 0;
     var menu = '<div class="hgrid">' +
-      '<button type="button" class="hcard rep' + (L ? ' late' : '') + '" data-menu="report" style="--i:0"><span class="hic">' + ICON.bars + '</span><span class="hgo">열기 →</span>' +
-        '<span class="hct"><b class="shiny">매출 리포트</b><small>킴스클럽 매출 실적</small></span>' + hc('w7', week7) +
+      '<button type="button" class="hcard rep' + (L ? ' late' : '') + '" data-menu="report" style="--i:0"><span class="hrw"><span class="hic">' + ICON.bars + '</span>' + hc('rn', repStore) + '</span><span class="hgo">열기 →</span>' +
+        '<span class="hct"><b class="shiny">매출 리포트</b><small>킴스클럽 매출 실적</small></span>' + hc('w5', week7) +
         '<span class="hdate"><small>최근 반영일' + (sb && sb > (store(SEENK) || '') ? '<i class="hnew" title="새 실적이 들어왔어요(리포트를 열면 사라짐)">NEW</i>' : '') + '</small><b>' + (sb ? dLab(sb, true) : '확인 중…') + '</b></span>' +
         (L ? '<span class="plag' + (L.pre ? ' pre' : '') + '">' + ICON.late + '<span>' + L.short + (L.pre ? ' 실적은 오전 9시에 반영돼요' : ' 실적은 서버 문제로 반영이 늦어지고 있어요') + '</span></span>' : '') + '</button>' +
       '<button type="button" class="hcard stk" data-menu="stock" style="--i:1"><span class="hic">' + ICON.stock + '</span><span class="hgo">열기 →</span><span class="hct"><b>재고 데이터</b><small>점포·CD·구매그룹 재고</small></span>' + hc('sd', stkDays) + '</button>' +
-      '<button type="button" class="hcard itm" data-menu="item" style="--i:2"><span class="hic">' + ICON.ver + '</span><span class="hgo">열기 →</span><span class="hct"><b>상품 상세</b><small>점포별 상품 매출·재고</small></span></button>' + // 상품 상세: 2026-12-02 제이 — 로그인한 모든 사용자
-      (lossOpen() ? '<button type="button" class="hcard los" data-menu="loss" style="--i:3"><span class="hic">' + ICON.loss + '</span><span class="hgo">열기 →</span><span class="hct"><b>손실 관리</b><small>마크다운·폐기·재고차이' + (LOSS_PUBLIC ? '' : ' · 관리자') + '</small></span></button>' // 손실 관리는 완성 전까지 관리자만(2026-11-28 제이)
+      '<button type="button" class="hcard itm" data-menu="item" style="--i:2"><span class="hic">' + ICON.ver + '</span><span class="hgo">열기 →</span><span class="hct"><b>상품 상세</b><small>점포별 상품 매출·재고</small></span>' + hc('ir', itemRadar) + '</button>' + // 상품 상세: 2026-12-02 제이 — 로그인한 모든 사용자
+      (lossOpen() ? '<button type="button" class="hcard los" data-menu="loss" style="--i:3"><span class="hic">' + ICON.loss + '</span><span class="hgo">열기 →</span><span class="hct"><b>손실 관리</b><small>마크다운·폐기·재고차이' + (LOSS_PUBLIC ? '' : ' · 관리자') + '</small></span>' + hc('ls', lossSum) + '</button>' // 손실 관리는 완성 전까지 관리자만(2026-11-28 제이)
         : '<button type="button" class="hcard soon" data-menu="soon2" style="--i:3"><span class="hct"><b>준비중</b><small>새 메뉴 자리</small></span></button>') + '</div>';
     var adm = admin ? '<section class="hadm"><h2 class="hsec adm">관리자 전용</h2><div class="hagrid">' +
       admCard('notice', ICON.notice, '공지사항 등록', '쓰기 · 고정 · 팝업', ur ? 'N ' + ur : '', 4) +
@@ -7087,11 +7127,11 @@ var KIMS = (function () {
   // 메뉴 아래 요약 줄(2026-11-29 제이 '빈자리 채우기'): 이번 달 매출 누계 · 문의&요청 · 업데이트 소식
   function myDaily() { // 이 기기에 저장된 실적 데이터 → 내 점포(없으면 전점) 날짜별 매출
     var c = store(DK); if (!c || !c.data) return null;
-    if (W7.ver !== c.ver || !W7.d) { W7.ver = c.ver; W7.d = null; try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null }; } catch (e) { return null; } }
+    if (W7.ver !== c.ver || !W7.d) { W7.ver = c.ver; W7.d = null; try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null, sm: d.sales && d.sales.M, lm: d.loss && d.loss.M, groups: d.groups || [], closed: d.closed }; } catch (e) { return null; } }
     var D7 = W7.d, mine = String((P && P.store) || '').replace(/\s/g, ''), code = null, name = '킴스 전점';
     (D7.stores || []).forEach(function (st) { if (mine && (String(st[1]).replace(/\s/g, '') === mine || String(st[0]) === mine)) { code = st[0]; name = st[1]; } }); // 설정 점포(이름 또는 점포 코드)
     var plants = code ? [code] : (D7.stores || []).map(function (st) { return st[0]; });
-    return { base: D7.base, name: name, plants: plants, v: function (dt) { var t = 0, any = false; plants.forEach(function (p) { var x = ((D7.daily[p] || {}).store || {})[dt]; if (x != null) { t += x; any = true; } }); return any ? t : null; } };
+    return { base: D7.base, name: name, code: code, plants: plants, v: function (dt) { var t = 0, any = false; plants.forEach(function (p) { var x = ((D7.daily[p] || {}).store || {})[dt]; if (x != null) { t += x; any = true; } }); return any ? t : null; } };
   }
   // 2026-11-29 제이: 재고 데이터 카드 안에 농산·수산·축산·공산 재고일수(내 점포, 없으면 전점) · 재고일수 = 재고액 ÷ (최근 30일 매출원가 ÷ 30)
   var SDC = [['nongsan', '농산'], ['susan', '수산'], ['chuksan', '축산'], ['gongsan', '공산']];
@@ -7105,7 +7145,12 @@ var KIMS = (function () {
       return '<span class="hsdc"><small>' + c[1] + '</small><b>' + (d == null ? '-' : d.toFixed(1)) + '<i>일</i></b>' +
         (dd == null ? '' : '<em class="' + (dd > 0.05 ? 'up' : dd < -0.05 ? 'dn' : '') + '" title="전월말 대비">' + (dd > 0.05 ? '+' : dd < -0.05 ? '−' : '±') + Math.abs(dd).toFixed(1) + '일</em>') + '</span>';
     }).join('');
-    return cells ? '<span class="hsd"><span class="hsdh"><small>재고일수 · ' + esc(m.name) + '</small><small>작은 글씨 = 전월말 대비</small></span><span class="hsdg">' + cells + '</span></span>' : '';
+    // 2026-12-03 제이: 합계 재고일수는 문구 한 줄로만(모든 CD·구매그룹 합계)
+    var tt = [0, 0, 0, 0], tany = false, tmore = false;
+    m.plants.forEach(function (p) { var r = sum[p] || {}; Object.keys(r).forEach(function (g) { var v = r[g]; if (v) { tany = true; tt[0] += v[0] || 0; tt[1] += v[4] || 0; if (v.length > 8) { tmore = true; tt[2] += v[2] || 0; tt[3] += v[8] || 0; } } }); });
+    var td = tany && tt[1] > 0 ? tt[0] / (tt[1] / 30) : null, tpd = tmore && tt[3] > 0 ? tt[2] / (tt[3] / 30) : null, tdd = td != null && tpd != null ? td - tpd : null;
+    var tot = td == null ? '' : '<span class="hsdt">합계 재고일수 <b>' + td.toFixed(1) + '일</b>' + (tdd == null ? '' : '<em class="' + (tdd > 0.05 ? 'up' : tdd < -0.05 ? 'dn' : '') + '">전월말 대비 ' + (tdd > 0.05 ? '+' : tdd < -0.05 ? '−' : '±') + Math.abs(tdd).toFixed(1) + '일</em>') + '</span>';
+    return cells ? '<span class="hsd"><span class="hsdh"><small>재고일수 · ' + esc(m.name) + '</small><small>작은 글씨 = 전월말 대비</small></span>' + tot + '<span class="hsdg">' + cells + '</span></span>' : '';
   }
   // 2026-11-29 제이: PC에서 오른쪽(날씨·뉴스) 카드 위쪽을 왼쪽 '문의 현황' 배지 줄 위쪽에 맞춤
   function hAlign() {
@@ -7174,31 +7219,92 @@ var KIMS = (function () {
     }
     return HC.mine === mine && HC[k] != null ? HC[k] : fn();
   }
+  // 2026-12-03 제이: 선 그래프 → 막대 그래프 · 최근 5일 · 날짜마다 왼쪽 금년 / 오른쪽 전년(같은 요일, 364일 전) · 막대 아래 성장율
   function week7() {
-    var c = store(DK); if (!c || !c.data) return '';
-    if (W7.ver !== c.ver || !W7.d) {
-      W7.ver = c.ver; W7.d = null;
-      try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null }; } catch (e) { return ''; }
-    }
-    var D7 = W7.d, mine = String((P && P.store) || '').replace(/\s/g, ''), code = null, name = '킴스 전점';
-    (D7.stores || []).forEach(function (st) { if (mine && (String(st[1]).replace(/\s/g, '') === mine || String(st[0]) === mine)) { code = st[0]; name = st[1]; } });
-    var plants = code ? [code] : (D7.stores || []).map(function (st) { return st[0]; });
+    var m = myDaily(); if (!m || !m.base) return '';
     var day = function (iso, off) { return new Date(Date.parse(iso + 'T00:00:00Z') + off * 864e5).toISOString().slice(0, 10); };
-    var sum = function (dt) { var t = 0, any = false; plants.forEach(function (p) { var v = ((D7.daily[p] || {}).store || {})[dt]; if (v != null) { t += v; any = true; } }); return any ? t : null; };
     var pts = [];
-    for (var i = 6; i >= 0; i--) { var dt = day(D7.base, -i), v = sum(dt); if (v != null) pts.push({ dt: dt, v: v, l: sum(day(dt, -364)) }); }
-    if (pts.length < 2) return '';
-    var W = 300, H = 64, padT = 8, padB = 16, vals = [];
-    pts.forEach(function (p) { vals.push(p.v); if (p.l != null) vals.push(p.l); });
-    var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals); if (mx === mn) { mx += 1; mn -= 1; }
-    var X = function (i) { return 6 + i * (W - 12) / (pts.length - 1); }, Y = function (v) { return padT + (mx - v) / (mx - mn) * (H - padT - padB); };
-    var path = function (key) { var d = '', pen = false; pts.forEach(function (p, i) { if (p[key] == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[key]).toFixed(1); pen = true; }); return d; };
+    for (var i = 4; i >= 0; i--) { var dt = day(m.base, -i), v = m.v(dt); if (v != null) pts.push({ dt: dt, v: v, l: m.v(day(dt, -364)) }); }
+    if (!pts.length) return '';
+    var mx = 0; pts.forEach(function (p) { mx = Math.max(mx, p.v, p.l || 0); }); if (!(mx > 0)) mx = 1;
     var last = pts[pts.length - 1], man = function (v) { return Math.round(v / 1e6).toLocaleString('ko-KR'); };
-    var g = last.l ? last.v / last.l - 1 : null;
-    var lab = function (iso) { var x = new Date(iso + 'T00:00:00Z'); return (x.getUTCMonth() + 1) + '/' + x.getUTCDate() + '(' + WD[x.getUTCDay()] + ')'; };
-    return '<span class="h7"><span class="h7h" title="최근 7일 매출 · ' + esc(name) + '"><small>전일실적</small><b>' + man(last.v) + '<i>백만</i>' + (g == null ? '' : '<em class="' + (g >= 0 ? 'up' : 'dn') + '">' + (g >= 0 ? '+' : '−') + Math.abs(g * 100).toFixed(1) + '%</em>') + '</b></span>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-label="최근 7일 매출 선 그래프"><path class="l" d="' + path('l') + '"/><path class="t" pathLength="1" d="' + path('v') + '"/></svg>' + // 2026-11-27 제이: 점 없앰(늘어난 그래프에서 끝 점이 타원으로 보임)
-      '<span class="h7x"><span>' + lab(pts[0].dt) + '</span><span class="h7k"><i class="t"></i>금년<i class="l"></i>전년 같은 요일</span><span>' + lab(last.dt) + '</span></span></span>';
+    var gr = function (p) { return p.l ? p.v / p.l - 1 : null; }, gtx = function (g) { return (g >= 0 ? '+' : '−') + Math.abs(g * 100).toFixed(1) + '%'; };
+    var g = gr(last);
+    var lab = function (iso) { var x = new Date(iso + 'T00:00:00Z'), w = x.getUTCDay(); return (x.getUTCMonth() + 1) + '/' + x.getUTCDate() + '<i class="' + (w === 0 ? 'sun' : w === 6 ? 'sat' : '') + '">(' + WD[w] + ')</i>'; };
+    var hp = function (v) { return Math.max(1.5, v / mx * 100).toFixed(1); };
+    var bars = pts.map(function (p) {
+      var pg = gr(p);
+      return '<span class="h5d" title="' + p.dt + ' · 금년 ' + man(p.v) + '백만' + (p.l != null ? ' · 전년 같은 요일 ' + man(p.l) + '백만' : '') + '"><span class="h5p">' +
+        '<i class="t" style="height:' + hp(p.v) + '%"><b>' + man(p.v) + '</b></i>' + (p.l != null ? '<i class="l" style="height:' + hp(p.l) + '%"></i>' : '<i class="l nil"></i>') + '</span>' +
+        '<small>' + lab(p.dt) + '</small>' + (pg == null ? '<em>-</em>' : '<em class="' + (pg >= 0 ? 'up' : 'dn') + '">' + gtx(pg) + '</em>') + '</span>';
+    }).join('');
+    return '<span class="h7 h5"><span class="h7h" title="최근 5일 매출 · ' + esc(m.name) + '"><small>전일실적</small><b>' + man(last.v) + '<i>백만</i>' + (g == null ? '' : '<em class="' + (g >= 0 ? 'up' : 'dn') + '">' + gtx(g) + '</em>') + '</b></span>' +
+      '<span class="h5b" aria-label="최근 5일 매출 막대 그래프(백만원)">' + bars + '</span>' +
+      '<span class="h7x"><span class="h7k"><i class="t"></i>금년<i class="l"></i>전년 같은 요일</span><span>단위 백만원 · 아래 % = 전년 대비</span></span></span>';
+  }
+  // 매출 리포트 카드 맨 위 점포 이름(2026-12-03 제이 "전점이 어느 점포인지 모르겠어"): 설정 점포, 없으면 킴스 전점
+  function repStore() {
+    var m = myDaily(), nm = m ? m.name : (storeName() || '');
+    return nm ? '<span class="hstn" title="이 카드 실적 기준 점포(설정에서 바꿀 수 있어요)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(nm) + '</span>' : '';
+  }
+  // 이번 달 누계 매출(D.sales.M): 점포 목록 × 구매그룹 목록(없으면 전부) → [금년, 전년]
+  function smSum(plants, codes) {
+    var S = W7.d && W7.d.sm, t = 0, l = 0; if (!S) return null;
+    plants.forEach(function (p) { var r = S[p] || {}; (codes || Object.keys(r)).forEach(function (c) { var v = r[c]; if (v) { t += v[0] || 0; l += v[1] || 0; } }); });
+    return l > 0 ? t / l - 1 : null;
+  }
+  // 상품 상세 카드: CD 6각 그래프(2026-12-03 제이, 매출 리포트 '성장율 비교'와 같은 모양) · 이번 달 누계 매출 성장율(전년 대비)
+  //   축 = 농산·수산·축산·공산·델리·점포 · 빨강 = 내 점포(없으면 킴스 전점) · 회색 = 같은 그룹 점포 합계 · 파랑 점선 = 킴스 전점(내 점포가 있을 때)
+  function itemRadar() {
+    var m = myDaily(); if (!m || !W7.d.sm || !W7.d.cats) return '';
+    var H7 = W7.d, all = (H7.stores || []).map(function (s) { return s[0]; }), grp = null;
+    if (m.code) H7.groups.forEach(function (g) { if (g[0] !== H7.closed && g[2].indexOf(m.code) >= 0) grp = g; });
+    var cats = H7.cats.filter(function (c) { return c[0] !== 'etc' && c[0] !== 'living'; });
+    var row = function (nm, codes) { return [nm, smSum(m.plants, codes), grp ? smSum(grp[2], codes) : null, m.code ? smSum(all, codes) : null]; };
+    var ax = cats.map(function (c) { return row(c[1], c[2].map(function (x) { return x[0]; })); }).concat([row('점포', null)]).filter(function (x) { return x[1] != null && isFinite(x[1]); });
+    if (ax.length < 3) return '';
+    var ok = function (v) { return v != null && isFinite(v); }, vals = [];
+    ax.forEach(function (x) { for (var q = 1; q <= 3; q++) if (ok(x[q])) vals.push(x[q]); });
+    var lo = Math.max(-0.6, Math.min(-0.1, Math.min.apply(null, vals) - 0.05)), hi = Math.min(0.6, Math.max(0.1, Math.max.apply(null, vals) + 0.05));
+    var st = hi - lo > 0.6 ? 0.2 : 0.1; lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st;
+    var W = 260, Hh = 206, cx = W / 2, cy = Hh / 2 + 3, R = 68, n = ax.length;
+    var ang = function (i) { return -Math.PI / 2 + i * 2 * Math.PI / n; };
+    var rr = function (v) { return R * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo); };
+    var pt = function (i, v) { var a = ang(i), r = rr(v); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    var f = function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); };
+    var poly = function (q) { return ax.map(function (x, i) { return f(pt(i, ok(x[q]) ? x[q] : 0)); }).join(' '); };
+    var pc = function (v) { return (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%'; };
+    var rings = '';
+    for (var t = lo + st; t <= hi + 1e-9; t += st) {
+      var tv = Math.round(t * 100) / 100, z = Math.abs(tv) < 1e-9;
+      rings += '<polygon class="' + (z ? 'rz' : 'rg') + '" points="' + ax.map(function (x, i) { return f(pt(i, tv)); }).join(' ') + '"/>';
+      if (z) { var lp = pt(0, 0); rings += '<text class="rt" x="' + (lp[0] - 4).toFixed(1) + '" y="' + (lp[1] + 10).toFixed(1) + '" text-anchor="end">0%</text>'; }
+    }
+    var spokes = ax.map(function (x, i) { var p = pt(i, hi); return '<line class="rs" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; }).join('');
+    var labels = ax.map(function (x, i) {
+      var a = ang(i), p = [cx + (R + 10) * Math.cos(a), cy + (R + 10) * Math.sin(a)], c = Math.cos(a), anc = Math.abs(c) < 0.25 ? 'middle' : c > 0 ? 'start' : 'end';
+      var y = Math.sin(a) < -0.5 ? p[1] - 16 : Math.sin(a) > 0.5 ? p[1] + 6 : p[1] - 6;
+      return '<text class="rl" x="' + p[0].toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anc + '"><tspan x="' + p[0].toFixed(1) + '" dy="0">' + esc(x[0]) + '</tspan><tspan class="' + (x[1] >= 0 ? 'up' : 'dn') + '" x="' + p[0].toFixed(1) + '" dy="13">' + pc(x[1]) + '</tspan></text>';
+    }).join('');
+    var dots = ax.map(function (x, i) { var p = pt(i, x[1]); return '<circle class="ra" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6"/>'; }).join('');
+    var mo = Number(m.base.slice(5, 7)), dd = Number(m.base.slice(8));
+    var lg = '<span class="hrdl"><span><i class="ka"></i>' + esc(m.name) + '</span>' + (grp ? '<span><i class="kb"></i>' + esc(grp[1]) + ' 그룹</span>' : '') + (m.code ? '<span><i class="kc"></i>전점</span>' : '<span><i class="kz"></i>0% = 전년</span>') + '</span>';
+    return '<span class="hrd"><span class="hsdh"><small>매출 성장율(전년 대비) · ' + mo + '.1~' + dd + ' 누계</small></span>' +
+      '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="CD별 이번 달 매출 성장율 6각 그래프">' + rings + spokes +
+      (grp ? '<polygon class="pb" points="' + poly(2) + '"/>' : '') + (m.code ? '<polygon class="pc" points="' + poly(3) + '"/>' : '') + '<polygon class="pa" points="' + poly(1) + '"/>' + dots + labels + '</svg>' + lg + '</span>';
+  }
+  // 손실 관리 카드: 합계 손실율(이번 달 누계, 전년 대비) · 정판율 마트 반영 날짜까지(2026-12-03 제이)
+  function lossSum() {
+    var m = myDaily(); if (!m || !W7.d.lm) return '';
+    var L = W7.d.lm, s = [0, 0, 0, 0], any = false;
+    m.plants.forEach(function (p) { var v = (L[p] || {}).store; if (v) { any = true; for (var i = 0; i < 4; i++) s[i] += v[i] || 0; } });
+    if (!any || !(s[1] > 0)) return '';
+    var lr = s[0] / s[1] * 100, ll = s[3] > 0 ? s[2] / s[3] * 100 : null, d = ll == null ? null : lr - ll;
+    var r = L._ && L._.rng, md = function (x) { x = String(x); return +x.slice(4, 6) + '/' + +x.slice(6, 8); };
+    var rng = r && r[1] >= r[0] && r[0] ? (r[0] === r[1] ? md(r[1]) : md(r[0]) + '~' + md(r[1])) + ' 기준' : '이번 달 누계';
+    return '<span class="hls"><span class="hsdh"><small>합계 손실율 · ' + esc(m.name) + '</small><small>' + rng + '</small></span>' +
+      '<span class="hlv"><b>' + lr.toFixed(2) + '<i>%</i></b>' + (d == null ? '' : '<em class="' + (d > 0.005 ? 'up' : d < -0.005 ? 'dn' : '') + '">전년 ' + (d > 0.005 ? '+' : d < -0.005 ? '−' : '±') + Math.abs(d).toFixed(2) + '%p</em>') + '</span>' +
+      '<span class="hlx"><span><small>전년 손실율</small><b>' + (ll == null ? '-' : ll.toFixed(2) + '%') + '</b></span><span><small>손실액</small><b>' + Math.round(s[0] / 1e4).toLocaleString('ko-KR') + '만원</b></span></span></span>';
   }
   function admCard(menu, icon, t, d, badge, i) {
     return '<button type="button" class="hacard" data-menu="' + menu + '" style="--i:' + i + '"><span class="hai">' + icon + '</span><b>' + t + (badge ? '<i class="hbadge">' + esc(badge) + '</i>' : '') + '</b><small>' + d + '</small></button>';
