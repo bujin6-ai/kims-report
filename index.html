@@ -861,6 +861,16 @@ tr.dim>*{opacity:.42}
    그보다 좁으면 표 안에서만 옆으로 밀리게(화면 전체는 안 밀림) */
 @media (min-width:1024px) and (max-width:1439px){#main #sec-rank .mtbl{font-size:14px;letter-spacing:-.02em}#main #sec-rank .mtbl th,#main #sec-rank .mtbl td{padding-left:3px;padding-right:3px}#main #sec-rank .mtbl .gs{padding-left:6px}#main #sec-rank .mtbl thead th{font-size:12px}#main #sec-rank .mtbl .rkb{padding:1px 4px;min-width:0}}
 @media (min-width:1024px) and (max-width:1279px){#main #sec-rank .hx{overflow-x:auto}}
+/* 점포 상세 실적 칸 너비 고정(2026-12-03 제이 "CD를 바꾸면 넓이가 변경되어 화면이 바뀔때마다 불편"): PC는 colgroup 비율대로(table-layout:fixed) — 숫자가 달라져도 칸이 안 움직임.
+   1600px 이상은 7개 항목을 다 보여서 col도 다시 보이게. 좁은 PC(601~1279px)는 칸이 너무 좁아지지 않게 최소 폭 + 표 안에서만 옆으로 밀기 */
+#main table.rtf{table-layout:fixed}#main .rtf col.k-n{width:6.630%}#main .rtf col.k-tg{width:3.570%}#main .rtf col.k-ach{width:5.270%}#main .rtf col.k-sv{width:3.570%}#main .rtf col.k-sg{width:4.505%}#main .rtf col.k-rk{width:2.890%}#main .rtf col.k-rv{width:3.442%}#main .rtf col.k-rg{width:4.420%}#main .rtf col.k-cv{width:3.570%}#main .rtf col.k-cg{width:4.420%}#main .rtf col.k-av{width:2.125%}#main .rtf col.k-ag{width:3.910%}#main .rtf col.k-lv{width:3.910%}#main .rtf col.k-lg{width:4.930%}#main .rtf col.k-ev{width:3.400%}#main .rtf col.k-eg{width:4.420%}#main .rtf col.k-pv{width:2.635%}#main .rtf col.k-pg{width:4.675%}#main .rtf td.tga,#main .rtf.tg thead tr.g2 th:nth-child(3){padding-right:10px}#main .rtf td.tga+td,#main .rtf.tg tr.g2 th.gs[data-m="s"]+th+th{padding-left:14px}
+@media (max-width:600px){#main .rtf col.k-n{width:4.590%}#main .rtf col.k-ach{width:4.760%}#main .rtf col.k-sv{width:3.910%}#main .rtf col.k-sg{width:4.930%}#main .rtf col.k-rk{width:3.485%}#main .rtf col.k-tg{display:none}}
+@media (min-width:601px){#main table.rtf thead tr.g2 th{vertical-align:bottom}#main table.rtf thead tr.g2 th:has(wbr){white-space:normal;word-break:keep-all}}
+@media (min-width:1440px) and (max-width:1599px){#main #sec-rank .mtbl.rtf{letter-spacing:-.02em}#main #sec-rank .mtbl.rtf th,#main #sec-rank .mtbl.rtf td{padding-left:4px;padding-right:4px}#main #sec-rank .mtbl.rtf .gs{padding-left:6px}}
+@media (min-width:1600px){.mt .mtbl col[data-m]{display:table-column!important}#main #sec-rank .mtbl.rtf{letter-spacing:-.02em}#main #sec-rank .mtbl.rtf th,#main #sec-rank .mtbl.rtf td{padding-left:3px;padding-right:3px}#main #sec-rank .mtbl.rtf .gs{padding-left:6px}#main .mt table.rtf{min-width:112em}}
+@media (min-width:601px) and (max-width:1279px){#main #sec-rank .hx{overflow-x:auto}#main .mt table.rtf{min-width:72em}#main .mt:has(.mseg :is(input[value="l"],input[value="e"],input[value="p"]):checked) table.rtf{min-width:36em}}
+/* 점포 상세 실적 '점포' 머리글 가운데(2026-12-03 제이) */
+#main table.rt.rtf thead th.g2c{text-align:center}
 #main.measuring,#main.measuring section,#main.measuring .row,#main.measuring .sth,#main.measuring thead,#main.measuring thead th{transform:none!important;transition:none!important;animation:none!important}
 .mcl li{grid-template-columns:7.5em minmax(0,1fr) 8.8em 5em}
 .mcl .ma{text-align:right;font-size:.88em;font-weight:600;padding-left:10px;position:relative;white-space:nowrap;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
@@ -990,6 +1000,8 @@ tr.dim>*{opacity:.42}
 #main .tip li em{min-width:0;white-space:nowrap}
 #main .tip li.tot>*{padding-bottom:6px;margin-bottom:2px;border-bottom:1px solid var(--line);font-weight:700}
 #main .tip .tn,#main .tip .tt small{width:0;min-width:100%;white-space:normal}
+/* 일별 손실 툴팁 '전년 손실' 위 가로선(2026-12-03 제이): li 가 display:contents 라 구분선 li.sep 이 안 보이던 것 → 한 줄 전체 폭 선 */
+#main .tip li.sep{display:block;grid-column:1/-1;height:0;margin:2px 0;border-top:1px solid var(--line)}
 /* 아코디언: 이름과 숫자를 붙여서(열 폭 고정, 여러 단) */
 @media (min-width:601px){
 .kacc li{grid-template-columns:7.2em 5.8em 5.8em 4.8em;justify-content:start;gap:6px}
@@ -3339,11 +3351,15 @@ var KIMS = (function () {
     var ex = extraHead(g1, g2);
     var mrwI = 0; // 매총율·매출총이익 전환 때 칸 너비 고정(.mrw0~2)
     return '<thead><tr class="g1"><th class="g1c"></th>' + g1('s', '매출<small>(백만원)</small>', (withRank ? 4 : 3) + (withTg ? 2 : 0)) + g1('r', mrtLbl('매총율', '매출총이익<small>(백만원)</small>'), mrRank ? 4 : 3) + g1('c', '건수<small>(일평균)</small>', 3) + g1('a', '건단가<small>(만원)</small>', 3) + ex[0] + '</tr>' +
-      '<tr class="g2"><th class="g2c">' + first + '</th>' + g2('s', (withTg ? ['목표', '달성율'] : []).concat(['금년', '전년', '성장율']).concat(withRank ? ['성장순위'] : [])) + g2('r', ['금년', '전년', MRAMT ? '증감율' : '증감'].concat(mrRank ? ['증감순위'] : [])).replace(/<th data-m="r"( class="gs")?>/g, function (m0, g) { return '<th data-m="r" class="mrw' + (mrwI++) + (g ? ' gs' : '') + '">'; }) + g2('c', ['금년', '전년', '증감율']) + g2('a', ['금년', '전년', '증감율']) + ex[1] + '</tr></thead>';
+      '<tr class="g2"><th class="g2c">' + first + '</th>' + g2('s', (withTg ? ['목표', '달성율'] : []).concat(['금년', '전년', '성장율']).concat(withRank ? ['성장<wbr>순위'] : [])) + g2('r', ['금년', '전년', MRAMT ? '증감율' : '증감'].concat(mrRank ? ['증감<wbr>순위'] : [])).replace(/<th data-m="r"( class="gs")?>/g, function (m0, g) { return '<th data-m="r" class="mrw' + (mrwI++) + (g ? ' gs' : '') + '">'; }) + g2('c', ['금년', '전년', '증감율']) + g2('a', ['금년', '전년', '증감율']) + ex[1] + '</tr></thead>';
   }
   // 점포별 실적 표: 목표 데이터가 있는 기간이면 매출 왼쪽에 목표·달성율
   var hasTg = function (k) { var t = D.target && D.target[k]; return !!(t && Object.keys(t).length); };
-  var rtTable = function (k, body) { var w = hasTg(k); return mtab('ms-rank', '<table class="rt mtbl' + (w ? ' tg' : '') + '">' + metricHead('점포', true, true, w) + body + '</table>'); };
+  // 점포 상세 실적 칸 너비 고정(2026-12-03 제이 "CD를 바꾸면 넓이가 변경되어 불편"): 숫자 길이에 따라 칸이 늘고 줄던 것 → 칸마다 비율을 정해 둠(PC는 table-layout:fixed)
+  //   비율 = 11/28 데이터 전 CD·전점·기간에서 잰 칸별 최대 글자 폭(em) + 여백. 숨긴 묶음 칸은 빠지고 나머지가 같은 비율로 늘어남(폰은 따로)
+  var RTW = [['', 'n'], ['s', 'tg'], ['s', 'ach'], ['s', 'sv'], ['s', 'sv'], ['s', 'sg'], ['s', 'rk'], ['r', 'rv'], ['r', 'rv'], ['r', 'rg'], ['r', 'rk'], ['c', 'cv'], ['c', 'cv'], ['c', 'cg'], ['a', 'av'], ['a', 'av'], ['a', 'ag'], ['l', 'lv'], ['l', 'lv'], ['l', 'lg'], ['e', 'ev'], ['e', 'ev'], ['e', 'eg'], ['p', 'pv'], ['p', 'pv'], ['p', 'pg']]; // 칸 비율은 build.mjs CSS(col.k-*)
+  var rtCols = function (w) { return '<colgroup>' + RTW.filter(function (c) { return w || (c[1] !== 'tg' && c[1] !== 'ach'); }).map(function (c) { return '<col class="k-' + c[1] + '"' + (c[0] ? ' data-m="' + c[0] + '"' : '') + '>'; }).join('') + '</colgroup>'; };
+  var rtTable = function (k, body) { var w = hasTg(k); return mtab('ms-rank', '<table class="rt mtbl rtf' + (w ? ' tg' : '') + '">' + rtCols(w) + metricHead('점포', true, true, w) + body + '</table>'); };
   // 점포 상세 실적 구매그룹 고르기(2026-11-30 제이 "CD로는 볼 수 있는데 구매그룹으로 볼 수가 없네"): CD 화면에서 칩으로 구매그룹 하나만 — CD마다 고른 값 기억
   function rankPgSec(k, c, sc, me) {
     var pgs = c[2].filter(function (pg) { var m = M(k, ALL(), scopePg(pg[0])); return m.gsT || m.gsL; });
@@ -5852,7 +5868,8 @@ var KIMS = (function () {
     [].forEach.call(doc.querySelectorAll('#main section[id^=sec-], #main .kpis'), function (sec, si) {
       var q = sec.getBoundingClientRect(); if (q.bottom < top || q.top > bot) return;
       var key = sec.id || ('k' + si);
-      [].forEach.call(sec.querySelectorAll('b, em, td, strong, .v'), function (el, i) { if (el.children.length) return; var t = el.textContent.trim(); if (FXNUM.test(t)) nums[key + ':' + i] = t; });
+      // 보이는 숫자만 기억(2026-12-03 제이: 점포 상세 실적에서 리빙·델리만 숫자가 올라가고 나머지 CD는 안 되던 것 — 표 전체 칸 수가 400개를 넘어 효과가 통째로 꺼졌음)
+      [].forEach.call(sec.querySelectorAll('b, em, td, strong, .v'), function (el, i) { if (el.children.length) return; var t = el.textContent.trim(); if (!FXNUM.test(t)) return; var r = el.getBoundingClientRect(); if (!r.width || r.bottom < top || r.top > bot) return; nums[key + ':' + i] = t; });
       [].forEach.call(sec.querySelectorAll('i[style*="width"], span[style*="width"]'), function (el, i) { bars[key + ':' + i] = el.style.width; });
     });
     var kv = [].map.call(doc.querySelectorAll('#main .kpis .kpi .kv'), function (el) { var tn = el.firstChild; return tn && tn.nodeType === 3 ? tn.nodeValue : null; });
@@ -5880,7 +5897,7 @@ var KIMS = (function () {
         window.setTimeout(function () { el.style.transition = ''; }, 450);
       });
     });
-    if (!anim.length || anim.length > 400) return;
+    if (!anim.length || anim.length > 1200) return;
     var t0 = 0, D0 = 380, step = function (ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / D0), e = 1 - Math.pow(1 - k, 3); anim.forEach(function (f) { f(e); }); if (k < 1) window.requestAnimationFrame(step); };
     window.requestAnimationFrame(step);
   }
