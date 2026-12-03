@@ -2159,9 +2159,8 @@ html:not([data-view=report]) body{background:#f4f5f7}
 .hcard.rep .hhd .hct b{font-size:22px}.hcard.rep .hhd .hstn{margin-left:2px}
 .hcard.rep .h5{flex:1 1 auto;display:flex;flex-direction:column;margin-top:18px}.hcard.rep .h5b{flex:1 1 auto}.hcard.rep .h5d{grid-template-rows:minmax(0,1fr) auto auto}.hcard.rep .h5p{height:auto;min-height:110px}
 .hcard.rep .hdate{margin-top:14px}
-.h5s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.h5s>span{display:grid;gap:1px;padding:9px 10px;border-radius:12px;background:var(--prw);min-width:0}
-.h5s small{font-size:11.5px;font-weight:600;color:var(--pr);white-space:nowrap}.h5s b{font-size:17px;font-weight:800;color:var(--pt);white-space:nowrap;letter-spacing:-.3px}.h5s b i{font-style:normal;font-size:11px;font-weight:600;color:var(--pm);margin-left:2px}
-.h5s em{font-style:normal;font-size:12px;font-weight:700}.h5s em.up{color:#16a34a}.h5s em.dn{color:#dc2626}
+/* 2026-12-03 제이 "목업 비율로": 메뉴 영역이 오른쪽 날씨·뉴스 높이만큼 늘어나지 않게 — 카드 높이는 내용만큼 */
+@media (min-width:821px){.hmid{flex:0 0 auto}.hmid .hgrid{flex:none;grid-template-rows:auto auto}.hcard.rep .h5{flex:none}.hcard.rep .h5p{height:130px;min-height:0}.hcard.rep .hdate{margin-top:auto}.hcard.stk .hbig{padding:18px 0 14px}}
 .hbig{display:grid;justify-items:center;align-content:center;gap:2px;flex:1 1 auto;width:100%;padding:10px 0 4px;text-align:center}
 .hbig b{font-size:40px;font-weight:800;letter-spacing:-1.2px;color:var(--pt);line-height:1.15;white-space:nowrap}.hbig b span{font-size:.8em;letter-spacing:-.8px}.hbig b i{font-style:normal;font-size:.62em;font-weight:700;margin-left:2px}
 .hbig small{display:flex;align-items:baseline;gap:8px;font-size:17px;font-weight:700;color:var(--pm)}.hbig small em{font-style:normal;font-size:13px;font-weight:700}.hbig small em.up{color:#dc2626}.hbig small em.dn{color:#2563eb}
@@ -2169,7 +2168,7 @@ html:not([data-view=report]) body{background:#f4f5f7}
 .hcard.itm .hrd{flex:1 1 auto;align-content:center;margin-top:6px;gap:2px}
 .hrd .rlg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;font-size:11px;font-weight:600;color:var(--pt)}.hrd .rlg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .hrd .rlg i{display:inline-block;width:12px;height:0;border-top:3px solid #d32f2f}.hrd .rlg i.kb{border-top:5px solid rgba(107,114,128,.45);border-radius:2px}.hrd .rlg i.kb.z{border-top:2px dashed rgba(17,24,39,.45);border-radius:0}.hrd .rlg i.kc{border-top:2px dashed #1e6fd9}
-#portal .hrd svg.radar{display:block;width:100%;max-width:250px;height:auto;margin:0 auto;overflow:visible}
+#portal .hrd svg.radar{display:block;width:100%;max-width:220px;height:auto;margin:0 auto;overflow:visible}
 .hrd text{stroke:none}
 .hrd .rg{fill:none;stroke:#e5e7eb;stroke-width:1}.hrd .rz{fill:none;stroke:rgba(17,24,39,.35);stroke-width:1.1;stroke-dasharray:4 3}.hrd .rs{stroke:#e5e7eb;stroke-width:1}
 .hrd .rt{font-size:8.5px;fill:var(--pm)}.hrd .rt.z{font-weight:700;fill:var(--pt)}
@@ -7232,12 +7231,6 @@ var KIMS = (function () {
     var g = gr(last);
     var lab = function (iso) { var x = new Date(iso + 'T00:00:00Z'), w = x.getUTCDay(); return (x.getUTCMonth() + 1) + '/' + x.getUTCDate() + '<i class="' + (w === 0 ? 'sun' : w === 6 ? 'sat' : '') + '">(' + WD[w] + ')</i>'; };
     var hp = function (v) { return Math.max(1.5, v / mx * 100).toFixed(1); };
-    // 2026-12-03 제이: 막대 아래 빈 곳 → 전일 실적 · 전년 같은 요일 · 5일 합계 요약 줄
-    var t5 = 0, l5 = 0, l5ok = true; pts.forEach(function (p) { t5 += p.v; if (p.l == null) l5ok = false; else l5 += p.l; });
-    var g5 = l5ok && l5 ? t5 / l5 - 1 : null;
-    var sm5 = '<span class="h5s"><span><small>전일 실적</small><b>' + man(last.v) + '<i>백만</i></b>' + (g == null ? '' : '<em class="' + (g >= 0 ? 'up' : 'dn') + '">' + gtx(g) + '</em>') + '</span>' +
-      '<span><small>전년 같은 요일</small><b>' + (last.l == null ? '-' : man(last.l) + '<i>백만</i>') + '</b></span>' +
-      '<span><small>최근 ' + pts.length + '일 합계</small><b>' + man(t5) + '<i>백만</i></b>' + (g5 == null ? '' : '<em class="' + (g5 >= 0 ? 'up' : 'dn') + '">' + gtx(g5) + '</em>') + '</span></span>';
     var bars = pts.map(function (p) {
       var pg = gr(p);
       return '<span class="h5d" title="' + p.dt + ' · 금년 ' + man(p.v) + '백만' + (p.l != null ? ' · 전년 같은 요일 ' + man(p.l) + '백만' : '') + '"><span class="h5p">' +
@@ -7246,7 +7239,7 @@ var KIMS = (function () {
     }).join('');
     return '<span class="h7 h5" title="최근 5일 매출 · ' + esc(m.name) + (g == null ? '' : ' · 전일 전년 대비 ' + gtx(g)) + '">' +
       '<span class="h5b" aria-label="최근 5일 매출 막대 그래프(백만원)">' + bars + '</span>' +
-      '<span class="h7x"><span class="h7k"><i class="t"></i>금년<i class="l"></i>전년 같은 요일</span><span>단위 백만원 · 아래 % = 전년 대비</span></span>' + sm5 + '</span>';
+      '<span class="h7x"><span class="h7k"><i class="t"></i>금년<i class="l"></i>전년 같은 요일</span><span>단위 백만원 · 아래 % = 전년 대비</span></span></span>';
   }
   // 매출 리포트 카드 맨 위 점포 이름(2026-12-03 제이 "전점이 어느 점포인지 모르겠어"): 설정 점포, 없으면 킴스 전점
   function repStore() {
