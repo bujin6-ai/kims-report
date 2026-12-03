@@ -7196,7 +7196,7 @@ var KIMS = (function () {
   // 메뉴 아래 요약 줄(2026-11-29 제이 '빈자리 채우기'): 이번 달 매출 누계 · 문의&요청 · 업데이트 소식
   function myDaily() { // 이 기기에 저장된 실적 데이터 → 내 점포(없으면 전점) 날짜별 매출
     var c = store(DK); if (!c || !c.data) return null;
-    if (W7.ver !== c.ver || !W7.d) { W7.ver = c.ver; W7.d = null; try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null, sm: d.sales && d.sales.M, lm: d.loss && d.loss.M, groups: d.groups || [], closed: d.closed, best: d.best || null }; } catch (e) { return null; } }
+    if (W7.ver !== c.ver || !W7.d) { W7.ver = c.ver; W7.d = null; try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null, sm: d.sales && d.sales.M, lm: d.loss && d.loss.M, groups: d.groups || [], closed: d.closed, best: d.best || null, topD: d.top && d.top.D || null }; } catch (e) { return null; } }
     var D7 = W7.d, mine = String((P && P.store) || '').replace(/\s/g, ''), code = null, name = '킴스 전점';
     (D7.stores || []).forEach(function (st) { if (mine && (String(st[1]).replace(/\s/g, '') === mine || String(st[0]) === mine)) { code = st[0]; name = st[1]; } }); // 설정 점포(이름 또는 점포 코드)
     var plants = code ? [code] : (D7.stores || []).map(function (st) { return st[0]; });
@@ -7316,20 +7316,39 @@ var KIMS = (function () {
   //   데이터 = 실적 데이터 best(build.mjs 가 상품 상세 쿼리 전일 칸으로 만듦) — 없으면(옛 데이터) 안내 문구
   function itemBest() {
     var m = myDaily(); if (!m || !m.base) return '';
-    var B = W7.d.best, L = B ? (m.code ? B.p[m.code] : B.all) : null;
+    var B = W7.d.best, L = B ? (m.code ? B.p[m.code] : B.all) : null, wait = false;
+    if (!B) { // 2026-12-04 제이 "문구 말고 실제 상품": best 가 없는 실적 데이터(12/05 갱신 전)면 다른 데이터로 바로 채움
+      if (m.code) { var bk = m.code + '|' + m.base; L = BFB[bk]; if (L === undefined) { wait = true; bestFetch(m.code, m.base); } } // 내 점포: 그 점포 상품 상세 데이터(전일 칸)
+      else L = topBest(); // 킴스 전점: 매출 리포트 상위 상품(전일, 점포별 만원) 합계 — 수량·전년은 없음
+    }
     var dt = new Date(m.base + 'T00:00:00Z'), w = dt.getUTCDay();
     var head = '<span class="ibh" title="' + esc(m.name) + ' 전일 매출 상위 3개 상품 · 매출 만원(판매수량) · 성장율 = 전년 같은 요일 대비"><b>전일 <span class="ibx">매출 </span>BEST 3</b><small><span class="ibx">' + (dt.getUTCMonth() + 1) + '/' + dt.getUTCDate() + '(' + WD[w] + ') · </span>만원</small></span>';
-    if (!L || !L.length) return '<span class="ib3">' + head + '<span class="ibn">' + (B ? '전일 판매 상품이 없어요' : '다음 실적 갱신(오전 9시)부터 보여요') + '</span></span>';
+    if (!L || !L.length) return '<span class="ib3">' + head + '<span class="ibn">' + (wait ? '불러오는 중이에요…' : '전일 판매 상품이 없어요') + '</span></span>';
     var nm = function (s) { return String(s || '').replace(/[★▲♣◆♥]/g, '').replace(/\s+/g, ' ').trim(); };
     var man = function (v) { return (v / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: v >= 1e7 ? 0 : 1 }); };
     var qty = function (q) { return (q >= 100 ? Math.round(q) : Math.round(q * 10) / 10).toLocaleString('ko-KR') + '개'; }; // 100개 넘으면 소수점 없이(좁은 카드)
     var rows = L.map(function (x, i) {
       var g = x[4] > 0 ? x[2] / x[4] - 1 : null, ga = g == null ? 0 : Math.abs(g * 100);
-      var gt = g == null ? '<em class="nw">신규</em>' : '<em class="' + (g >= 0 ? 'up' : 'dn') + '">' + (g >= 0 ? '+' : '−') + (ga >= 100 ? Math.round(ga).toLocaleString('ko-KR') : ga.toFixed(1)) + '%</em>';
-      return '<span class="ibr" title="' + esc(nm(x[1])) + ' · 매출 ' + man(x[2]) + '만원 · ' + qty(x[3]) + (x[4] > 0 ? ' · 전년 같은 요일 ' + man(x[4]) + '만원 · ' + qty(x[5]) : ' · 전년 같은 요일 판매 없음') + '">' +
-        '<b class="ibm"><i class="ibk r' + (i + 1) + '">' + (i + 1) + '</i><span>' + esc(nm(x[1])) + '</span></b><span class="ibv"><b>' + man(x[2]) + '</b><small>(' + qty(x[3]) + ')</small></span>' + gt + '</span>';
+      var gt = x[4] == null ? '<em>-</em>' : g == null ? '<em class="nw">신규</em>' : '<em class="' + (g >= 0 ? 'up' : 'dn') + '">' + (g >= 0 ? '+' : '−') + (ga >= 100 ? Math.round(ga).toLocaleString('ko-KR') : ga.toFixed(1)) + '%</em>';
+      return '<span class="ibr" title="' + esc(nm(x[1])) + ' · 매출 ' + man(x[2]) + '만원' + (x[3] == null ? '' : ' · ' + qty(x[3])) + (x[4] == null ? '' : x[4] > 0 ? ' · 전년 같은 요일 ' + man(x[4]) + '만원 · ' + qty(x[5]) : ' · 전년 같은 요일 판매 없음') + '">' +
+        '<b class="ibm"><i class="ibk r' + (i + 1) + '">' + (i + 1) + '</i><span>' + esc(nm(x[1])) + '</span></b><span class="ibv"><b>' + man(x[2]) + '</b>' + (x[3] == null ? '' : '<small>(' + qty(x[3]) + ')</small>') + '</span>' + gt + '</span>';
     }).join('');
     return '<span class="ib3">' + head + '<span class="ibl">' + rows + '</span></span>';
+  }
+  // best 없는 데이터용(2026-12-04): 내 점포 상품 상세 데이터(itemFetch — 상품 상세 화면과 같은 저장본, 하루 한 번)에서 전일 매출 상위 3개
+  var BFB = {}, BFQ = {};
+  function bestFetch(code, base) {
+    var bk = code + '|' + base; if (BFQ[bk] || !(get() || {}).token) return; BFQ[bk] = 1;
+    itemFetch(code, base).then(function (r) {
+      var J = r && r.data, i0 = J && J.cols ? J.cols.indexOf('aT_D') + 4 : -1, L = [];
+      if (i0 >= 4) J.rows.forEach(function (x) { if (x[i0] > 0) L.push([x[0], x[1], x[i0], x[i0 + 2] || 0, x[i0 + 1] || 0, x[i0 + 3] || 0]); });
+      L.sort(function (a, b) { return b[2] - a[2]; }); BFB[bk] = L.slice(0, 3); homeRedraw();
+    }, function () { BFQ[bk] = 0; BFB[bk] = []; homeRedraw(); });
+  }
+  function topBest() { // [코드, 이름, 매출(원), 수량 null, 전년 null]
+    var T = W7.d.topD, s = {}; if (!T) return null;
+    Object.keys(T).forEach(function (g) { Object.keys(T[g] || {}).forEach(function (c) { (T[g][c] || []).forEach(function (t) { var o = s[t[0]] || (s[t[0]] = [t[0], t[1], 0, null, null]); Object.keys(t[4] || {}).forEach(function (p) { o[2] += (t[4][p] || 0) * 1e4; }); }); }); });
+    return Object.keys(s).map(function (k) { return s[k]; }).sort(function (a, b) { return b[2] - a[2]; }).slice(0, 3);
   }
   // 손실 관리 카드: 합계 손실율(이번 달 누계, 전년 대비) · 정판율 마트 반영 날짜까지(2026-12-03 제이)
   function lossSum() {
