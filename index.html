@@ -1216,7 +1216,7 @@ tr.dim>*{opacity:.42}
 /* 상품 목록(2026-11-28 제이 2차): 제목+검색+버튼 / 구매그룹 체크박스 / 조건+보기 3줄 · PC 는 위쪽 완전 고정, 표만 안에서 스크롤(--itwh = JS 가 잰 높이) */
 #main .ithd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px}#main .ithd .ith3{margin:0;flex:none}
 #main .itctl{display:flex;flex-direction:column;gap:10px;padding:0 0 12px}
-@media (min-width:701px){#main .itw{display:block;max-height:var(--itwh,none);overflow:auto;overscroll-behavior:contain;border-bottom:0;border-radius:12px 12px 0 0}#main .itw.itend .itbl{margin-bottom:76px}#main #sec-ilist{min-width:0;max-width:100%}#main .itbl{table-layout:fixed;min-width:1396px}#main .itbl col.wn{width:300px}#main .itbl col.w1{width:92px}#main .itbl col.w2{width:104px}#main .itbl col.w3{width:84px}#main .itbl col.w4{width:98px}#main .itbl col.w5{width:116px}#main .itbl td.ge{padding-right:26px}#main .itbl th.ge.srt button{padding-right:26px}#main .itbl tbody th{max-width:none;overflow:hidden}#main .itw{max-width:100%}#main:has(#sec-ilist #itbox){padding-bottom:0}#main #sec-ilist:has(#itbox){padding-bottom:0;margin-bottom:0;border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}}
+@media (min-width:701px){#main .itw{display:block;max-height:var(--itwh,none);overflow:auto;overscroll-behavior:contain;border-bottom:0;border-radius:12px 12px 0 0}#main .itw.itend .itbl{margin-bottom:76px}#main #sec-ilist{min-width:0;max-width:100%}#main .itbl{table-layout:fixed;min-width:1396px}#main .itbl col.wn{width:300px}#main .itbl col.w1{width:92px}#main .itbl col.w2{width:104px}#main .itbl col.w3{width:84px}#main .itbl col.w4{width:98px}#main .itbl col.w5{width:116px}#main .itbl col.w6{width:90px}#main .itbl.nx1 col.wn,#main .itbl.nx2 col.wn{width:250px}#main .itbl.nx1 col.w1,#main .itbl.nx2 col.w1{width:84px}#main .itbl.nx1 col.w2,#main .itbl.nx2 col.w2{width:98px}#main .itbl.nx1 col.w4,#main .itbl.nx2 col.w4{width:88px}#main .itbl.nx1 col.w5,#main .itbl.nx2 col.w5{width:110px}#main .itbl.nx1{min-width:1440px}#main .itbl.nx2{min-width:1530px}#main .itbl td.ge{padding-right:26px}#main .itbl th.ge.srt button{padding-right:26px}#main .itbl tbody th{max-width:none;overflow:hidden}#main .itw{max-width:100%}#main:has(#sec-ilist #itbox){padding-bottom:0}#main #sec-ilist:has(#itbox){padding-bottom:0;margin-bottom:0;border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}}
 #main .itr1b{display:flex;align-items:center;gap:6px;margin-left:auto}
 #main .itexp{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
 #main .itrst{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px 0 11px;border:1px solid var(--ac);border-radius:8px;background:var(--ac-soft);color:var(--ac);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -1292,6 +1292,8 @@ tr.dim>*{opacity:.42}
 #main .itbl tbody tr.tot.isr th,#main .itbl tbody tr.tot.isr td{border-top:1.5px solid var(--fg)}
 #nav .nist{margin:4px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}#nav .nist em{font-style:normal;font-weight:600}#nav .nist em.up{color:var(--good)}#nav .nist em.dn{color:var(--bad)}#nav .nist small{font-size:12px}
 #nav .nisx{font-size:12px;font-weight:400;color:var(--muted);margin-left:4px}
+/* 비교점 성장율(2026-12-04 제이): 우리 점포 성장율 뒤 세로선 · 비교점 칸 머리 두 줄 허용 */
+#main .itbl .gsep{border-right:1.5px solid color-mix(in srgb,var(--fg) 28%,transparent)}#main .itbl thead th.gc button{white-space:normal;line-height:1.2}#main .itbl i.itcl{font-style:normal;color:var(--muted)}
 #main .itbl td.ly{color:var(--muted)}#main .itbl td.up{color:var(--good)}#main .itbl td.dn{color:var(--bad)}
 #main .itbl tr.itd td{padding:0 8px 10px;background:var(--hov);text-align:left;white-space:normal}
 #main .itdl{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -1317,7 +1319,7 @@ tr.dim>*{opacity:.42}
 #main .itcols{display:flex}
 #main .itbl thead th.cn{white-space:normal}#main .itbl thead th.cn button{white-space:normal;flex-wrap:wrap}
 #main .itq{flex:1 1 100%}#main .itr1b{margin-left:0}#main .itview{padding-left:0;border-left:0}#main .itfl{flex:1 1 100%;min-width:0}
-#main .itw[data-col] .cq,#main .itw[data-col] .cs,#main .itw[data-col] .cm,#main .itw[data-col] .ck{display:none}#main .itw[data-col=q] .cq,#main .itw[data-col=s] .cs,#main .itw[data-col=m] .cm,#main .itw[data-col=k] .ck{display:table-cell}
+#main .itw[data-col] .cq,#main .itw[data-col] .cs,#main .itw[data-col] .cm,#main .itw[data-col] .ck{display:none}#main .itw[data-col=q] .cq,#main .itw[data-col=s] .cs,#main .itw[data-col=m] .cm,#main .itw[data-col=k] .ck{display:table-cell}#main .itw[data-col=s] .cx:not(.gsep){display:none}#main .itw[data-col=s] .gsep{border-right:0}#main .itw[data-col=x] .cx{display:table-cell}#main .itw[data-col=x] .cs:not(.cx){display:none}#main .itbl thead th.cx.srt button{white-space:normal;line-height:1.2}#main .itw[data-col=x] .itbl thead th.cx.srt button{padding:6px 2px;gap:1px}
 #main .itbl tbody tr.d1 th{padding-left:14px}#main .itbl tbody tr.d2 th{padding-left:24px}#main .itbl tbody tr.d3 th{padding-left:34px}#main .itbl tbody tr.lvm td{padding-left:24px}#main .itbl tbody tr.igr th small{padding-left:0;white-space:normal}#main .itlb small{display:none}
 #main .itbl{font-size:13px}#main .itbl th,#main .itbl td{padding:6px 4px}#main .itbl tbody th{max-width:36vw;padding-left:8px}#main .itbl thead th small{display:none}#main .itbl tbody tr.tot th small{display:block;margin:0}
 #main .itbl .cs+.cm,#main .itbl .cm+.cq,#main .itbl .cq+.ck{border-left:0}
@@ -1332,7 +1334,7 @@ tr.dim>*{opacity:.42}
 .lct td.dn{color:var(--bad);font-weight:700}.lct td.up{color:var(--good);font-weight:700}
 .kacc li b.dn{color:var(--bad)}.kacc li b.up{color:var(--good)}
 .hcard.los .hic{background:#fdf2e9;color:#c2410c}
-.sdx-dr i.tr>i.lst{display:flex;overflow:hidden;background:var(--seg)}.sdx-dr i.tr>i.lst>i{display:block;height:100%;flex:none}.sdx-dr i.tr>i.lst>i.m,.sdx-lg .lstk i.m{background:#e3a008}.sdx-dr i.tr>i.lst>i.d,.sdx-lg .lstk i.d{background:var(--bad)}.sdx-dr i.tr>i.lst>i.s,.sdx-lg .lstk i.s{background:#8b5cf6}.sdx-lg .lstk i{margin-left:8px}.sdx-lg .lstk i:first-child{margin-left:0}#main .lxv{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--seg);flex:none}#main .lxv-b{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}#main .lxv-b.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}#main .lxv-b:disabled{opacity:.4;cursor:default}#main .sxi.lxi td small.lq{display:block;margin-top:1px;font-size:12px;font-weight:400;color:var(--muted)}@media (max-width:700px){#main .sxi.lxi td small.lq{display:block;margin:1px 0 0}#main .sxi.lxi td.h::before{content:"재고차이 "!important}#main .dtbw.sxi-tabs .lxv{flex:1 1 100%}#main .dtbw.sxi-tabs .lxv-b{flex:1}}#main .sxi.lxi .v0{color:#d9776e}#main .sxi.lxi .sxi-b i.v0{background:#f0aaa3}#main .sxi.lxi .v1{color:#e0605a}#main .sxi.lxi .sxi-b i.v1{background:#e8766f}#main .sxi.lxi .v2{color:#d93a35}#main .sxi.lxi .sxi-b i.v2{background:#e0403a}#main .sxi.lxi .v3{color:#b3141b}#main .sxi.lxi .sxi-b i.v3{background:#b3141b}#main .sxi.lxi td.d>b small.lgr{color:var(--fg);font-weight:600}#main .sxi.lxi tr.lxr{cursor:pointer}@media (hover:hover){#main .sxi.lxi tr.lxr:hover{background:var(--hov)}}#main .sxi.lxi th.n svg.lxc{width:14px;height:14px;margin-left:4px;vertical-align:-2px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#main .sxi.lxi tr.lxr[aria-expanded=true] svg.lxc{transform:rotate(180deg)}#main .sxi.lxi tr.lxr[aria-expanded=true]{background:color-mix(in srgb,var(--ac) 6%,transparent)}#main .sxi.lxi tr.lxd>td{padding:4px 16px 14px 52px!important;background:color-mix(in srgb,var(--ac) 4%,transparent)}#main .lxd-w{max-width:none}#main .lxd-w .dcw svg{display:block}#main .lxd-w .tip i.lsw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}#main .lxd-w .tip i.lsw.m{background:#e3a008}#main .lxd-w .tip i.lsw.d{background:var(--bad)}#main .lxd-w .tip i.lsw.s{background:#8b5cf6}#main .lxd-w .sdc{margin:0 0 4px}#main .lxd-w text.mx{font-size:10px;fill:var(--muted)}#main .lxd-w text.mx.on{fill:var(--fg);font-weight:700}#main .lxd-w .slg{margin:0 0 6px;font-size:12px}#main .lxd-e{margin:6px 0;color:var(--muted);font-size:13px}#main table.lxd-t{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:320px}#main table.lxd-t th,#main table.lxd-t td{padding:4px 14px 4px 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}#main table.lxd-t thead th{font-size:12px;font-weight:600;color:var(--muted)}#main table.lxd-t tbody th{text-align:left;font-weight:600}#main table.lxd-t thead th:first-child{text-align:left}@media (max-width:700px){#main .sxi.lxi tbody tr.lxd{display:block;padding:8px 0 12px}#main .sxi.lxi tr.lxd>td{display:block;padding:8px 10px!important;border-radius:10px}#main .sxi table.lxd-t{display:table;width:100%;min-width:0}#main .sxi .lxd-t thead{display:table-header-group!important}#main .sxi .lxd-t tbody{display:table-row-group}#main .sxi .lxd-t tr{display:table-row!important;padding:0;border:0}#main .sxi .lxd-t th,#main .sxi .lxd-t td{display:table-cell!important;padding:5px 8px 5px 0!important;text-align:right!important;background:none}#main .sxi .lxd-t tbody th,#main .sxi .lxd-t thead th:first-child{text-align:left!important}#main table.lxd-t th,#main table.lxd-t td{padding-right:8px}}#sec-ldiag .sdx-dr .sxd em{width:64px;line-height:1.25}#sec-ldiag .sdx-dr em small.ldl{display:block;font-size:12px;font-weight:500;color:var(--muted)}#sec-ldiag .ldx-h{cursor:pointer}@media (hover:hover){#sec-ldiag .ldx-h:hover{background:var(--hov)}}#sec-ldiag .ldx-h svg.ldc{width:13px;height:13px;margin-left:3px;vertical-align:-2px;fill:none;stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#sec-ldiag .ldx-h[aria-expanded=true] svg.ldc{transform:rotate(180deg)}#sec-ldiag .ldx-h[aria-expanded=true]{background:color-mix(in srgb,var(--ac) 6%,transparent)}#sec-ldiag .ldx-s{background:color-mix(in srgb,var(--ac) 3%,transparent)}#sec-ldiag .ldx-r .sxn{padding-left:12px;font-weight:500;font-size:13px;color:var(--muted)}#sec-ldiag .ldx-r .sdx-chip{transform:scale(.92);transform-origin:left center}#sec-ldiag .ldt{border-bottom:2px solid var(--line)}#sec-ldiag .ldt .sxn{font-weight:800}#sec-ldiag .sdx-dg.v2.ldna .sdx-dh,#sec-ldiag .sdx-dg.v2.ldna .sdx-dr{grid-template-columns:72px minmax(0,1fr)}#sec-ldiag .sdx-lg.nod .sdx-k{margin-left:0}@media (max-width:700px){#sec-ldiag .sdx-dg.v2.ldna .sdx-dr{grid-template-columns:minmax(0,1fr)}}@media (min-width:1024px){.row.split:has(#sec-lrk){grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}#main .sxi.lxi .sxi-b i.lst{display:flex;overflow:hidden;background:none}#main .sxi.lxi .sxi-b i.lst>i{position:static;display:block;height:100%;flex:none;border-radius:0}#main .sxi.lxi .sxi-b i.lst>i.m{background:#e3a008}#main .sxi.lxi .sxi-b i.lst>i.d{background:var(--bad)}#main .sxi.lxi .sxi-b i.lst>i.s{background:#8b5cf6}#main .sxi.lxi .sxi-b u{z-index:1}@media (min-width:701px){#main table.sxi.lxi{table-layout:fixed}#main .sxi.lxi thead th.i{width:40px}#main .sxi.lxi thead th.d{width:31%}#main .sxi.lxi thead th.m{width:9%}#main .sxi.lxi thead th.x{width:8%}#main .sxi.lxi thead th.h{width:11%}#main .sxi.lxi thead th.s{width:9%}#main .sxi.lxi td.d{width:auto}#main .sxi.lxi th.n{overflow-wrap:anywhere}}#main .lxpg{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--seg) 55%,transparent)}#main .lxpg-b{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}#main .lxpg-b.on{background:var(--ac);border-color:var(--ac);color:var(--on-ac,#fff)}@media (hover:hover){#main .lxpg-b:not(.on):hover{color:var(--fg);border-color:var(--muted)}}@media (max-width:700px){#main .lxpg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;border-radius:0;padding:8px 16px}#main .lxpg::-webkit-scrollbar{display:none}}#sec-lrk .ldns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}#sec-lrk .ldn-h{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--fg)}#sec-lrk .ldn-b{display:flex;align-items:center;gap:14px}#sec-lrk .ldn-b svg{flex:none;width:clamp(110px,44%,190px);height:auto}#sec-lrk .ldn-t{font-size:19px;font-weight:800;fill:var(--fg)}#sec-lrk .ldn-u{font-size:10px;fill:var(--muted)}#sec-lrk .ldn ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:12px auto auto auto;column-gap:8px;row-gap:9px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;min-width:0}#sec-lrk .ldn li{display:contents}#sec-lrk .ldn li i{width:12px;height:12px;border-radius:3px}#sec-lrk .ldn li span{white-space:nowrap}#sec-lrk .ldn li b{font-weight:700;text-align:right}#sec-lrk .ldn li em{font-style:normal;color:var(--muted);text-align:right}#sec-lrk>.note{margin-top:8px}@media (min-width:701px) and (max-width:1599px){#sec-lrk .ldns{grid-template-columns:minmax(0,1fr);gap:16px}#sec-lrk .ldn-b{gap:24px}#sec-lrk .ldn-b svg{width:160px}}@media (max-width:560px){#sec-lrk .ldns{grid-template-columns:minmax(0,1fr)}#sec-lrk .ldn-b{gap:12px}#sec-lrk .ldn-b svg{width:118px}#sec-lrk .ldn ul{font-size:14px;column-gap:6px}}#main .lct small.lcg{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.3;margin-top:1px}
+.sdx-dr i.tr>i.lst{display:flex;overflow:hidden;background:var(--seg)}.sdx-dr i.tr>i.lst>i{display:block;height:100%;flex:none}.sdx-dr i.tr>i.lst>i.m,.sdx-lg .lstk i.m{background:#e3a008}.sdx-dr i.tr>i.lst>i.d,.sdx-lg .lstk i.d{background:var(--bad)}.sdx-dr i.tr>i.lst>i.s,.sdx-lg .lstk i.s{background:#8b5cf6}.sdx-lg .lstk i{margin-left:8px}.sdx-lg .lstk i:first-child{margin-left:0}#main .lxv{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--seg);flex:none}#main .lxv-b{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}#main .lxv-b.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}#main .lxv-b:disabled{opacity:.4;cursor:default}#main .sxi.lxi td small.lq{display:block;margin-top:1px;font-size:12px;font-weight:400;color:var(--muted)}@media (max-width:700px){#main .sxi.lxi td small.lq{display:block;margin:1px 0 0}#main .sxi.lxi td.h::before{content:"재고차이 "!important}#main .dtbw.sxi-tabs .lxv{flex:1 1 100%}#main .dtbw.sxi-tabs .lxv-b{flex:1}}#main .sxi.lxi .v0{color:#d9776e}#main .sxi.lxi .sxi-b i.v0{background:#f0aaa3}#main .sxi.lxi .v1{color:#e0605a}#main .sxi.lxi .sxi-b i.v1{background:#e8766f}#main .sxi.lxi .v2{color:#d93a35}#main .sxi.lxi .sxi-b i.v2{background:#e0403a}#main .sxi.lxi .v3{color:#b3141b}#main .sxi.lxi .sxi-b i.v3{background:#b3141b}#main .sxi.lxi td.d>b small.lgr{color:var(--fg);font-weight:600}#main .sxi.lxi tr.lxr{cursor:pointer}@media (hover:hover){#main .sxi.lxi tr.lxr:hover{background:var(--hov)}}#main .sxi.lxi th.n svg.lxc{width:14px;height:14px;margin-left:4px;vertical-align:-2px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#main .sxi.lxi tr.lxr[aria-expanded=true] svg.lxc{transform:rotate(180deg)}#main .sxi.lxi tr.lxr[aria-expanded=true]{background:color-mix(in srgb,var(--ac) 6%,transparent)}#main .sxi.lxi tr.lxd>td{padding:4px 16px 14px 52px!important;background:color-mix(in srgb,var(--ac) 4%,transparent)}#main .lxd-w{max-width:none}#main .lxd-w .dcw svg{display:block}#main .lxd-w .tip i.lsw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}#main .lxd-w .tip i.lsw.m{background:#e3a008}#main .lxd-w .tip i.lsw.d{background:var(--bad)}#main .lxd-w .tip i.lsw.s{background:#8b5cf6}#main .lxd-w .sdc{margin:0 0 4px}#main .lxd-w text.mx{font-size:10px;fill:var(--muted)}#main .lxd-w text.mx.on{fill:var(--fg);font-weight:700}#main .lxd-w text.mx.fu{opacity:.45}#main .lxd-w .slg{margin:0 0 6px;font-size:12px}#main .lxd-e{margin:6px 0;color:var(--muted);font-size:13px}#main table.lxd-t{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:320px}#main table.lxd-t th,#main table.lxd-t td{padding:4px 14px 4px 0;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}#main table.lxd-t thead th{font-size:12px;font-weight:600;color:var(--muted)}#main table.lxd-t tbody th{text-align:left;font-weight:600}#main table.lxd-t thead th:first-child{text-align:left}@media (max-width:700px){#main .sxi.lxi tbody tr.lxd{display:block;padding:8px 0 12px}#main .sxi.lxi tr.lxd>td{display:block;padding:8px 10px!important;border-radius:10px}#main .sxi table.lxd-t{display:table;width:100%;min-width:0}#main .sxi .lxd-t thead{display:table-header-group!important}#main .sxi .lxd-t tbody{display:table-row-group}#main .sxi .lxd-t tr{display:table-row!important;padding:0;border:0}#main .sxi .lxd-t th,#main .sxi .lxd-t td{display:table-cell!important;padding:5px 8px 5px 0!important;text-align:right!important;background:none}#main .sxi .lxd-t tbody th,#main .sxi .lxd-t thead th:first-child{text-align:left!important}#main table.lxd-t th,#main table.lxd-t td{padding-right:8px}}#sec-ldiag .sdx-dr .sxd em{width:64px;line-height:1.25}#sec-ldiag .sdx-dr em small.ldl{display:block;font-size:12px;font-weight:500;color:var(--muted)}#sec-ldiag .ldx-h{cursor:pointer}@media (hover:hover){#sec-ldiag .ldx-h:hover{background:var(--hov)}}#sec-ldiag .ldx-h svg.ldc{width:13px;height:13px;margin-left:3px;vertical-align:-2px;fill:none;stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#sec-ldiag .ldx-h[aria-expanded=true] svg.ldc{transform:rotate(180deg)}#sec-ldiag .ldx-h[aria-expanded=true]{background:color-mix(in srgb,var(--ac) 6%,transparent)}#sec-ldiag .ldx-s{background:color-mix(in srgb,var(--ac) 3%,transparent)}#sec-ldiag .ldx-r .sxn{padding-left:12px;font-weight:500;font-size:13px;color:var(--muted)}#sec-ldiag .ldx-r .sdx-chip{transform:scale(.92);transform-origin:left center}#sec-ldiag .ldt{border-bottom:2px solid var(--line)}#sec-ldiag .ldt .sxn{font-weight:800}#sec-ldiag .sdx-dg.v2.ldna .sdx-dh,#sec-ldiag .sdx-dg.v2.ldna .sdx-dr{grid-template-columns:72px minmax(0,1fr)}#sec-ldiag .sdx-lg.nod .sdx-k{margin-left:0}@media (max-width:700px){#sec-ldiag .sdx-dg.v2.ldna .sdx-dr{grid-template-columns:minmax(0,1fr)}}@media (min-width:1024px){.row.split:has(#sec-lrk){grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}#main .sxi.lxi .sxi-b i.lst{display:flex;overflow:hidden;background:none}#main .sxi.lxi .sxi-b i.lst>i{position:static;display:block;height:100%;flex:none;border-radius:0}#main .sxi.lxi .sxi-b i.lst>i.m{background:#e3a008}#main .sxi.lxi .sxi-b i.lst>i.d{background:var(--bad)}#main .sxi.lxi .sxi-b i.lst>i.s{background:#8b5cf6}#main .sxi.lxi .sxi-b u{z-index:1}@media (min-width:701px){#main table.sxi.lxi{table-layout:fixed}#main .sxi.lxi thead th.i{width:40px}#main .sxi.lxi thead th.d{width:31%}#main .sxi.lxi thead th.m{width:9%}#main .sxi.lxi thead th.x{width:8%}#main .sxi.lxi thead th.h{width:11%}#main .sxi.lxi thead th.s{width:9%}#main .sxi.lxi td.d{width:auto}#main .sxi.lxi th.n{overflow-wrap:anywhere}}#main .lxpg{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--seg) 55%,transparent)}#main .lxpg-b{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}#main .lxpg-b.on{background:var(--ac);border-color:var(--ac);color:var(--on-ac,#fff)}@media (hover:hover){#main .lxpg-b:not(.on):hover{color:var(--fg);border-color:var(--muted)}}@media (max-width:700px){#main .lxpg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;border-radius:0;padding:8px 16px}#main .lxpg::-webkit-scrollbar{display:none}}#sec-lrk .ldns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}#sec-lrk .ldn-h{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--fg)}#sec-lrk .ldn-b{display:flex;align-items:center;gap:14px}#sec-lrk .ldn-b svg{flex:none;width:clamp(110px,44%,190px);height:auto}#sec-lrk .ldn-t{font-size:19px;font-weight:800;fill:var(--fg)}#sec-lrk .ldn-u{font-size:10px;fill:var(--muted)}#sec-lrk .ldn ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:12px auto auto auto;column-gap:8px;row-gap:9px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;min-width:0}#sec-lrk .ldn li{display:contents}#sec-lrk .ldn li i{width:12px;height:12px;border-radius:3px}#sec-lrk .ldn li span{white-space:nowrap}#sec-lrk .ldn li b{font-weight:700;text-align:right}#sec-lrk .ldn li em{font-style:normal;color:var(--muted);text-align:right}#sec-lrk>.note{margin-top:8px}@media (min-width:701px) and (max-width:1599px){#sec-lrk .ldns{grid-template-columns:minmax(0,1fr);gap:16px}#sec-lrk .ldn-b{gap:24px}#sec-lrk .ldn-b svg{width:160px}}@media (max-width:560px){#sec-lrk .ldns{grid-template-columns:minmax(0,1fr)}#sec-lrk .ldn-b{gap:12px}#sec-lrk .ldn-b svg{width:118px}#sec-lrk .ldn ul{font-size:14px;column-gap:6px}}#main .lct small.lcg{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.3;margin-top:1px}
 #main .lct small.lcg.dn{color:var(--bad)}
 #main .lct small.lcg.up{color:var(--good)}
 #main .lct td .ly{font-weight:400}
@@ -2165,7 +2167,19 @@ html:not([data-view=report]) body{background:#f4f5f7}
 .h5 .h7x{margin-top:6px;gap:8px}.h5 .h7x>span:last-child{font-size:10.5px;color:#9ca3af;white-space:nowrap}
 .h5 .h7k i{width:10px;height:10px;border:0;border-radius:2px;background:var(--pr)}.h5 .h7k i.l{border:0;background:#cfd3da}
 .hsdt{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--pm)}.hsdt b{font-size:15px;font-weight:800;color:var(--pt)}.hsdt em{font-style:normal;font-size:12px;color:var(--pm)}.hsdt em.up{color:#dc2626}.hsdt em.dn{color:#2563eb}
-.hrd,.hls{display:grid;align-content:start;gap:4px;width:100%;min-width:0}
+.hls{display:grid;align-content:start;gap:4px;width:100%;min-width:0}
+/* 상품 상세 카드: 전일 매출 BEST 3(2026-12-04 제이) — 카드 크기는 예전 6각 그래프 카드와 같게(내용이 더 작음) */
+.ib3{display:flex;flex-direction:column;flex:1 1 auto;gap:6px;width:100%;min-width:0;margin-top:6px}
+.ibh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}.ibh b{font-size:13.5px;font-weight:800;color:var(--pt);white-space:nowrap}.ibh small{font-size:11px;font-weight:600;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibl{display:flex;flex-direction:column;justify-content:space-evenly;flex:1 1 auto}
+.ibr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "v g";align-items:center;column-gap:6px;row-gap:1px;padding:5px 0;border-top:1px solid #f0f1f3}.ibr:first-child{border-top:0}
+.ibm{grid-area:n;display:flex;align-items:center;gap:5px;min-width:0;font-size:12.5px;font-weight:700;color:var(--pt);line-height:1.3}.ibm span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibk{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:5px;font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#9ca3af}.ibk.r1{background:#d32f2f}.ibk.r2{background:#f97316}.ibk.r3{background:#f59e0b}
+.ibv{grid-area:v;display:flex;align-items:baseline;gap:2px;min-width:0;padding-left:21px;white-space:nowrap;font-variant-numeric:tabular-nums}.ibv b{font-size:13px;font-weight:800;color:var(--pt)}.ibv small{font-size:10.5px;font-weight:600;color:var(--pm);overflow:hidden;text-overflow:ellipsis}
+.ibr em{grid-area:g;justify-self:end;font-style:normal;font-size:12.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--pm)}.ibr em.up{color:#16a34a}.ibr em.dn{color:#dc2626}.ibr em.nw{font-size:10.5px;padding:1px 6px;border-radius:999px;background:#eff6ff;color:#2563eb}
+.ibn{flex:1;display:grid;place-items:center;font-size:12.5px;color:var(--pm);text-align:center;padding:12px 0}
+@container (max-width:200px){.ibv{padding-left:0}.ibx{display:none}.ibh{gap:4px}.ibh b{font-size:13px}.ibh small{font-size:10.5px;letter-spacing:-.2px}}
+@container (min-width:230px){.ibh b{font-size:14.5px}.ibh small{font-size:11.5px}.ibm{font-size:13.5px;gap:6px}.ibk{width:18px;height:18px;font-size:11.5px}.ibv{padding-left:24px}.ibv b{font-size:14.5px}.ibv small{font-size:11.5px}.ibr em{font-size:14px}}
 /* 2026-12-03 4차(제이 목업): 카드 배치는 원래대로 · 카드 위 = 아이콘 + 제목 한 줄(부제 없음) · 재고·손실은 큰 글씨 + 전년 */
 .hhd{display:flex;align-items:center;gap:12px;max-width:calc(100% - 60px);min-width:0}.hhd .hct{margin:0;min-width:0}.hhd .hct b{white-space:nowrap}
 .hcard.rep .hhd .hct b{font-size:22px}.hcard.rep .hhd .hstn{margin-left:2px}
@@ -2177,16 +2191,6 @@ html:not([data-view=report]) body{background:#f4f5f7}
 .hbig b{font-size:40px;font-weight:800;letter-spacing:-1.2px;color:var(--pt);line-height:1.15;white-space:nowrap}.hbig b span{font-size:.8em;letter-spacing:-.8px}.hbig b i{font-style:normal;font-size:.62em;font-weight:700;margin-left:2px}
 .hbig small{display:flex;align-items:baseline;gap:8px;font-size:17px;font-weight:700;color:var(--pm)}.hbig small em{font-style:normal;font-size:13px;font-weight:700}.hbig small em.up{color:#dc2626}.hbig small em.dn{color:#2563eb}
 .hbig.los b{color:#c2410c;font-size:34px}
-.hcard.itm .hrd{flex:1 1 auto;align-content:center;margin-top:6px;gap:2px}
-.hrd .rlg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;font-size:11px;font-weight:600;color:var(--pt)}.hrd .rlg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.hrd .rlg i{display:inline-block;width:12px;height:0;border-top:3px solid #d32f2f}.hrd .rlg i.kb{border-top:5px solid rgba(107,114,128,.45);border-radius:2px}.hrd .rlg i.kb.z{border-top:2px dashed rgba(17,24,39,.45);border-radius:0}.hrd .rlg i.kc{border-top:2px dashed #1e6fd9}
-#portal .hrd svg.radar{display:block;width:100%;max-width:220px;height:auto;margin:0 auto;overflow:visible}
-.hrd text{stroke:none}
-.hrd .rg{fill:none;stroke:#e5e7eb;stroke-width:1}.hrd .rz{fill:none;stroke:rgba(17,24,39,.35);stroke-width:1.1;stroke-dasharray:4 3}.hrd .rs{stroke:#e5e7eb;stroke-width:1}
-.hrd .rt{font-size:8.5px;fill:var(--pm)}.hrd .rt.z{font-weight:700;fill:var(--pt)}
-.hrd .pb{fill:rgba(107,114,128,.14);stroke:rgba(107,114,128,.8);stroke-width:1.4}.hrd .pa{fill:rgba(211,47,47,.1);stroke:#d32f2f;stroke-width:2.2;stroke-linejoin:round}
-.hrd .pc{fill:none;stroke:#1e6fd9;stroke-width:1.6;stroke-dasharray:5 3;stroke-linejoin:round}.hrd .ra{fill:#d32f2f}.hrd .ra.over{fill:#fff;stroke:#d32f2f;stroke-width:2}
-.hrd .rl{font-size:15.5px;font-weight:700;fill:var(--pt)}.hrd .rl tspan.up,.hrd .rl tspan.dn{font-size:15px;font-weight:700}.hrd .rl tspan.up{fill:#16a34a}.hrd .rl tspan.dn{fill:#dc2626}
 .hcard.stk,.hcard.itm,.hcard.los{container-type:inline-size}
 .hcard.stk .hbig b{font-size:clamp(30px,11.5cqi,46px)}.hcard.stk .hbig small{font-size:clamp(15px,5cqi,19px)}.hcard.los .hbig b{font-size:clamp(22px,16.5cqi,38px)}.hcard.los .hbig small{font-size:clamp(12px,7.5cqi,17px);flex-wrap:wrap;justify-content:center}
 @container (max-width:230px){.hhd{gap:8px;max-width:calc(100% - 26px)}.hhd .hic{width:34px;height:34px;flex:none}.hhd .hct b{font-size:15px}.hgo{font-size:0;top:20px}.hgo::after{content:"→";font-size:17px}}
@@ -4683,8 +4687,13 @@ var KIMS = (function () {
     if (!rg) return null;
     var by = {}; rows.forEach(function (x) { if (x[0] >= rg[0] && x[0] <= rg[1]) by[x[0]] = x; });
     var days = [], d0 = new Date(Date.UTC(+rg[0].slice(0, 4), +rg[0].slice(4, 6) - 1, +rg[0].slice(6))), d1 = Date.UTC(+rg[1].slice(0, 4), +rg[1].slice(4, 6) - 1, +rg[1].slice(6));
-    for (var t = d0.getTime(); t <= d1; t += 864e5) days.push(new Date(t).toISOString().slice(0, 10).replace(/-/g, ''));
-    return { by: by, days: days };
+    // 2026-12-04 제이: 기간 전체 칸을 고정해 왼쪽부터 채움 — 월간은 1일~말일, 주간은 화요일(또는 말일)까지, 아직 오지 않은 날은 빈 칸
+    var de = d1, me1 = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 0);
+    if (k === 'M') de = me1;
+    else if (k === 'W') de = Math.min(d0.getTime() + ((2 - d0.getUTCDay() + 7) % 7) * 864e5, me1);
+    de = Math.max(de, d1);
+    for (var t = d0.getTime(); t <= de; t += 864e5) days.push(new Date(t).toISOString().slice(0, 10).replace(/-/g, ''));
+    return { by: by, days: days, last: rg[1] };
   }
   GTIP.lxd = function (wrap, hit) {
     var R = lDayRows(wrap.dataset.me, wrap.dataset.mat, wrap.dataset.k), s = hit.dataset.day, x = R && R.by[s];
@@ -4698,21 +4707,21 @@ var KIMS = (function () {
   function lDayDetail(me, mat, k, w) {
     var R = lDayRows(me, mat, k);
     if (!R) return '';
-    var by = R.by, days = R.days;
+    var by = R.by, days = R.days, last = R.last;
     var pos = function (v) { return Math.max(0, v || 0); };
     var mx = Math.max.apply(null, days.map(function (s) { var x = by[s]; return x ? pos(x[1]) + pos(x[2]) + pos(x[3]) : 0; }).concat([1]));
     var hit = days.filter(function (s) { return by[s]; });
     if (!hit.length) return '<p class="lxd-e">' + PNAME[k] + ' 동안 손실이 생긴 날이 없습니다</p>';
-    var n = days.length, W = Math.max(Math.round(w || 0), n * 9, 200), H = 120, B = 18, T = 6, cw = W / n, bw = Math.max(6, Math.min(cw * 0.72, 36));
+    var n = days.length, ne = days.filter(function (s) { return s <= last; }).length, W = Math.max(Math.round(w || 0), n * 9, 200), H = 120, B = 18, T = 6, cw = W / n, bw = Math.max(6, Math.min(cw * 0.72, 36));
     var svg = days.map(function (s, i) {
       var x = by[s], cx = (i + 0.5) * cw, y = H - B, out = '';
       if (x) [[pos(x[1]), 'm'], [pos(x[2]), 'd'], [pos(x[3]), 's']].forEach(function (v) { if (!v[0]) return; var h = Math.max(1.5, v[0] / mx * (H - B - T)); y -= h; out += '<rect class="lsb ' + v[1] + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2"/>'; });
-      if (n <= 16 || cw >= 26 || i % Math.ceil(n / 16) === 0 || x) out += '<text class="mx' + (x ? ' on' : '') + '" x="' + cx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + Number(s.slice(6)) + '</text>';
+      if (x || ((n <= 16 || cw >= 26 || i % Math.ceil(n / 16) === 0) && !(cw < 18 && (by[days[i - 1]] || by[days[i + 1]])))) out += '<text class="mx' + (x ? ' on' : '') + (s > last ? ' fu' : '') + '" x="' + cx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + Number(s.slice(6)) + '</text>';
       return out;
     }).join('');
-    var hits = days.map(function (s, i) { return '<rect class="hit" data-day="' + s + '" x="' + (i * cw).toFixed(1) + '" y="0" width="' + cw.toFixed(1) + '" height="' + (H - B) + '"' + (by[s] ? ' tabindex="0"' : '') + '/>'; }).join('');
+    var hits = days.map(function (s, i) { return s > last ? '' : '<rect class="hit" data-day="' + s + '" x="' + (i * cw).toFixed(1) + '" y="0" width="' + cw.toFixed(1) + '" height="' + (H - B) + '"' + (by[s] ? ' tabindex="0"' : '') + '/>'; }).join('');
     return '<div class="lxd-w"><div class="sdc"><div class="dcw" data-kind="lxd" data-me="' + esc(me) + '" data-mat="' + esc(mat) + '" data-k="' + k + '"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="날짜별 손실"><line class="sax" x1="0" x2="' + W + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>' + svg + hits + '</svg><div class="tip" hidden></div></div></div>' +
-      '<p class="slg lslg"><span><i class="m"></i>마크다운</span><span><i class="d"></i>폐기</span><span><i class="s"></i>재고차이로스</span><span>손실 난 날 ' + hit.length + '일 / ' + n + '일</span></p></div>';
+      '<p class="slg lslg"><span><i class="m"></i>마크다운</span><span><i class="d"></i>폐기</span><span><i class="s"></i>재고차이로스</span><span>손실 난 날 ' + hit.length + '일 / ' + ne + '일</span></p></div>';
   }
   function lossView() {
     var X0 = D.lossx, me = ST.s === 'all' ? null : ST.s, t = ST.t, k = ST.k, plants = me ? [me] : OPEN();
@@ -4757,13 +4766,29 @@ var KIMS = (function () {
         ITC[p] = { st: 'ok', d: d, cat: cat, hasPf: d.rows.some(function (x) { return x[IPF]; }), hasVd: !!(d.vd && d.vd.length) }; // 사입형태가 있는 데이터(v3)만 매입 필터를 보임
       }
     }, function (e) { ITC[p] = { st: 'err', err: (e && e.message) || '불러오지 못했습니다' }; }).then(function () {
-      if (MODE === 'item' && ST.v === 'report' && ST.s === p) quietRender();
+      if (MODE === 'item' && ST.v === 'report' && (ST.s === p || (ST.s !== 'all' && cmpOf(ST.s).indexOf(p) >= 0))) quietRender(); // 비교점 데이터가 늦게 와도 다시 그림
     });
   }
   // 상품 하나의 기간 값: [매출 금년, 전년, 수량 금년, 전년, 매출총이익 금년, 전년]
   var IGO = { M: 0, W: 2, D: 4, L: 6 };
   // [매출 금년, 전년, 수량 금년, 전년, 매출총이익 금년, 전년, 그룹 매출 금년, 전년]
-  var iv = function (r, k) { var o = IOFF[k], x = k === 'L' ? (r.lp || [0, 0, 0, 0, 0, 0]).slice() : r.slice(o, o + 6), g = r.gr; x.push(g && g[IGO[k]] || 0, g && g[IGO[k] + 1] || 0); return x; };
+  //   + 비교점 1·2 같은 상품 매출 금년, 전년(2026-12-04 제이) — 비교점 상품 데이터가 없으면 null
+  var iv = function (r, k) { var o = IOFF[k], x = k === 'L' ? (r.lp || [0, 0, 0, 0, 0, 0]).slice() : r.slice(o, o + 6), g = r.gr; x.push(g && g[IGO[k]] || 0, g && g[IGO[k] + 1] || 0); for (var j = 0; j < ICX.length; j++) { var y = ICX[j].ix ? ICX[j].ix[r[0]] : null, z = y ? ivs(y, k) : null; x.push(ICX[j].ix ? (z ? z[0] : 0) : null, ICX[j].ix ? (z ? z[1] : 0) : null); } return x; };
+  // 상품 한 줄의 매출 [금년, 전년]만
+  var ivs = function (r, k) { if (k === 'L') { var l = r.lp; return l ? [l[0] || 0, l[1] || 0] : [0, 0]; } var o = IOFF[k]; return [r[o] || 0, r[o + 1] || 0]; };
+  // 비교점(2026-12-04 제이): '우리점 VS 비교점'과 같은 점포(cmpOf) — 그 점포 상품 데이터를 따로 받아 상품코드로 맞춤
+  //   ICX = [{ p 점포, ix 상품코드 → 행(받기 전·기준일 다르면 null), st 받는 상태 }]
+  var ICX = [];
+  function icxSet(me) {
+    var base = ITC[me] && ITC[me].d ? ITC[me].d.base : null;
+    ICX = me && me !== 'all' ? cmpOf(me).map(function (p) {
+      var c = ITC[p];
+      if (!c) { itemLoad(p); c = ITC[p]; }
+      if (c.st === 'ok' && !c.ix) { c.ix = {}; c.d.rows.forEach(function (x) { c.ix[x[0]] = x; }); }
+      return { p: p, st: c.st, ix: c.st === 'ok' && c.d.base === base ? c.ix : null };
+    }) : [];
+    return ICX;
+  }
   var iGr = function (t, l) { return l > 0 ? t / l - 1 : null; };
   var iMr = function (a, g) { return a > 0 ? g / a : null; };
   var manw = function (v) { return v == null ? '-' : Math.round(v / 10000).toLocaleString('ko-KR'); }; // 만원(2026-11-27 제이: 천원 → 만원)
@@ -4808,6 +4833,8 @@ var KIMS = (function () {
       case 'aD': return v[0] - v[1];
       case 'g': return iGr(v[0], v[1]);
       case 'gg': return iGr(v[6], v[7]);
+      case 'c0': return v[8] == null ? null : iGr(v[8], v[9]);
+      case 'c1': return v[10] == null ? null : iGr(v[10], v[11]);
       case 'q': return v[2];
       case 'qg': return iGr(v[2], v[3]);
       case 'qL': return v[3];
@@ -4839,9 +4866,9 @@ var KIMS = (function () {
     return out;
   }
   function itemTotals(rows, k) {
-    var s = [0, 0, 0, 0, 0, 0, 0, 0], sa = 0, sq = 0;
-    rows.forEach(function (r) { var v = iv(r, k); for (var i = 0; i < 8; i++) s[i] += v[i]; sa += r[ISA]; sq += r[ISA + 1]; });
-    return { a: s[0], al: s[1], q: s[2], ql: s[3], g: s[4], gl: s[5], ga: s[6], gal: s[7], sa: sa, sq: sq };
+    var n = 8 + ICX.length * 2, s = [], sa = 0, sq = 0; for (var i = 0; i < n; i++) s.push(i < 8 || ICX[(i - 8) >> 1].ix ? 0 : null);
+    rows.forEach(function (r) { var v = iv(r, k); for (var i = 0; i < n; i++) if (s[i] != null) s[i] += v[i] || 0; sa += r[ISA]; sq += r[ISA + 1]; });
+    return { a: s[0], al: s[1], q: s[2], ql: s[3], g: s[4], gl: s[5], ga: s[6], gal: s[7], c: s.slice(8), sa: sa, sq: sq };
   }
   // 정산·에누리(2026-12-02 제이): 상품코드 없이 구매그룹에 붙은 매출(사입형태 빈칸 = paph '0', 에누리·할인 차감 등) — 상품 데이터에는 없어
   //   상품 합계가 매출 리포트(점포 실매출)보다 크게 나옴(야탑 11월 상품 +3.3% vs 실매출 +0.5%). 범위가 구매그룹 단위일 때만 붙임
@@ -4861,13 +4888,26 @@ var KIMS = (function () {
     });
     return any && (o[0] || o[1]) ? o : null;
   }
+  // 점포 실매출 줄의 비교점 값(2026-12-04): 비교점의 같은 범위(CD·구매그룹) 상품 합계 + 그 점포 정산·에누리 → [금년, 전년] × 비교점
+  function icxReal(k) {
+    var o = [];
+    ICX.forEach(function (x) {
+      var cc = ITC[x.p];
+      if (!x.ix || !cc || cc.st !== 'ok') { o.push(null, null); return; }
+      var a = 0, b = 0; itemScope(cc).forEach(function (r) { var z = ivs(r, k); a += z[0]; b += z[1]; });
+      var st = itemSettle(cc, x.p, k, true); if (st) { a += st[0]; b += st[1]; }
+      o.push(a, b);
+    });
+    return o;
+  }
   // 휴대폰에서 보는 항목(한 번에 한 묶음)
   // 칸 너비 고정(2026-11-28 제이): 월간·주간·전일을 바꿔도 칸 줄이 움직이지 않게 — 너비는 CSS(col.w*)에서, PC 만
-  var ICOLG = '<colgroup><col class="wn"><col class="cs w1"><col class="cs w1"><col class="cs w1"><col class="cs w2"><col class="cs w2"><col class="cm w3"><col class="cm w3"><col class="cm w2"><col class="cq w4"><col class="cq w4"><col class="cq w2"><col class="ck w5"></colgroup>';
-  var ICOLS = [['s', '매출'], ['m', '매총율'], ['q', '판매수량'], ['k', '재고']];
+  //   비교점 성장율 칸(2026-12-04)은 성장율 칸 뒤에 점포 수만큼(col.w6) — itemTable 이 끼워 넣음
+  var ICOLG = '<colgroup><col class="wn"><col class="cs w1"><col class="cs w1"><col class="cs w1"><col class="cs cx w2"><!--cx--><col class="cs cx w2"><col class="cm w3"><col class="cm w3"><col class="cm w2"><col class="cq w4"><col class="cq w4"><col class="cq w2"><col class="ck w5"></colgroup>';
+  var ICOLS = [['s', '매출'], ['x', '성장율 비교'], ['m', '매총율'], ['q', '판매수량'], ['k', '재고']]; // x(2026-12-04): 폰에서 성장율 · 비교점 · 그룹 성장율만(매출 칸이 화면을 넘어서)
   // MC 정보: [MC 이름, MCH1, MC 코드] (v1 데이터는 이름 문자열만)
   var mcOf = function (d, i) { var m = d.mc[i]; return typeof m === 'string' ? [m, '', ''] : m || ['', '', '']; };
-  var tv = function (t) { return [t.a, t.al, t.q, t.ql, t.g, t.gl, t.ga, t.gal]; };
+  var tv = function (t) { return [t.a, t.al, t.q, t.ql, t.g, t.gl, t.ga, t.gal].concat(t.c || []); };
   // 묶음(구매그룹·MCH1·MC) 줄 정렬 값 — 상품 정렬과 같은 기준을 합계에 적용
   function aggVal(t) {
     switch (IT.sort) {
@@ -4875,6 +4915,8 @@ var KIMS = (function () {
       case 'aD': return t.a - t.al;
       case 'g': return iGr(t.a, t.al);
       case 'gg': return iGr(t.ga, t.gal);
+      case 'c0': return t.c && t.c[0] != null ? iGr(t.c[0], t.c[1]) : null;
+      case 'c1': return t.c && t.c[2] != null ? iGr(t.c[2], t.c[3]) : null;
       case 'q': return t.q;
       case 'qg': return iGr(t.q, t.ql);
       case 'qL': return t.ql;
@@ -4908,27 +4950,32 @@ var KIMS = (function () {
     return o;
   }
   function itemTable(c) {
+    icxSet(ST.s);
     var k = ST.k, rows = itemRows(c, k), tot = itemTotals(rows, k), d = c.d, lv = itemLv(), auto = !!IT.q.replace(/\s/g, '') && IT.qf === 'nm'; // 상품명 검색만 묶음을 모두 펼침
     var gcls = function (v) { return v == null ? '' : v >= 0 ? 'up' : 'dn'; };
     // 증감액(2026-11-29 제이): 금년 − 전년(만원) — MC 증감 카드(금액 순)와 같은 기준으로 볼 수 있게
     // 그룹 성장율(2026-11-29 제이): 같은 그룹 다른 영업 점포들의 같은 상품 매출 합 전년비
-    var iGg = function (a, b) { var gg = iGr(a, b); return '<td class="cs ge gg ' + (gg == null ? '' : gcls(gg)) + '">' + (b > 0 ? pct(gg) : a > 0 ? '신규' : '-') + '</td>'; };
+    var iGg = function (a, b) { var gg = iGr(a, b); return '<td class="cs cx ge gg ' + (gg == null ? '' : gcls(gg)) + '">' + (b > 0 ? pct(gg) : a > 0 ? '신규' : '-') + '</td>'; };
+    // 비교점 성장율(2026-12-04 제이): 우리 점포 성장율 뒤 세로선, 그다음 비교점 1·2, 그룹 성장율
+    var NX = ICX.length;
+    var iCx = function (v) { var o = ''; for (var j = 0; j < NX; j++) { var a = v[8 + j * 2], b = v[9 + j * 2], g = iGr(a, b); o += '<td class="cs cx ge gc ' + (a == null || b == null || !(b > 0) ? '' : gcls(g)) + '">' + (a == null || b == null ? (ICX[j].st === 'load' ? '<i class="itcl">…</i>' : '-') : b > 0 ? pct(g) : a > 0 ? '신규' : '-') + '</td>'; } return o; };
+    var iCxN = function () { var o = ''; for (var j = 0; j < NX; j++) o += '<td class="cs cx ge gc">-</td>'; return o; };
     var iDiff = function (a, b) { if (!a && !b) return '<td class="cs ge">-</td>'; var d = (a || 0) - (b || 0), m = Math.round(d / 10000); return '<td class="cs ge ' + (m ? gcls(d) : '') + '">' + (m ? (m > 0 ? '+' : '−') + Math.abs(m).toLocaleString('ko-KR') : '0') + '</td>'; };
     // 칸 순서(2026-11-28 제이): 매출 만원(금년·전년·성장율) | 매총율(금년·전년·증감) | 판매수량(금년·전년·증감) | 전일 마감 재고수량
     // tag(2026-11-30 제이): 매입 구분 표시는 이름(두 줄에서 잘림) 밖, 코드 줄 맨 앞 — 긴 상품명이면 '수수료'가 잘려 안 보였음
     var line = function (nm, sub, v, sq, attr, cl, tag, noG) {
       var g = iGr(v[0], v[1]), mr = iMr(v[0], v[4]), mrl = iMr(v[1], v[5]), qg = iGr(v[2], v[3]);
-      if (noG) return '<tr' + (cl ? ' class="' + cl + '"' : '') + '><th scope="row"><b>' + nm + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</th><td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs ge">-</td><td class="cs ge gg">-</td>' +
+      if (noG) return '<tr' + (cl ? ' class="' + cl + '"' : '') + '><th scope="row"><b>' + nm + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</th><td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs cx ge gsep">-</td>' + iCxN() + '<td class="cs cx ge gg">-</td>' +
         (MRAMT ? '<td class="cm mrc">' + manw(v[4]) + '</td><td class="cm ly mrc">' + manw(v[5]) + '</td><td class="cm ge mrc">-</td>' : '<td class="cm mrc">-</td><td class="cm ly mrc">-</td><td class="cm ge mrc">-</td>') +
         '<td class="cq">-</td><td class="cq ly">-</td><td class="cq ge">-</td><td class="ck">-</td></tr>'; // 정산 줄: 금액만(성장율·수량·재고 없음)
       return '<tr' + (attr || '') + (cl ? ' class="' + cl + '"' : '') + '><th scope="row"><b>' + nm + '</b>' + (sub || tag ? '<small>' + (tag || '') + (sub || '') + '</small>' : '') + '</th>' +
-        '<td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs ge ' + gcls(g) + '">' + (v[1] > 0 ? pct(g) : v[0] ? '신규' : '-') + '</td>' + iGg(v[6], v[7]) +
+        '<td class="cs">' + manw(v[0]) + '</td><td class="cs ly">' + manw(v[1]) + '</td>' + iDiff(v[0], v[1]) + '<td class="cs cx ge gsep ' + gcls(g) + '">' + (v[1] > 0 ? pct(g) : v[0] ? '신규' : '-') + '</td>' + iCx(v) + iGg(v[6], v[7]) +
         (MRAMT ? '<td class="cm mrc">' + (v[4] ? manw(v[4]) : '-') + '</td><td class="cm ly mrc">' + (v[5] ? manw(v[5]) : '-') + '</td><td class="cm ge mrc ' + gcls(iGr(v[4], v[5])) + '">' + (v[5] > 0 ? pct(iGr(v[4], v[5])) : v[4] > 0 ? '신규' : '-') + '</td>'
         : '<td class="cm mrc">' + (mr == null ? '-' : f1(mr * 100) + '%') + '</td><td class="cm ly mrc">' + (mrl == null ? '-' : f1(mrl * 100) + '%') + '</td><td class="cm ge mrc ' + (mr == null || mrl == null ? '' : gcls(mr - mrl)) + '">' + (mr == null || mrl == null ? '-' : sPp((mr - mrl) * 100)) + '</td>') +
         '<td class="cq">' + qn(v[2]) + '</td><td class="cq ly">' + qn(v[3]) + '</td><td class="cq ge ' + gcls(qg) + '">' + (v[3] > 0 ? pct(qg) : '-') + '</td>' +
         '<td class="ck' + (sq < 0 ? ' dn' : '') + '">' + qn(sq) + '</td></tr>';
     };
-    var NC = 13;
+    var NC = 13 + NX;
     var prod = function (r, dep) {
       var on = IT.open[r[0]], v = iv(r, k), m = mcOf(d, r[2]);
       var tr = line(esc(r[1] || r[0]), esc(r[0].replace(/^0+(?=\d{6})/, '')) + (lv.indexOf('mc') < 0 ? ' · ' + esc(m[0] || '-') : ''), v, r[ISA + 1], ' data-im="' + esc(r[0]) + '" tabindex="0" aria-expanded="' + (on ? 'true' : 'false') + '"', 'lp d' + dep + (on ? ' on' : ''), IT.pf === 'cv' ? '' : pfTag(r[IPF]));
@@ -4945,12 +4992,12 @@ var KIMS = (function () {
       return '<th scope="col" class="' + cl + ' srt' + (on ? ' on' : '') + '"' + (extra || '') + ' aria-sort="' + (on ? (IT.dir < 0 ? 'descending' : 'ascending') : 'none') + '"><button type="button" data-isort="' + key + '" title="' + esc(String(txt).replace(/<[^>]+>/g, ' ')) + ' 순으로 정렬">' + txt + arr(key) + '</button></th>';
     };
     var title = lv.length ? lv.map(function (x) { return ILVN[x]; }).join(' › ') + ' › 상품' : '상품';
-    var head = '<thead><tr class="g1">' + sh('nm', title, 'cn', ' rowspan="2"') + '<th colspan="5" class="cs">매출 <small>(만원)</small></th><th colspan="3" class="cm">' + mrtLbl('매총율', '매출총이익 <small>(만원)</small>') + '</th><th colspan="3" class="cq">판매수량</th>' + sh('sq', '전일 마감<br>재고수량', 'ck', ' rowspan="2"') + '</tr>' +
-      '<tr class="g2">' + sh('aT', '금년', 'cs') + sh('aL', '전년', 'cs') + sh('aD', '증감액', 'cs ge') + sh('g', '성장율', 'cs ge') + sh('gg', '그룹 성장율', 'cs ge') + sh('mr', '금년', 'cm') + sh('mrL', '전년', 'cm') + sh('mrD', MRAMT ? '증감율' : '증감', 'cm ge') + sh('q', '금년', 'cq') + sh('qL', '전년', 'cq') + sh('qg', '증감', 'cq ge') + '</tr></thead>';
+    var head = '<thead><tr class="g1">' + sh('nm', title, 'cn', ' rowspan="2"') + '<th colspan="' + (5 + NX) + '" class="cs cx">매출 <small>(만원)</small></th><th colspan="3" class="cm">' + mrtLbl('매총율', '매출총이익 <small>(만원)</small>') + '</th><th colspan="3" class="cq">판매수량</th>' + sh('sq', '전일 마감<br>재고수량', 'ck', ' rowspan="2"') + '</tr>' +
+      '<tr class="g2">' + sh('aT', '금년', 'cs') + sh('aL', '전년', 'cs') + sh('aD', '증감액', 'cs ge') + sh('g', '성장율', 'cs cx ge gsep') + ICX.map(function (x, j) { return sh('c' + j, esc(NAME[x.p]) + '<wbr> 성장율', 'cs cx ge gc'); }).join('') + sh('gg', '그룹<wbr> 성장율', 'cs cx ge') + sh('mr', '금년', 'cm') + sh('mrL', '전년', 'cm') + sh('mrD', MRAMT ? '증감율' : '증감', 'cm ge') + sh('q', '금년', 'cq') + sh('qL', '전년', 'cq') + sh('qg', '증감', 'cq ge') + '</tr></thead>';
     var st = itemSettle(c, ST.s, k);
     var body = line((st ? '상품 합계' : '합계') + ' <small>' + won(rows.length) + '개</small>', '', tv(tot), tot.sq, '', 'tot');
     if (st) body += line('정산·에누리', '상품코드 없는 금액', [st[0], st[1], null, null, st[2], st[3], null, null], null, '', 'tot ist', '', true) +
-      (function (t) { return line('점포 실매출', '매출 리포트와 같은 기준', [t.a + st[0], t.al + st[1], null, null, t.g + st[2], t.gl + st[3], null, null], null, '', 'tot isr'); })(itemTotals(itemScope(c), k)); // 매출 없는 상품의 매총(조정 등)까지 — 사이드바·매출 리포트와 같은 값
+      (function (t) { return line('점포 실매출', '매출 리포트와 같은 기준', [t.a + st[0], t.al + st[1], null, null, t.g + st[2], t.gl + st[3], null, null].concat(icxReal(k)), null, '', 'tot isr'); })(itemTotals(itemScope(c), k)); // 매출 없는 상품의 매총(조정 등)까지 — 사이드바·매출 리포트와 같은 값
     var tree = function (rs, dep, path) {
       if (dep >= lv.length) {
         var lim = path ? (IT.mlim[path] || 50) : IT.lim, ps = rs.slice(0, lim), step = path ? 100 : 200;
@@ -4977,8 +5024,9 @@ var KIMS = (function () {
       }).join('');
     };
     body += tree(rows, 0, '');
+    var colg = ICOLG.replace('<!--cx-->', ICX.map(function () { return '<col class="cs cx w6">'; }).join(''));
     return (IT.pf === 'cv' && !c.hasVd ? '<p class="note pend itvdn">구매처 데이터는 다음 아침 데이터 갱신부터 보입니다. 지금은 수수료매입 상품을 한 묶음으로 보여 줍니다.</p>' : '') +
-      '<div class="itw' + (lv.length ? ' tree' : '') + '" data-col="' + IT.col + '"><table class="itbl">' + ICOLG + head + '<tbody>' + body + '</tbody></table></div>' + (rows.length ? '' : '<p class="itnone">조건에 맞는 상품이 없습니다.</p>');
+      '<div class="itw' + (lv.length ? ' tree' : '') + '" data-col="' + IT.col + '"><table class="itbl' + (NX ? ' nx' + NX : '') + '">' + colg + head + '<tbody>' + body + '</tbody></table></div>' + (rows.length ? '' : '<p class="itnone">조건에 맞는 상품이 없습니다.</p>');
   }
   // MCH1·MC 여러 개 고르기(2026-11-27 제이): 버튼을 누르면 위에 검색칸 + 체크 목록 · 검색을 바꿔도 고른 것은 그대로
   var IMS = { open: '', q: '', opts: {} };
@@ -5795,7 +5843,7 @@ var KIMS = (function () {
       top: ['같은 그룹 점포 매출을 합쳐 큰 순으로 고른 상위 상품(처음 10개, 화살표로 20개까지)과 점포별 매출', per],
       // 상품 상세(2026-11-27)
       isum: ['이 점포에서 고른 기간에 매출이 있었던 상품 수와 상품별 매출 합계', '상품 매출 합계 = 상품코드가 있는 매출만 더한 값 · 상품코드 없는 정산(에누리 등)이 빠져 매출 리포트의 점포 매출과 다름', '재고 = 기준일 재고(원가) · 재고일수 = 재고액 ÷ 하루 매출원가(이번 달 누적 매출원가 ÷ 영업일)'],
-      ilist: ['매출 = 실매출(만원) · 증감액 = 금년 − 전년(만원) · 그룹 성장율 = 같은 그룹(대형·중형…) 다른 영업 점포들의 같은 상품 매출 합의 전년비 · 성장율 = 금년 ÷ 전년 같은 요일 기간 − 1 · 전년이 없으면 신규', '매총율 = 매출총이익 ÷ 매출 · 증감 = 금년 − 전년(%p)', '재고 = 기준일 재고액(원가, 천원)·수량 · 일수 = 재고액 ÷ 하루 매출원가', 'CD·구매그룹은 상품 기준(상품 마스터) · 상품을 누르면 월간·주간·전일 값이 펼쳐짐', '처음 100개를 보여 주고 아래 버튼으로 200개씩 더 봄'],
+      ilist: ['매출 = 실매출(만원) · 증감액 = 금년 − 전년(만원) · 비교점 성장율 = 우리점 VS 비교점에서 고른 두 점포의 같은 상품 매출 전년비(점포 실매출 줄은 그 점포 실매출) · 그룹 성장율 = 같은 그룹(대형·중형…) 다른 영업 점포들의 같은 상품 매출 합의 전년비 · 성장율 = 금년 ÷ 전년 같은 요일 기간 − 1 · 전년이 없으면 신규', '매총율 = 매출총이익 ÷ 매출 · 증감 = 금년 − 전년(%p)', '재고 = 기준일 재고액(원가, 천원)·수량 · 일수 = 재고액 ÷ 하루 매출원가', 'CD·구매그룹은 상품 기준(상품 마스터) · 상품을 누르면 월간·주간·전일 값이 펼쳐짐', '처음 100개를 보여 주고 아래 버튼으로 200개씩 더 봄'],
       // 재고
       sdrank: ['재고일수가 적은 순으로 점포를 줄 세운 순위 · 재고일수 = 재고액 ÷ 하루 평균 매출원가(최근 30일 매출원가 ÷ 30)', '색 = 평균과 비교: 10% 넘게 적으면 파랑, ±10% 안 노랑, 10% 넘게 많으면 빨강'],
       sday: ['날짜별 그날 마감 재고액(원가) · 막대 = 금년, 점선 = 전년 비교일(364일 전 같은 요일 · 말일 전일은 전년 1일, 말일은 전년 말일)', '이번 달 말일까지 그리며, 기준일 뒤 날짜는 전년 점선만 보임', '빨강 = 이번 달 최고, 초록 = 최저'],
@@ -7002,7 +7050,7 @@ var KIMS = (function () {
       }, fail('login'));
     }
   });
-  function enter(r, email) { put({ token: r.token, name: r.name, admin: r.admin, email: email }); gate.hidden = true; gate.innerHTML = ''; P = null; popShown = false; lagShown = false; route(); }
+  function enter(r, email) { put({ token: r.token, name: r.name, admin: r.admin, email: email }); gate.hidden = true; gate.innerHTML = ''; P = null; PSRV = false; popShown = false; lagShown = false; route(); }
   function signOut(expired, msg) {
     var a = get() || {};
     if (!expired && a.token) api({ action: 'logout', token: a.token }).catch(function () {});
@@ -7044,6 +7092,7 @@ var KIMS = (function () {
   var go = function (h) { if (location.hash.replace(/^#/, '') === h) route(); else location.hash = h; };
 
   // ───────── 메뉴 화면(포털) ─────────
+  var PSRV = false; // 이번 접속에서 서버 응답을 받았는지
   var P = null, PV = 'home', OPEN = {}, EDIT = null, USERS = null, UF = 'pending', popShown = false, MINE = {}, VEDIT = null; // VEDIT: 수정 중인 버전 기록 · MINE: 이 화면에서 직접 쓴 공지(팝업 제외)
   // 손실 관리 메뉴(2026-11-28 제이): 완성 전까지 관리자만 → 모든 사용자에게 열 때 LOSS_PUBLIC 을 true 로(app.js 의 LOSS_PUBLIC 도 같이)
   var LOSS_PUBLIC = true; // 2026-12-03 제이: 로그인한 모든 사용자에게 공개
@@ -7063,7 +7112,7 @@ var KIMS = (function () {
       if (!r.ok) throw new Error(r.err);
       r._at = Date.now(); // 받은 시각(저장본의 데이터 지연 팝업을 믿어도 되는지 판단)
       if (r.notices) r.notices.forEach(function (n) { if (READ[n.key]) n.unread = false; }); // 응답을 기다리는 사이 팝업에서 읽은 공지
-      P = r; store(PK, r); SRV = { base: r.base || '', at: Date.now() };
+      P = r; PSRV = true; store(PK, r); SRV = { base: r.base || '', at: Date.now() };
       fixPop(); // 저장본으로 띄운 팝업이 서버 내용과 다르면 고치거나 닫음
       var a = get() || {}; put({ token: a.token, name: r.name, admin: r.admin, email: a.email });
       if (root.getAttribute('data-view') === 'portal') { if (PV === 'admin' && !r.admin) PV = 'home'; drawPortal(); maybePop(); maybeLag(); }
@@ -7099,11 +7148,12 @@ var KIMS = (function () {
     var admin = P ? P.admin : a.admin, now = new Date(Date.now() + 9 * 3600e3);
     var today = now.getUTCFullYear() + '년 ' + (now.getUTCMonth() + 1) + '월 ' + now.getUTCDate() + '일 ' + WD[now.getUTCDay()] + '요일';
     var sb = salesBase(), stb = P && P.sbase, L = lagInfo(sb);
+    var trust = PSRV || cacheFresh(P && P._at); if (!trust) L = null; // 2026-12-04: 서버 확인 전 오래된 저장본만으로는 '지연' 빨간 표시를 하지 않음(곧 서버 값으로 다시 그림)
     var md = function (b) { var d = new Date(b + 'T00:00:00Z'); return (d.getUTCMonth() + 1) + '.' + d.getUTCDate() + '(' + WD[d.getUTCDay()] + ')'; };
     // 2026-11-29 제이: 배지 점 = 전일 실적까지 반영됐으면 초록, 아니면(오전 9시 전 포함) 빨강
     var chips = '<div class="hchips">' +
       '<span class="hchip' + (sb ? (L ? ' warn' : '') : ' wait') + '"><i></i>매출 데이터 ' + (sb ? md(sb) + '까지 반영' : '확인 중') + '</span>' +
-      '<span class="hchip' + (stb ? (lagInfo(stb) ? ' warn' : '') : ' wait') + '"><i></i>재고 데이터 ' + (stb ? md(stb) + ' 기준 반영' : P && !P.failed && P.sbase === '' ? '준비 중' : '확인 중') + '</span>' +
+      '<span class="hchip' + (stb ? (trust && lagInfo(stb) ? ' warn' : '') : ' wait') + '"><i></i>재고 데이터 ' + (stb ? md(stb) + ' 기준 반영' : P && !P.failed && P.sbase === '' ? '준비 중' : '확인 중') + '</span>' +
       // 2026-11-29 제이: 큰 문의&요청 카드·최근 문의 카드 대신 이 줄에 작은 버튼 두 개
       '<button type="button" class="hchip hq" data-act="qnew">' + ICON.askc + '문의&amp;요청</button>' +
       '<a class="hchip hqs" href="#inquiry">문의 현황' + (P && P.inq && P.inq.open ? '<b class="hqn">' + P.inq.open + '</b>' : '') + ' ›</a></div>';
@@ -7119,7 +7169,7 @@ var KIMS = (function () {
         '<span class="hdate"><small>최근 반영일' + (sb && sb > (store(SEENK) || '') ? '<i class="hnew" title="새 실적이 들어왔어요(리포트를 열면 사라짐)">NEW</i>' : '') + '</small><b>' + (sb ? dLab(sb, true) : '확인 중…') + '</b></span>' +
         (L ? '<span class="plag' + (L.pre ? ' pre' : '') + '">' + ICON.late + '<span>' + L.short + (L.pre ? ' 실적은 오전 9시에 반영돼요' : ' 실적은 서버 문제로 반영이 늦어지고 있어요') + '</span></span>' : '') + '</button>' +
       '<button type="button" class="hcard stk" data-menu="stock" style="--i:1"><span class="hhd"><span class="hic">' + ICON.stock + '</span><span class="hct"><b>재고 데이터</b></span></span><span class="hgo">열기 →</span>' + hc('sd2', stkDays) + '</button>' +
-      '<button type="button" class="hcard itm" data-menu="item" style="--i:2"><span class="hhd"><span class="hic">' + ICON.ver + '</span><span class="hct"><b>상품 상세</b></span></span><span class="hgo">열기 →</span>' + hc('ir2', itemRadar) + '</button>' + // 상품 상세: 2026-12-02 제이 — 로그인한 모든 사용자
+      '<button type="button" class="hcard itm" data-menu="item" style="--i:2"><span class="hhd"><span class="hic">' + ICON.ver + '</span><span class="hct"><b>상품 상세</b></span></span><span class="hgo">열기 →</span>' + hc('ib3', itemBest) + '</button>' + // 상품 상세: 2026-12-02 제이 — 로그인한 모든 사용자
       (lossOpen() ? '<button type="button" class="hcard los" data-menu="loss" style="--i:3"><span class="hhd"><span class="hic">' + ICON.loss + '</span><span class="hct"><b>손실 관리</b>' + (LOSS_PUBLIC ? '' : '<small>관리자</small>') + '</span></span><span class="hgo">열기 →</span>' + hc('ls2', lossSum) + '</button>' // 손실 관리는 완성 전까지 관리자만(2026-11-28 제이)
         : '<button type="button" class="hcard soon" data-menu="soon2" style="--i:3"><span class="hct"><b>준비중</b><small>새 메뉴 자리</small></span></button>') + '</div>';
     var adm = admin ? '<section class="hadm"><h2 class="hsec adm">관리자 전용</h2><div class="hagrid">' +
@@ -7146,7 +7196,7 @@ var KIMS = (function () {
   // 메뉴 아래 요약 줄(2026-11-29 제이 '빈자리 채우기'): 이번 달 매출 누계 · 문의&요청 · 업데이트 소식
   function myDaily() { // 이 기기에 저장된 실적 데이터 → 내 점포(없으면 전점) 날짜별 매출
     var c = store(DK); if (!c || !c.data) return null;
-    if (W7.ver !== c.ver || !W7.d) { W7.ver = c.ver; W7.d = null; try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null, sm: d.sales && d.sales.M, lm: d.loss && d.loss.M, groups: d.groups || [], closed: d.closed }; } catch (e) { return null; } }
+    if (W7.ver !== c.ver || !W7.d) { W7.ver = c.ver; W7.d = null; try { var d = JSON.parse(c.data); W7.d = { base: d.base, daily: d.daily, stores: d.stores, cats: d.storeCats, stk: d.stock && d.stock.sum ? d.stock : null, sm: d.sales && d.sales.M, lm: d.loss && d.loss.M, groups: d.groups || [], closed: d.closed, best: d.best || null }; } catch (e) { return null; } }
     var D7 = W7.d, mine = String((P && P.store) || '').replace(/\s/g, ''), code = null, name = '킴스 전점';
     (D7.stores || []).forEach(function (st) { if (mine && (String(st[1]).replace(/\s/g, '') === mine || String(st[0]) === mine)) { code = st[0]; name = st[1]; } }); // 설정 점포(이름 또는 점포 코드)
     var plants = code ? [code] : (D7.stores || []).map(function (st) { return st[0]; });
@@ -7261,51 +7311,25 @@ var KIMS = (function () {
     var m = myDaily(), nm = m ? m.name : (storeName() || '');
     return nm ? '<span class="hstn" title="이 카드 실적 기준 점포(설정에서 바꿀 수 있어요)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(nm) + '</span>' : '';
   }
-  // 이번 달 누계 매출(D.sales.M): 점포 목록 × 구매그룹 목록(없으면 전부) → [금년, 전년]
-  function smSum(plants, codes) {
-    var S = W7.d && W7.d.sm, t = 0, l = 0; if (!S) return null;
-    plants.forEach(function (p) { var r = S[p] || {}; (codes || Object.keys(r)).forEach(function (c) { var v = r[c]; if (v) { t += v[0] || 0; l += v[1] || 0; } }); });
-    return l > 0 ? t / l - 1 : null;
-  }
-  // 상품 상세 카드: CD 6각 그래프(2026-12-03 제이, 매출 리포트 '성장율 비교'와 같은 모양) · 이번 달 누계 매출 성장율(전년 대비)
-  //   축 = 농산·수산·축산·공산·델리·점포 · 빨강 = 내 점포(없으면 킴스 전점) · 회색 = 같은 그룹 점포 합계 · 파랑 점선 = 킴스 전점(내 점포가 있을 때)
-  function itemRadar() {
-    var m = myDaily(); if (!m || !W7.d.sm || !W7.d.cats) return '';
-    var H7 = W7.d, all = (H7.stores || []).map(function (s) { return s[0]; }), grp = null;
-    if (m.code) H7.groups.forEach(function (g) { if (g[0] !== H7.closed && g[2].indexOf(m.code) >= 0) grp = g; });
-    var cats = H7.cats.filter(function (c) { return c[0] !== 'etc' && c[0] !== 'living'; });
-    var row = function (nm, codes) { return [nm, smSum(m.plants, codes), grp ? smSum(grp[2], codes) : null, m.code ? smSum(all, codes) : null]; };
-    var ax = cats.map(function (c) { return row(c[1], c[2].map(function (x) { return x[0]; })); }).concat([row('점포', null)]).filter(function (x) { return x[1] != null && isFinite(x[1]); });
-    if (ax.length < 3) return '';
-    var ok = function (v) { return v != null && isFinite(v); }, vals = [];
-    ax.forEach(function (x) { for (var q = 1; q <= 3; q++) if (ok(x[q])) vals.push(x[q]); });
-    var lo = Math.max(-0.6, Math.min(-0.1, Math.min.apply(null, vals) - 0.05)), hi = Math.min(0.6, Math.max(0.1, Math.max.apply(null, vals) + 0.05));
-    var st = hi - lo > 0.6 ? 0.2 : 0.1; lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st;
-    // 그림·색·라벨은 매출 리포트 '성장율 비교'(app.js radarChart)와 같게 — 라벨 = 'CD명 성장율' 한 줄, 눈금 ±%, 0% 점선(2026-12-03 제이 3차)
-    var W = 214, Hh = 204, cx = W / 2, cy = Hh / 2 + 4, R = 52, n = ax.length;
-    var ang = function (i) { return -Math.PI / 2 + i * 2 * Math.PI / n; };
-    var rr = function (v) { return R * (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo); };
-    var pt = function (i, v) { var a = ang(i), r = rr(v); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
-    var f = function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); };
-    var poly = function (q) { return ax.map(function (x, i) { return f(pt(i, ok(x[q]) ? x[q] : 0)); }).join(' '); };
-    var pc = function (v) { return (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%'; };
-    var rings = '';
-    for (var t = lo + st; t <= hi + 1e-9; t += st) {
-      var tv = Math.round(t * 100) / 100, z = Math.abs(tv) < 1e-9;
-      rings += '<polygon class="' + (z ? 'rz' : 'rg') + '" points="' + ax.map(function (x, i) { return f(pt(i, tv)); }).join(' ') + '"/>';
-      if (z) { var lp = pt(0, tv); rings += '<text class="rt z" x="' + (lp[0] - 3).toFixed(1) + '" y="' + (lp[1] + 10).toFixed(1) + '" text-anchor="end">0%</text>'; } // 작은 카드라 0% 눈금만
-    }
-    var spokes = ax.map(function (x, i) { var p = pt(i, hi); return '<line class="rs" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>'; }).join('');
-    var labels = ax.map(function (x, i) { // 카드가 작아 이름 / 성장율 두 줄(목업)
-      var a = ang(i), p = [cx + (R + 9) * Math.cos(a), cy + (R + 9) * Math.sin(a)], c = Math.cos(a), anc = Math.abs(c) < 0.25 ? 'middle' : c > 0 ? 'start' : 'end';
-      var y = Math.sin(a) < -0.5 ? p[1] - 20 : Math.sin(a) > 0.5 ? p[1] + 13 : p[1] - 5;
-      return '<text class="rl" x="' + p[0].toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anc + '"><tspan x="' + p[0].toFixed(1) + '">' + esc(x[0]) + '</tspan><tspan class="' + (x[1] >= 0 ? 'up' : 'dn') + '" x="' + p[0].toFixed(1) + '" dy="16">' + pc(x[1]) + '</tspan></text>';
+  // 상품 상세 카드(2026-12-04 제이 "6각 그래프 빼고 전일 매출 BEST3 상품 매출(수량) 성장율"): 설정 점포(없으면 킴스 전점)의
+  //   전일 매출 상위 3개 상품 · 매출(만원)·판매수량 · 전년 같은 요일 대비 성장율(+ 초록 / − 빨강, 매출 막대 카드와 같음)
+  //   데이터 = 실적 데이터 best(build.mjs 가 상품 상세 쿼리 전일 칸으로 만듦) — 없으면(옛 데이터) 안내 문구
+  function itemBest() {
+    var m = myDaily(); if (!m || !m.base) return '';
+    var B = W7.d.best, L = B ? (m.code ? B.p[m.code] : B.all) : null;
+    var dt = new Date(m.base + 'T00:00:00Z'), w = dt.getUTCDay();
+    var head = '<span class="ibh" title="' + esc(m.name) + ' 전일 매출 상위 3개 상품 · 매출 만원(판매수량) · 성장율 = 전년 같은 요일 대비"><b>전일 <span class="ibx">매출 </span>BEST 3</b><small><span class="ibx">' + (dt.getUTCMonth() + 1) + '/' + dt.getUTCDate() + '(' + WD[w] + ') · </span>만원</small></span>';
+    if (!L || !L.length) return '<span class="ib3">' + head + '<span class="ibn">' + (B ? '전일 판매 상품이 없어요' : '다음 실적 갱신(오전 9시)부터 보여요') + '</span></span>';
+    var nm = function (s) { return String(s || '').replace(/[★▲♣◆♥]/g, '').replace(/\s+/g, ' ').trim(); };
+    var man = function (v) { return (v / 1e4).toLocaleString('ko-KR', { maximumFractionDigits: v >= 1e7 ? 0 : 1 }); };
+    var qty = function (q) { return (q >= 100 ? Math.round(q) : Math.round(q * 10) / 10).toLocaleString('ko-KR') + '개'; }; // 100개 넘으면 소수점 없이(좁은 카드)
+    var rows = L.map(function (x, i) {
+      var g = x[4] > 0 ? x[2] / x[4] - 1 : null, ga = g == null ? 0 : Math.abs(g * 100);
+      var gt = g == null ? '<em class="nw">신규</em>' : '<em class="' + (g >= 0 ? 'up' : 'dn') + '">' + (g >= 0 ? '+' : '−') + (ga >= 100 ? Math.round(ga).toLocaleString('ko-KR') : ga.toFixed(1)) + '%</em>';
+      return '<span class="ibr" title="' + esc(nm(x[1])) + ' · 매출 ' + man(x[2]) + '만원 · ' + qty(x[3]) + (x[4] > 0 ? ' · 전년 같은 요일 ' + man(x[4]) + '만원 · ' + qty(x[5]) : ' · 전년 같은 요일 판매 없음') + '">' +
+        '<b class="ibm"><i class="ibk r' + (i + 1) + '">' + (i + 1) + '</i><span>' + esc(nm(x[1])) + '</span></b><span class="ibv"><b>' + man(x[2]) + '</b><small>(' + qty(x[3]) + ')</small></span>' + gt + '</span>';
     }).join('');
-
-    var mo = Number(m.base.slice(5, 7)), dd = Number(m.base.slice(8));
-    var lg = '<span class="rlg"><span><i></i>' + esc(m.name) + '</span>' + (grp ? '<span><i class="kb"></i>' + esc(grp[1]) + '</span>' : '') + (m.code ? '<span><i class="kc"></i>전점</span>' : '<span><i class="kb z"></i>0% = 전년</span>') + '</span>';
-    return '<span class="hrd" title="이번 달 누계(' + mo + '.1~' + dd + ') 매출 성장율 · 전년 대비"><svg class="radar" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="CD별 이번 달 매출 성장율 6각 그래프">' + rings + spokes +
-      (grp ? '<polygon class="pb" points="' + poly(2) + '"/>' : '') + (m.code ? '<polygon class="pc" points="' + poly(3) + '"/>' : '') + '<polygon class="pa" points="' + poly(1) + '"/>' + labels + '</svg>' + lg + '</span>';
+    return '<span class="ib3">' + head + '<span class="ibl">' + rows + '</span></span>';
   }
   // 손실 관리 카드: 합계 손실율(이번 달 누계, 전년 대비) · 정판율 마트 반영 날짜까지(2026-12-03 제이)
   function lossSum() {
@@ -7769,7 +7793,9 @@ var KIMS = (function () {
       if (!t) { closePop(); } else if (!cur || t.key !== cur.key) { popList = [t]; popI = 0; drawPop(); }
     } else if (lagCache && pop.querySelector('.plagm')) {
       var L = lagInfo(P.base);
-      if (!L) closePop(); else if (popTarget() && !popShown) { closePop(); lagShown = false; } // 새 공지가 먼저(공지 닫으면 지연 안내가 이어서 뜸) else if (L.key !== lagCache) { closePop(); lagShown = false; maybeLag(); }
+      if (!L) closePop();
+      else if (popTarget() && !popShown) { closePop(); lagShown = false; } // 새 공지가 먼저(공지 닫으면 지연 안내가 이어서 뜸)
+      else if (L.key !== lagCache) { closePop(); lagShown = false; maybeLag(); } // 기준일이 달라졌으면 서버 내용으로 다시(예전엔 위 주석에 묻혀 실행되지 않았음)
     }
     popCache = lagCache = false;
   }
@@ -7786,11 +7812,13 @@ var KIMS = (function () {
   // 2026-11-29 제이: '리포트 보기'·'확인'은 닫기만(다시 접속하면 또 뜸), '오늘 다시 보지 않기'는 이 기기에서 오늘(한국 날짜) 하루 안 뜸
   var LK = 'kims-lag-off', lagShown = false;
   function kstToday() { return ymd(Date.now() + 9 * 3600e3); }
+  function cacheFresh(at) { var now = Date.now() + 9 * 3600e3, t9 = Date.parse(ymd(now) + 'T00:00:00Z') + LAG_HOUR * 3600e3; return !!at && now >= t9 && at + 9 * 3600e3 >= t9; } // 지금이 9시 이후이고 저장본도 오늘 9시 이후에 받음
   var LAG_OFF = '<button type="button" class="pbtn plagx" data-pop="lag-off">오늘 다시 보지 않기</button>';
   function maybeLag(fromCache) {
     if (lagShown || !pop.hidden || !P || P.failed || root.getAttribute('data-view') !== 'portal') return;
-    // 저장본은 오늘(오전 9시 갱신 기준 같은 날 = UTC 날짜) 받은 것만 믿음 — 어제 받은 저장본이면 그사이 데이터가 바뀌었을 수 있어 서버 응답을 기다림
-    if (fromCache && !(P._at && ymd(P._at) === ymd(Date.now()))) return;
+    // 저장본은 '오늘 오전 9시(한국) 이후에 받은 것'만 믿음 — 2026-12-04 제이: 데이터는 08:10쯤 들어오는데 예전 규칙(UTC 같은 날)은
+    //   자정~9시 사이에 전날 받은 저장본(전전일 기준)을 믿어서, 이미 최신인데도 지연 팝업이 먼저 떴다가 서버 응답 뒤 닫혔음
+    if (fromCache && !cacheFresh(P._at)) return;
     var L = lagInfo(P.base); if (!L || store(LK) === kstToday()) return;
     lagShown = true; lagCache = fromCache ? L.key : false;
     if (L.pre) {
@@ -8021,8 +8049,8 @@ var KIMS = (function () {
     if (!started) { started = true; window.KIMS.init(data, web); } else { window.KIMS.update(data); if (r) window.KIMS.applyPrefs(r.prefs); }
   }
   // ── 상품 상세(2026-11-27 제이): 점포를 고를 때 그 점포 상품 데이터만 받음 ──
-  //   이 기기(IndexedDB 'item:점포')에 저장 — 저장본이 지금 실적 데이터와 같은 기준일이면 서버에 묻지 않음. 최근 본 4개 점포만 남김
-  var IKEEP = 4;
+  //   이 기기(IndexedDB 'item:점포')에 저장 — 저장본이 지금 실적 데이터와 같은 기준일이면 서버에 묻지 않음. 최근 본 6개 점포만 남김
+  var IKEEP = 6; // 2026-12-04: 상품 목록이 비교점 2곳 데이터도 받아서 4 → 6
   function itemFetch(plant, want) {
     var a = get() || {}, key = 'item:' + plant;
     var load = IDB ? idbDo('readonly', function (st) { return st.get(key); }) : Promise.resolve(null);
