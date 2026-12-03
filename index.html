@@ -3642,14 +3642,12 @@ var KIMS = (function () {
   // 지표 카드 아코디언: CD·구매그룹별 금년·전년·성장율
   var KACC = {};
   // 카드 펼침 네 칸(2026-12-03 제이: 매출·재고·손실 모든 카드 같게) — 1칸 점포 합계만 | 2칸 농산 | 3칸 수산·축산 | 4칸 공산·리빙·델리
-  //   CD 탭(구매그룹별)은 1칸 = CD 합계, 구매그룹은 나머지 세 칸에 차례로 나눔 · 열 너비 고정(.k4)
+  //   CD 탭(구매그룹별)은 1칸 = CD 합계, 2칸 = 구매그룹 세로 목록(2026-12-03 제이) · 열 너비 고정(.k4)
   var K4_COL = { nongsan: 1, susan: 2, chuksan: 2 };
   var k4Wrap = function (cols) { return '<div class="kgs k4">' + cols.map(function (h) { return '<div class="kgc">' + h + '</div>'; }).join('') + '</div>'; };
   function k4Cats(tot, cats, rows) { var cols = [tot, '', '', '']; cats.forEach(function (c, i) { cols[K4_COL[c[0]] || 3] += rows[i] || ''; }); return k4Wrap(cols); }
   function k4Pgs(head, totLine, pgLines) {
-    var per = Math.max(1, Math.ceil(pgLines.length / 3)), cols = ['<ul class="kg ktot">' + head + totLine + '</ul>', '', '', ''];
-    for (var j = 0; j < 3; j++) { var part = pgLines.slice(j * per, (j + 1) * per); if (part.length) cols[j + 1] = '<ul class="kg">' + head + part.join('') + '</ul>'; }
-    return k4Wrap(cols);
+    return k4Wrap(['<ul class="kg ktot">' + head + totLine + '</ul>', pgLines.length ? '<ul class="kg">' + head + pgLines.join('') + '</ul>' : '', '', '']);
   }
   var k4u = function (x) { x = String(x).replace(/(백만|만|건|개)$/, ''); return x === '-0.0' ? '0.0' : x; }; // 단위는 제목에 한 번
   var KPI_UNIT = { gsT: ' · 백만원', eveG: ' · 백만원', atv: ' · 만원', cnt: ' · 건' };
