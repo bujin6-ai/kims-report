@@ -4158,7 +4158,7 @@ var KIMS = (function () {
   // ── 손실 관리(2026-11-28 제이) ── 메인 메뉴 '손실 관리' → MODE 'loss' · 주소 #los-점포-탭-기간 · 화면 틀은 재고 데이터와 같음
   //   손실 = 마크다운 + 폐기 + 재고차이로스, 손실율 = 손실 ÷ 실매출 — 모두 하이퍼 정판율 마트(매출 카드 손실율과 같은 기준) · CD·구매그룹은 상품 기준 · BI 미대조
   //   완성 전까지 관리자만(2026-11-28 제이). 모든 사용자에게 열 때는 LOSS_PUBLIC 을 true 로(web-auth.js 의 LOSS_PUBLIC 도 같이)
-  var LOSS_PUBLIC = false;
+  var LOSS_PUBLIC = true; // 2026-12-03 제이: 로그인한 모든 사용자에게 공개
   var lossOk = function () { return LOSS_PUBLIC || (WEB ? !!WEB.admin : true); };
   var LTYPE = [['md', '마크다운', 'M'], ['ds', '폐기', 'D'], ['sh', '재고차이로스', 'S']];
   // 합계: sum[K][점포][구매그룹] = [마크다운·폐기·재고차이·실매출 금년, 같은 4칸 전년]
@@ -6960,7 +6960,7 @@ var KIMS = (function () {
   // ───────── 메뉴 화면(포털) ─────────
   var P = null, PV = 'home', OPEN = {}, EDIT = null, USERS = null, UF = 'pending', popShown = false, MINE = {}, VEDIT = null; // VEDIT: 수정 중인 버전 기록 · MINE: 이 화면에서 직접 쓴 공지(팝업 제외)
   // 손실 관리 메뉴(2026-11-28 제이): 완성 전까지 관리자만 → 모든 사용자에게 열 때 LOSS_PUBLIC 을 true 로(app.js 의 LOSS_PUBLIC 도 같이)
-  var LOSS_PUBLIC = false;
+  var LOSS_PUBLIC = true; // 2026-12-03 제이: 로그인한 모든 사용자에게 공개
   var lossOpen = function () { return LOSS_PUBLIC || !!(P ? P.admin : (get() || {}).admin); };
   var MENU = [
     { id: 'report', t: '매출 리포트', d: '킴스클럽 매출 실적', icon: 'report' },
