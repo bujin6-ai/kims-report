@@ -7002,7 +7002,7 @@ var KIMS = (function () {
       }, fail('login'));
     }
   });
-  function enter(r, email) { put({ token: r.token, name: r.name, admin: r.admin, email: email }); gate.hidden = true; gate.innerHTML = ''; P = null; popShown = false; lagShown = false; route(); }
+  function enter(r, email) { put({ token: r.token, name: r.name, admin: r.admin, email: email }); gate.hidden = true; gate.innerHTML = ''; P = null; PSRV = false; popShown = false; lagShown = false; route(); }
   function signOut(expired, msg) {
     var a = get() || {};
     if (!expired && a.token) api({ action: 'logout', token: a.token }).catch(function () {});
@@ -7044,6 +7044,7 @@ var KIMS = (function () {
   var go = function (h) { if (location.hash.replace(/^#/, '') === h) route(); else location.hash = h; };
 
   // ───────── 메뉴 화면(포털) ─────────
+  var PSRV = false; // 이번 접속에서 서버 응답을 받았는지
   var P = null, PV = 'home', OPEN = {}, EDIT = null, USERS = null, UF = 'pending', popShown = false, MINE = {}, VEDIT = null; // VEDIT: 수정 중인 버전 기록 · MINE: 이 화면에서 직접 쓴 공지(팝업 제외)
   // 손실 관리 메뉴(2026-11-28 제이): 완성 전까지 관리자만 → 모든 사용자에게 열 때 LOSS_PUBLIC 을 true 로(app.js 의 LOSS_PUBLIC 도 같이)
   var LOSS_PUBLIC = true; // 2026-12-03 제이: 로그인한 모든 사용자에게 공개
@@ -7063,7 +7064,7 @@ var KIMS = (function () {
       if (!r.ok) throw new Error(r.err);
       r._at = Date.now(); // 받은 시각(저장본의 데이터 지연 팝업을 믿어도 되는지 판단)
       if (r.notices) r.notices.forEach(function (n) { if (READ[n.key]) n.unread = false; }); // 응답을 기다리는 사이 팝업에서 읽은 공지
-      P = r; store(PK, r); SRV = { base: r.base || '', at: Date.now() };
+      P = r; PSRV = true; store(PK, r); SRV = { base: r.base || '', at: Date.now() };
       fixPop(); // 저장본으로 띄운 팝업이 서버 내용과 다르면 고치거나 닫음
       var a = get() || {}; put({ token: a.token, name: r.name, admin: r.admin, email: a.email });
       if (root.getAttribute('data-view') === 'portal') { if (PV === 'admin' && !r.admin) PV = 'home'; drawPortal(); maybePop(); maybeLag(); }
@@ -7099,11 +7100,12 @@ var KIMS = (function () {
     var admin = P ? P.admin : a.admin, now = new Date(Date.now() + 9 * 3600e3);
     var today = now.getUTCFullYear() + '년 ' + (now.getUTCMonth() + 1) + '월 ' + now.getUTCDate() + '일 ' + WD[now.getUTCDay()] + '요일';
     var sb = salesBase(), stb = P && P.sbase, L = lagInfo(sb);
+    var trust = PSRV || cacheFresh(P && P._at); if (!trust) L = null; // 2026-12-04: 서버 확인 전 오래된 저장본만으로는 '지연' 빨간 표시를 하지 않음(곧 서버 값으로 다시 그림)
     var md = function (b) { var d = new Date(b + 'T00:00:00Z'); return (d.getUTCMonth() + 1) + '.' + d.getUTCDate() + '(' + WD[d.getUTCDay()] + ')'; };
     // 2026-11-29 제이: 배지 점 = 전일 실적까지 반영됐으면 초록, 아니면(오전 9시 전 포함) 빨강
     var chips = '<div class="hchips">' +
       '<span class="hchip' + (sb ? (L ? ' warn' : '') : ' wait') + '"><i></i>매출 데이터 ' + (sb ? md(sb) + '까지 반영' : '확인 중') + '</span>' +
-      '<span class="hchip' + (stb ? (lagInfo(stb) ? ' warn' : '') : ' wait') + '"><i></i>재고 데이터 ' + (stb ? md(stb) + ' 기준 반영' : P && !P.failed && P.sbase === '' ? '준비 중' : '확인 중') + '</span>' +
+      '<span class="hchip' + (stb ? (trust && lagInfo(stb) ? ' warn' : '') : ' wait') + '"><i></i>재고 데이터 ' + (stb ? md(stb) + ' 기준 반영' : P && !P.failed && P.sbase === '' ? '준비 중' : '확인 중') + '</span>' +
       // 2026-11-29 제이: 큰 문의&요청 카드·최근 문의 카드 대신 이 줄에 작은 버튼 두 개
       '<button type="button" class="hchip hq" data-act="qnew">' + ICON.askc + '문의&amp;요청</button>' +
       '<a class="hchip hqs" href="#inquiry">문의 현황' + (P && P.inq && P.inq.open ? '<b class="hqn">' + P.inq.open + '</b>' : '') + ' ›</a></div>';
@@ -7769,7 +7771,9 @@ var KIMS = (function () {
       if (!t) { closePop(); } else if (!cur || t.key !== cur.key) { popList = [t]; popI = 0; drawPop(); }
     } else if (lagCache && pop.querySelector('.plagm')) {
       var L = lagInfo(P.base);
-      if (!L) closePop(); else if (popTarget() && !popShown) { closePop(); lagShown = false; } // 새 공지가 먼저(공지 닫으면 지연 안내가 이어서 뜸) else if (L.key !== lagCache) { closePop(); lagShown = false; maybeLag(); }
+      if (!L) closePop();
+      else if (popTarget() && !popShown) { closePop(); lagShown = false; } // 새 공지가 먼저(공지 닫으면 지연 안내가 이어서 뜸)
+      else if (L.key !== lagCache) { closePop(); lagShown = false; maybeLag(); } // 기준일이 달라졌으면 서버 내용으로 다시(예전엔 위 주석에 묻혀 실행되지 않았음)
     }
     popCache = lagCache = false;
   }
@@ -7786,11 +7790,13 @@ var KIMS = (function () {
   // 2026-11-29 제이: '리포트 보기'·'확인'은 닫기만(다시 접속하면 또 뜸), '오늘 다시 보지 않기'는 이 기기에서 오늘(한국 날짜) 하루 안 뜸
   var LK = 'kims-lag-off', lagShown = false;
   function kstToday() { return ymd(Date.now() + 9 * 3600e3); }
+  function cacheFresh(at) { var now = Date.now() + 9 * 3600e3, t9 = Date.parse(ymd(now) + 'T00:00:00Z') + LAG_HOUR * 3600e3; return !!at && now >= t9 && at + 9 * 3600e3 >= t9; } // 지금이 9시 이후이고 저장본도 오늘 9시 이후에 받음
   var LAG_OFF = '<button type="button" class="pbtn plagx" data-pop="lag-off">오늘 다시 보지 않기</button>';
   function maybeLag(fromCache) {
     if (lagShown || !pop.hidden || !P || P.failed || root.getAttribute('data-view') !== 'portal') return;
-    // 저장본은 오늘(오전 9시 갱신 기준 같은 날 = UTC 날짜) 받은 것만 믿음 — 어제 받은 저장본이면 그사이 데이터가 바뀌었을 수 있어 서버 응답을 기다림
-    if (fromCache && !(P._at && ymd(P._at) === ymd(Date.now()))) return;
+    // 저장본은 '오늘 오전 9시(한국) 이후에 받은 것'만 믿음 — 2026-12-04 제이: 데이터는 08:10쯤 들어오는데 예전 규칙(UTC 같은 날)은
+    //   자정~9시 사이에 전날 받은 저장본(전전일 기준)을 믿어서, 이미 최신인데도 지연 팝업이 먼저 떴다가 서버 응답 뒤 닫혔음
+    if (fromCache && !cacheFresh(P._at)) return;
     var L = lagInfo(P.base); if (!L || store(LK) === kstToday()) return;
     lagShown = true; lagCache = fromCache ? L.key : false;
     if (L.pre) {
