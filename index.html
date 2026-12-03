@@ -1403,9 +1403,9 @@ tr.dim>*{opacity:.42}
 @media (hover:none){#qrm .qs .qh{display:none}#qrm .qs:not(.q){display:none}}
 #kbt span::before{content:"·";margin-right:10px;opacity:.6}
 .kacc .kgs.k4{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0}
-.kacc .kgs.k4>.kgc{padding:0 14px;border-left:1px solid var(--line);min-width:0}
+.kacc .kgs.k4>.kgc{padding:0 10px;border-left:1px solid var(--line);min-width:0}
 .kacc .kgs.k4>.kgc:first-child{padding-left:0;border-left:0}
-.kacc .kgs.k4>.kgc:last-child{padding-right:0}.kacc .kgs.k4 ul.kg{display:block;width:100%;margin:0;padding:0;break-inside:avoid}.kacc .kgs.k4 li{grid-template-columns:minmax(4.5em,1fr) 3.4em 3.4em 4.6em;gap:4px;font-size:13px;padding:2px 2px}.kacc .kgs.k4 li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kacc .kgs.k4 li.kh{font-size:11px}.kacc .kgs.k4 li.pg span{padding-left:8px}@media (min-width:1500px){.kacc .kgs.k4 li{font-size:14px;grid-template-columns:minmax(5em,1fr) 4em 4em 5em;gap:8px}}
+.kacc .kgs.k4>.kgc:last-child{padding-right:0}.kacc .kgs.k4 ul.kg{display:block;width:100%;margin:0;padding:0;break-inside:avoid}.kacc .kgs.k4 li{grid-template-columns:minmax(4.5em,1fr) 3.4em 3.4em 4.4em;gap:3px;font-size:13px;padding:2px 2px}.kacc .kgs.k4 li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kacc .kgs.k4 li.kh{font-size:11px}.kacc .kgs.k4 li.pg span{padding-left:6px}@media (min-width:1500px){.kacc .kgs.k4 li{font-size:14px;grid-template-columns:minmax(5em,1fr) 4em 4em 5em;gap:8px}}
 @media (max-width:1100px){.kacc .kgs.k4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.kacc .kgs.k4>.kgc:nth-child(3){padding-left:0;border-left:0}}
 @media (max-width:640px){.kacc .kgs.k4{grid-template-columns:minmax(0,1fr)}.kacc .kgs.k4>.kgc{padding:0;border-left:0}}
 #main .kpi.kflip{cursor:pointer;transition:transform .2s ease-in,box-shadow .2s;transform:perspective(900px) rotateY(0deg)}
@@ -3596,20 +3596,37 @@ var KIMS = (function () {
   }
   // 지표 카드 아코디언: CD·구매그룹별 금년·전년·성장율
   var KACC = {};
+  // 카드 펼침 네 칸(2026-12-03 제이: 매출·재고·손실 모든 카드 같게) — 1칸 점포 합계만 | 2칸 농산 | 3칸 수산·축산 | 4칸 공산·리빙·델리
+  //   CD 탭(구매그룹별)은 1칸 = CD 합계, 구매그룹은 나머지 세 칸에 차례로 나눔 · 열 너비 고정(.k4)
+  var K4_COL = { nongsan: 1, susan: 2, chuksan: 2 };
+  var k4Wrap = function (cols) { return '<div class="kgs k4">' + cols.map(function (h) { return '<div class="kgc">' + h + '</div>'; }).join('') + '</div>'; };
+  function k4Cats(tot, cats, rows) { var cols = [tot, '', '', '']; cats.forEach(function (c, i) { cols[K4_COL[c[0]] || 3] += rows[i] || ''; }); return k4Wrap(cols); }
+  function k4Pgs(head, totLine, pgLines) {
+    var per = Math.max(1, Math.ceil(pgLines.length / 3)), cols = ['<ul class="kg ktot">' + head + totLine + '</ul>', '', '', ''];
+    for (var j = 0; j < 3; j++) { var part = pgLines.slice(j * per, (j + 1) * per); if (part.length) cols[j + 1] = '<ul class="kg">' + head + part.join('') + '</ul>'; }
+    return k4Wrap(cols);
+  }
+  var k4u = function (x) { x = String(x).replace(/(백만|만|건|개)$/, ''); return x === '-0.0' ? '0.0' : x; }; // 단위는 제목에 한 번
+  var KPI_UNIT = { gsT: ' · 백만원', eveG: ' · 백만원', atv: ' · 만원', cnt: ' · 건' };
   function kaccBody(pAttr, cid, key) {
     var k = ST.k, plants = pAttr === 'ALL' ? ALL() : [pAttr];
     var cats = cid ? D.storeCats.filter(function (c) { return c[0] === cid; }) : D.storeCats;
-    var line = function (name, sc2, lvl) { var t = M(k, plants, sc2), v = kpiVal(t, key); return '<li class="' + lvl + '"><span>' + esc(name) + '</span><em>' + v[0] + '</em><em class="ly">' + v[3] + '</em><b class="' + cls(v[1]) + '">' + v[2] + '</b></li>'; };
+    var line = function (name, sc2, lvl) { var t = M(k, plants, sc2), v = kpiVal(t, key); return '<li class="' + lvl + '"><span title="' + esc(name) + '">' + esc(name) + '</span><em>' + k4u(v[0]) + '</em><em class="ly">' + k4u(v[3]) + '</em><b class="' + cls(v[1]) + '">' + v[2] + '</b></li>'; };
     var head = '<li class="kh"><span>' + (cid ? '구매그룹' : 'CD · 구매그룹') + '</span><em>금년</em><em>전년</em><b>' + (key === 'mr' || key === 'lrDn' ? '증감' : key === 'gsT' || key === 'eveG' ? '성장율' : '증감율') + '</b></li>';
-    var rows = cats.map(function (c) {
-      var sc = scopeCat(c[0], k), t = M(k, plants, sc);
-      if (!t.gsT && !t.gsL) return '';
-      var pgs = c[2].filter(function (pg) { var m = M(k, plants, scopePg(pg[0])); return m.gsT || m.gsL; }); // 손실율도 구매그룹까지(2026-11-26 쿼리 추가)
-      return '<ul class="kg">' + head + line(c[1] + (cid ? ' 합계' : ''), sc, 'cd') + (pgs.length ? pgs.map(function (pg) { return line(pg[1], scopePg(pg[0]), 'pg'); }).join('') : '') + '</ul>';
-    }).join('');
-    // 맨 앞에 전체 합계(점포 전체 또는 킴스 합계) — CD 탭은 'CD 합계' 줄이 이미 있어 넣지 않음
-    if (!cid) rows = '<ul class="kg ktot">' + head + line((pAttr === 'ALL' ? '킴스' : NAME[pAttr]) + ' 합계', scopeStore(k), 'cd') + '</ul>' + rows;
-    return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 합계' : NAME[pAttr]) + ' · ' + KPI_NAME[key] + ' <small>' + (cid ? '구매그룹별' : 'CD·구매그룹별') + '</small></p><div class="kgs">' + rows + '</div>' +
+    var pgOf = function (c) { return c[2].filter(function (pg) { var m = M(k, plants, scopePg(pg[0])); return m.gsT || m.gsL; }); }; // 손실율도 구매그룹까지(2026-11-26 쿼리 추가)
+    var body;
+    if (cid) {
+      var c0 = cats[0];
+      body = c0 ? k4Pgs(head, line(c0[1] + ' 합계', scopeCat(c0[0], k), 'cd'), pgOf(c0).map(function (pg) { return line(pg[1], scopePg(pg[0]), 'pg'); })) : '';
+    } else {
+      var rows = cats.map(function (c) {
+        var sc = scopeCat(c[0], k), t = M(k, plants, sc);
+        if (!t.gsT && !t.gsL) return '';
+        return '<ul class="kg" data-c="' + c[0] + '">' + head + line(c[1], sc, 'cd') + pgOf(c).map(function (pg) { return line(pg[1], scopePg(pg[0]), 'pg'); }).join('') + '</ul>';
+      });
+      body = k4Cats('<ul class="kg ktot">' + head + line((pAttr === 'ALL' ? '킴스' : NAME[pAttr]) + ' 합계', scopeStore(k), 'cd') + '</ul>', cats, rows);
+    }
+    return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 합계' : NAME[pAttr]) + ' · ' + KPI_NAME[key] + ' <small>' + (cid ? '구매그룹별' : 'CD·구매그룹별') + (KPI_UNIT[key] || '') + '</small></p>' + body +
       (key === 'cnt' ? '<p class="kn">CD·구매그룹 건수는 그 상품을 산 영수증 수라서 더하면 전체 건수와 다릅니다.</p>' : '') +
       (key === 'lrDn' ? '<p class="kn">손실율 = (마크다운+폐기+재고차이) ÷ 실매출 · 정판율 마트(상품 기준 구매그룹)' + (lossRng(k) ? ' · ' + lossRng(k) : '') + '</p>' : '') +
       (key === 'eveG' ? '<p class="kn">저녁장 = 17시 이후 POS 매출</p>' : '');
@@ -3761,15 +3778,21 @@ var KIMS = (function () {
   function sKaccBody(pAttr, cid, key) {
     var plants = pAttr === 'ALL' ? OPEN() : [pAttr], K = SKEY[key];
     var cats = cid ? D.storeCats.filter(function (c) { return c[0] === cid; }) : D.storeCats;
-    var line = function (name, y, lvl) { var v = sVal(y, key); return '<li class="' + lvl + '"><span>' + esc(name) + '</span><em>' + v[0] + '</em><em class="ly">' + v[1] + '</em><b>' + v[2] + '</b></li>'; };
+    var line = function (name, y, lvl) { var v = sVal(y, key); return '<li class="' + lvl + '"><span title="' + esc(name) + '">' + esc(name) + '</span><em>' + k4u(v[0]) + '</em><em class="ly">' + k4u(v[1]) + '</em><b>' + v[2] + '</b></li>'; };
     var head = '<li class="kh"><span>' + (cid ? '구매그룹' : 'CD · 구매그룹') + '</span><em>' + K[1] + '</em><em>' + K[2] + '</em><b>' + K[3] + '</b></li>';
-    var rows = cats.map(function (c) {
-      var y = sAgg(plants, catCodes(c[0])); if (!y) return '';
-      var pgs = c[2].map(function (g) { return [g[1], sAgg(plants, [g[0]])]; }).filter(function (x) { return x[1]; });
-      return '<ul class="kg">' + head + line(c[1] + (cid ? ' 합계' : ''), y, 'cd') + (pgs.length ? pgs.map(function (x) { return line(x[0], x[1], 'pg'); }).join('') : '') + '</ul>';
-    }).join('');
-    if (!cid) rows = '<ul class="kg ktot">' + head + line((pAttr === 'ALL' ? '킴스' : NAME[pAttr]) + ' 합계', sAgg(plants, null), 'cd') + '</ul>' + rows;
-    return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 합계' : NAME[pAttr]) + ' · ' + K[0] + ' <small>' + (cid ? '구매그룹별' : 'CD·구매그룹별') + '</small></p><div class="kgs">' + rows + '</div>';
+    var pgOf = function (c) { return c[2].map(function (g) { return [g[1], sAgg(plants, [g[0]])]; }).filter(function (x) { return x[1]; }); };
+    var body;
+    if (cid) {
+      var c0 = cats[0], y0 = c0 ? sAgg(plants, catCodes(c0[0])) : null;
+      body = y0 ? k4Pgs(head, line(c0[1] + ' 합계', y0, 'cd'), pgOf(c0).map(function (x) { return line(x[0], x[1], 'pg'); })) : '';
+    } else {
+      var rows = cats.map(function (c) {
+        var y = sAgg(plants, catCodes(c[0])); if (!y) return '';
+        return '<ul class="kg" data-c="' + c[0] + '">' + head + line(c[1], y, 'cd') + pgOf(c).map(function (x) { return line(x[0], x[1], 'pg'); }).join('') + '</ul>';
+      });
+      body = k4Cats('<ul class="kg ktot">' + head + line((pAttr === 'ALL' ? '킴스' : NAME[pAttr]) + ' 합계', sAgg(plants, null), 'cd') + '</ul>', cats, rows);
+    }
+    return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 합계' : NAME[pAttr]) + ' · ' + K[0] + ' <small>' + (cid ? '구매그룹별' : 'CD·구매그룹별') + (key === 'sa' || key === 'sy' ? ' · 백만원' : key === 'sd' ? ' · 일' : '') + '</small></p>' + body;
   }
   function sKaccStores(cid, key, me) {
     var K = SKEY[key], codes = cid ? catCodes(cid) : null;
@@ -3791,10 +3814,11 @@ var KIMS = (function () {
   function sSkuOf(plants, cid) { var cs = cid ? [cid] : SKU_CATS.map(function (c) { return c[0]; }), n = 0, any = false; cs.forEach(function (c) { var v = sSku(plants, c); if (v != null) { n += v; any = true; } }); return any ? n : null; }
   var SKU_HEAD = function (first, b2) { return '<li class="kh"><span>' + first + '</span><em>SKU 수</em><em>' + b2 + '</em><b></b></li>'; };
   function sSkuBody(pAttr) {
-    var plants = pAttr === 'ALL' ? OPEN() : [pAttr], tot = sSkuOf(plants, null) || 0;
-    var rows = SKU_CATS.map(function (c) { var v = sSku(plants, c[0]); return '<li class="pg"><span>' + c[1] + '</span><em>' + (v == null ? '-' : won(Math.round(v)) + '개') + '</em><em class="ly">' + (v == null || !tot ? '' : f1(v / tot * 100) + '%') + '</em><b></b></li>'; }).join('');
-    return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 점포 평균' : NAME[pAttr]) + ' · SKU <small>CD별 · 재고 있는 상품 수</small></p><div class="kgs"><ul class="kg ktot">' + SKU_HEAD('CD', '비중') +
-      '<li class="cd"><span>합계</span><em>' + won(Math.round(tot)) + '개</em><em class="ly">100%</em><b></b></li>' + rows + '</ul></div><p class="kn">SKU는 CD 단위까지만 데이터가 있어 구매그룹별은 없습니다.</p>';
+    var plants = pAttr === 'ALL' ? OPEN() : [pAttr], tot = sSkuOf(plants, null) || 0, head = SKU_HEAD('CD', '비중');
+    var rows = SKU_CATS.map(function (c) { var v = sSku(plants, c[0]); return '<ul class="kg" data-c="' + c[0] + '">' + head + '<li class="cd"><span>' + c[1] + '</span><em>' + (v == null ? '-' : won(Math.round(v))) + '</em><em class="ly">' + (v == null || !tot ? '' : f1(v / tot * 100) + '%') + '</em><b></b></li></ul>'; });
+    return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 점포 평균' : NAME[pAttr]) + ' · SKU <small>CD별 · 재고 있는 상품 수 · 개</small></p>' +
+      k4Cats('<ul class="kg ktot">' + head + '<li class="cd"><span>' + esc(pAttr === 'ALL' ? '킴스 평균' : NAME[pAttr] + ' 합계') + '</span><em>' + won(Math.round(tot)) + '</em><em class="ly">100%</em><b></b></li></ul>', SKU_CATS, rows) +
+      '<p class="kn">SKU는 CD 단위까지만 데이터가 있어 구매그룹별은 없습니다.</p>';
   }
   function sSkuStores(cid, me) {
     var head = SKU_HEAD('그룹 · 점포', '킴스 순위'), K = OPEN().map(function (p) { return [p, sSkuOf([p], cid)]; }).filter(function (x) { return x[1] != null; }).sort(function (a, b) { return b[1] - a[1]; });
@@ -4221,12 +4245,14 @@ var KIMS = (function () {
       return '<ul class="kg" data-c="' + c[0] + '">' + head + line(c[1] + (cid ? ' 합계' : ''), y, 'cd') + (pgs.length ? pgs.map(function (x) { return line(x[0], x[1], 'pg'); }).join('') : '') + '</ul>';
     });
     var note = '<p class="kn">증감율이 뜻이 없을 때(전년이 0 근처·음수, 금년 음수, 10배 넘게 변함)는 금액 차이(백만원)로 표시 · 손실은 늘면 빨강</p>';
-    if (cid) return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 합계' : NAME[pAttr]) + ' · ' + K[0] + ' <small>구매그룹별 · ' + PNAME[k] + (key === 'lr' ? '' : ' · 백만원') + '</small></p><div class="kgs">' + rows.join('') + '</div>' + note;
-    // 2026-11-29 제이: 네 칸 = 점 합계 | 농산 | 수산·축산(·델리) | 공산·리빙·기타
-    var colOf = function (id) { return id === 'nongsan' ? 1 : id === 'susan' || id === 'chuksan' || id === 'deli' ? 2 : 3; }, cols = ['', '', '', ''];
-    cols[0] = '<ul class="kg ktot">' + head + line((pAttr === 'ALL' ? '킴스' : NAME[pAttr]) + ' 합계', lAgg(k, plants, null), 'cd') + '</ul>';
-    cats.forEach(function (c, i) { cols[colOf(c[0])] += rows[i]; });
-    return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 합계' : NAME[pAttr]) + ' · ' + K[0] + ' <small>CD·구매그룹별 · ' + PNAME[k] + (key === 'lr' ? '' : ' · 백만원') + '</small></p><div class="kgs k4">' + cols.map(function (h) { return '<div class="kgc">' + h + '</div>'; }).join('') + '</div>' + note;
+    if (cid) {
+      var c0 = cats[0], y0 = c0 ? lAgg(k, plants, catCodes(c0[0])) : null;
+      return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 합계' : NAME[pAttr]) + ' · ' + K[0] + ' <small>구매그룹별 · ' + PNAME[k] + (key === 'lr' ? '' : ' · 백만원') + '</small></p>' +
+        (y0 ? k4Pgs(head, line(c0[1] + ' 합계', y0, 'cd'), c0[2].map(function (g) { return [g[1], lAgg(k, plants, [g[0]])]; }).filter(function (x) { return x[1]; }).map(function (x) { return line(x[0], x[1], 'pg'); })) : '') + note;
+    }
+    // 네 칸 = 점 합계 | 농산 | 수산·축산 | 공산·리빙·델리 (2026-12-03 제이: 델리는 4칸)
+    return '<p class="kt">' + esc(pAttr === 'ALL' ? '킴스 합계' : NAME[pAttr]) + ' · ' + K[0] + ' <small>CD·구매그룹별 · ' + PNAME[k] + (key === 'lr' ? '' : ' · 백만원') + '</small></p>' +
+      k4Cats('<ul class="kg ktot">' + head + line((pAttr === 'ALL' ? '킴스' : NAME[pAttr]) + ' 합계', lAgg(k, plants, null), 'cd') + '</ul>', cats, rows) + note;
   }
   function lKaccStores(cid, key, me) {
     var K = LKEY[key], codes = cid ? catCodes(cid) : null, k = ST.k;
