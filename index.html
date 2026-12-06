@@ -885,6 +885,19 @@ tr.dim>*{opacity:.42}
 .mcl .mv{display:grid;grid-template-columns:3.6em 1fr;column-gap:6px;align-items:baseline;white-space:nowrap}
 .mcl .mv b{text-align:right;font-weight:700}
 .mcl .mv small{text-align:right;font-size:.88em;font-weight:500;opacity:.8}
+/* MC 증감 비교점1·2 + 그룹 성장율(2026-12-06 제이): 참고 열은 모두 회색, 세로선은 첫 참고 열 앞에만 */
+.mcl .ma{color:var(--muted)}
+.mcl .mk{text-align:right;font-size:.88em;font-weight:600;color:var(--muted);white-space:nowrap;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;position:relative;overflow:hidden;text-overflow:ellipsis}
+.mcl li.mch .mk{font-weight:500;font-size:11px;line-height:1.25;align-items:flex-end}
+.mcl.nx1 li{grid-template-columns:7.5em minmax(0,1fr) 8.8em 5.4em 5em}
+.mcl.nx2 li{grid-template-columns:7.5em minmax(0,1fr) 8.8em 5.4em 5.4em 5em}
+.mcl:is(.nx1,.nx2) .mk.m0{padding-left:10px}
+.mcl:is(.nx1,.nx2) .mk.m0::before{content:'';position:absolute;left:0;top:-3px;bottom:-3px;border-left:1px solid var(--line)}
+.mcl:is(.nx1,.nx2) li.mch .mk.m0::before{top:0}.mcl:is(.nx1,.nx2) li:last-child .mk.m0::before{bottom:0}
+.mcl:is(.nx1,.nx2) .ma::before{display:none}
+@media (max-width:600px){.mcl.nx1 li{grid-template-columns:4.6em minmax(0,1fr) 7.4em 3.9em 3.9em;gap:5px}.mcl.nx2 li{grid-template-columns:4.6em minmax(0,1fr) 7.4em 3.9em 3.9em 3.9em;gap:5px}
+.mcl:is(.nx1,.nx2) :is(.mk,.ma){font-size:.8em;letter-spacing:-.02em}.mcl:is(.nx1,.nx2) .mk.m0{padding-left:6px}.mcl:is(.nx1,.nx2) .mv{grid-template-columns:3em 1fr;column-gap:4px}.mcl:is(.nx1,.nx2) li.mch :is(.mk,.ma){font-size:10px}}
+.mcl:is(.nx1,.nx2) li:not(.mch) :is(.mn,.mk,.ma){cursor:pointer}
 .hrs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:2px 0 12px;font-size:13px;color:var(--muted)}
 .hrs b{color:var(--fg);font-weight:700}.hrs b.up{color:var(--good)}.hrs b.dn{color:var(--bad)}
 .hrc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;align-items:end}
@@ -1656,6 +1669,9 @@ tr.dim>*{opacity:.42}
 #main table.sct thead th:not(:first-child){text-align:right}
 @media (min-width:701px){#main table.sct{table-layout:fixed;width:100%}#main table.sct thead th:first-child{width:17%}
 #main table.sct td,#main table.sct thead th{padding-left:10px;padding-right:14px}}
+/* 재고 상세 전년 재고액·재고증감액 2열 추가(2026-12-06): 열이 많아 첫 칸·여백을 줄여 머리글이 겹치지 않게 */
+@media (min-width:701px){#main table.sct2 thead th:first-child{width:12%}#main table.sct2 td,#main table.sct2 thead th{padding-left:6px;padding-right:8px}}
+@media (min-width:701px) and (max-width:1500px){#main table.sct2 thead th{white-space:normal;line-height:1.25;vertical-align:bottom}}
 #main table.mxl thead th:first-child,#main table.ht thead th:first-child{text-align:left}
 /* 관리 필요 상품 CD·구매그룹 고르기(2026-11-24) */
 #main .sxf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
@@ -3198,17 +3214,38 @@ var KIMS = (function () {
   // ── CD 화면 ──
   // 오른쪽 칸: 같은 그룹 다른 점포 — 성장율(새 데이터) 있으면 성장율, 없으면 평균 증감액
   function mcAvg(x) {
-    if (x[5] != null && isFinite(x[5])) return '<span class="ma ' + cls(x[5]) + '">' + pct(x[5] / 100) + '</span>';
+    if (x[5] != null && isFinite(x[5])) return '<span class="ma">' + pct(x[5] / 100) + '</span>'; // 2026-12-06 제이: 그룹 성장율 글자 회색(색 구분 없음)
     return '<span class="ma">-</span>';
   }
   function mcHasG(items) { return items.some(function (x) { return x[5] != null; }); }
-  function mcHead(items) { return '<li class="mch" aria-hidden="true"><span></span><span></span><span class="mv"><b>증감</b><small>성장율</small></span><span class="ma">' + '그룹<br>성장율' + '</span></li>'; }
+  // 비교점 성장율(2026-12-06 제이: 비교점1·비교점2·그룹 성장율 3열, 참고용이라 회색) — D.mcx[K][CAT][MC] = 'P:G,…'
+  //   MCX = 지금 그리는 MC 증감의 { k, me, cats, ps(비교점) } — storeMc·catView 가 그리기 전에 정하고, 전점 MC(allMc)는 null(비교점 없음)
+  var MCX = null, MCXP = {}, MCXD = null;
+  function mcxOf(k, cat, name) {
+    if (MCXD !== D) { MCXP = {}; MCXD = D; } // 새 데이터를 받으면 다시 풀기
+    var key = k + '|' + cat + '|' + name; if (key in MCXP) return MCXP[key];
+    var raw = ((((D.mcx || {})[k] || {})[cat]) || {})[name], o = null;
+    if (raw) { o = {}; raw.split(',').forEach(function (x) { var i = x.indexOf(':'); if (i > 0) o[x.slice(0, i)] = x.slice(i + 1); }); }
+    return (MCXP[key] = o);
+  }
+  function mcxVal(name, p) {
+    if (!MCX) return undefined;
+    for (var i = 0; i < MCX.cats.length; i++) { var o = mcxOf(MCX.k, MCX.cats[i], name); if (o) return o[p] == null ? null : o[p]; }
+    return undefined;
+  }
+  var mcxTxt = function (v) { return v == null ? '-' : v === 'N' ? '신규' : pct(Number(v) / 100); };
+  function mcxCells(x) { return MCX ? MCX.ps.map(function (p, i) { return '<span class="mk' + (i ? '' : ' m0') + '">' + mcxTxt(mcxVal(x[0], p)) + '</span>'; }).join('') : ''; }
+  function mcxTip(x) { return MCX ? MCX.ps.map(function (p) { return '<span>' + esc(NAME[p]) + ' <em>' + mcxTxt(mcxVal(x[0], p)) + '</em></span>'; }).join('') + '<span>그룹 성장율 <em>' + (x[5] != null && isFinite(x[5]) ? pct(x[5] / 100) : '-') + '</em></span>' : ''; }
+  function mcHead(items) { return '<li class="mch" aria-hidden="true"><span></span><span></span><span class="mv"><b>증감</b><small>성장율</small></span>' + (MCX ? MCX.ps.map(function (p, i) { return '<span class="mk' + (i ? '' : ' m0') + '">' + esc(NAME[p]) + '</span>'; }).join('') : '') + '<span class="ma">' + '그룹<br>성장율' + '</span></li>'; }
+  // 그리기 전에 비교점 칸 정하기: 데이터에 mcx 가 없어도 열은 그대로(값 '-'), 비교점을 안 골랐으면 그룹 성장율만
+  function mcxSet(k, me, cats) { MCX = { k: k, me: me, cats: cats, ps: cmpOf(me).slice(0, 2) }; return MCX; }
+  var mcxNote = function () { return MCX && MCX.ps.length ? ' · 비교점 = ' + MCX.ps.map(function (p) { return esc(NAME[p]); }).join('·') + ' 성장율(참고)' + (D.mcx ? '' : ' (다음 갱신부터 표시)') : ''; };
   // MC 목록: 처음엔 증가 8·감소 10개, 화살표 버튼(.mcmore)을 누르면 15개까지 펼침(2026-11-22)
   var MC_SHOW = { up: 8, dn: 10 };
   function mcBlock(mc, noAvg) {
     // 구매그룹별 품목이 더 들어온 데이터(2026-11-24)도 화면은 증감 큰 순 15개까지
     mc = { up: mc.up.slice().sort(function (a, b) { return b[3] - a[3]; }).slice(0, 15), dn: mc.dn.slice().sort(function (a, b) { return a[3] - b[3]; }).slice(0, 15) };
-    var all = mc.up.concat(mc.dn), cl = 'mcl' + (noAvg ? ' noavg' : '');
+    var all = mc.up.concat(mc.dn), cl = 'mcl' + (noAvg ? ' noavg' : '') + (MCX && MCX.ps.length ? ' nx' + MCX.ps.length : '');
     var part = function (items, up) {
       var lim = up ? MC_SHOW.up : MC_SHOW.dn, more = items.length > lim;
       return '<ul class="' + cl + '">' + mcHead(all) + mcList(items, up, lim) + '</ul>' + (more ? '<button type="button" class="mcmore" aria-expanded="false" title="' + items.length + '품목까지 펼치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>' + items.length + '품목까지 보기</span></button>' : '');
@@ -3230,7 +3267,7 @@ var KIMS = (function () {
   function mcList(items, up, lim) {
     if (!items.length) return '<li class="muted">해당 품목 없음</li>';
     var mx = Math.max.apply(null, items.map(function (x) { return Math.abs(x[3]); })) || 1;
-    return items.map(function (x, i) { var g = x[2] ? x[1] / x[2] - 1 : null; return '<li' + (lim != null && i >= lim ? ' class="mx"' : '') + '><span class="mtip" role="tooltip"><b>' + esc(x[0]) + '</b><span>금년 <em>' + bm(x[1]) + '백만</em></span><span>전년 <em>' + bm(x[2]) + '백만</em></span><span>성장율 <em class="' + cls(g) + '">' + (g == null ? '-' : pct(g)) + '</em></span></span><span class="mn">' + esc(x[0]) + '</span><span class="track" tabindex="0" role="button" aria-label="' + esc(x[0]) + ' 실적 보기"><i class="' + (up ? 'bu' : 'bd') + '" style="width:' + (Math.abs(x[3]) / mx * 78).toFixed(1) + '%"></i></span><span class="mv ' + (up ? 'up' : 'dn') + '"><b>' + bms(x[3]) + '</b><small>' + (g == null ? (x[1] ? '신규' : '-') : pct(g)) + '</small></span>' + mcAvg(x) + '</li>'; }).join('');
+    return items.map(function (x, i) { var g = x[2] ? x[1] / x[2] - 1 : null; return '<li' + (lim != null && i >= lim ? ' class="mx"' : '') + '><span class="mtip" role="tooltip"><b>' + esc(x[0]) + '</b><span>금년 <em>' + bm(x[1]) + '백만</em></span><span>전년 <em>' + bm(x[2]) + '백만</em></span><span>성장율 <em class="' + cls(g) + '">' + (g == null ? '-' : pct(g)) + '</em></span>' + mcxTip(x) + '</span><span class="mn">' + esc(x[0]) + '</span><span class="track" tabindex="0" role="button" aria-label="' + esc(x[0]) + ' 실적 보기"><i class="' + (up ? 'bu' : 'bd') + '" style="width:' + (Math.abs(x[3]) / mx * 78).toFixed(1) + '%"></i></span><span class="mv ' + (up ? 'up' : 'dn') + '"><b>' + bms(x[3]) + '</b><small>' + (g == null ? (x[1] ? '신규' : '-') : pct(g)) + '</small></span>' + mcxCells(x) + mcAvg(x) + '</li>'; }).join('');
   }
   // 전점 MC 증감: 킴스 영업 점포 합계(P=ALL). 전체 탭은 CD 버튼으로 고름, CD 탭은 그 CD만
   function allMc(k, t) {
@@ -3249,8 +3286,17 @@ var KIMS = (function () {
     var all = { up: [], dn: [] };
     cats.forEach(function (c) { all.up = all.up.concat(by[c[0]].up); all.dn = all.dn.concat(by[c[0]].dn); });
     var hasG = mcHasG(all.up.concat(all.dn));
-    var note = '<p class="note">' + esc(NAME[me]) + ' · 매출 기준 · 백만원 · 전체 = 모든 CD 합산 상위 · 그룹 성장율 = ' + GNAME[GRP[me]] + ' 다른 점포 합산 전년비' + (hasG ? '' : ' (현재 데이터에 없어 다음 갱신부터 표시)') + '</p>';
-    return note + detailTabs('mcst', [['전체', mcBlock(all)]].concat(cats.map(function (c) { return [c[1], mcBlock(by[c[0]])]; })));
+    mcxSet(k, me, cats.map(function (c) { return c[0]; }));
+    var note = '<p class="note">' + esc(NAME[me]) + ' · 매출 기준 · 백만원 · 전체 = 모든 CD 합산 상위' + mcxNote() + ' · 그룹 성장율 = ' + GNAME[GRP[me]] + ' 다른 점포 합산 전년비' + (hasG ? '' : ' (현재 데이터에 없어 다음 갱신부터 표시)') + '</p>';
+    var out = note + detailTabs('mcst', [['전체', mcBlock(all)]].concat(cats.map(function (c) { MCX.cats = [c[0]]; return [c[1], mcBlock(by[c[0]])]; })));
+    MCX = null;
+    return out;
+  }
+  function mcCatHtml(k, me, id, mc, gn, c) {
+    mcxSet(k, me, [id]);
+    var out = '<p class="note">' + esc(NAME[me]) + ' · 매출 기준 · 백만원' + mcxNote() + ' · 그룹 성장율 = ' + gn + ' 다른 점포 합산 전년비' + (mcHasG(mc.up.concat(mc.dn)) ? '' : ' (현재 데이터에 없어 다음 갱신부터 표시)') + '</p>' + (hasData('mc', id) ? mcPgTabs(mc, me + '-' + id, c[2]) : NOT_YET(c[1] + ' MC'));
+    MCX = null;
+    return out;
   }
   function catView(k, me, id) {
     var c = D.storeCats.filter(function (x) { return x[0] === id; })[0], g = GRP[me], gn = GNAME[g], G = openOf(g), CC = cmpCols(me), C = setOf(me), oth = othersOf(me);
@@ -3287,8 +3333,10 @@ var KIMS = (function () {
     var items = top.map(function (t, i) {
       var name = cleanName(t[1]), dup = seen[name] ? ' <span class="muted">(다른 상품코드)</span>' : '';
       seen[name] = 1;
-      var vals = G.map(function (p) { return t[4][p] || 0; }), mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
-      var sv = G.map(function (p, j) { var v = vals[j]; return '<span class="' + [p === me ? 'me' : '', v === mx && v > 0 ? 'hi' : v === mn && mn < mx ? 'lo' : ''].join(' ').trim() + '">' + esc(NAME[p]) + ' ' + bm(v) + '</span>'; }).join('');
+      var vals = G.map(function (p) { return t[4][p] || 0; });
+      // 2026-12-06 제이: 점포 순서 = 이 상품 매출 큰 순(같으면 원래 순서), 최고·최저 파랑·빨강 강조 없이 같은 색 · 우리점만 진하게+밑줄
+      var sv = G.map(function (p, j) { return [p, vals[j], j]; }).sort(function (a, b) { return b[1] - a[1] || a[2] - b[2]; })
+        .map(function (x) { return '<span' + (x[0] === me ? ' class="me"' : '') + '>' + esc(NAME[x[0]]) + ' ' + bm(x[1]) + '</span>'; }).join('');
       // 우리점 그룹 내 순위(이 상품 매출 큰 순, 같은 값은 같은 순위)
       var mv = t[4][me] || 0, mr = 1 + vals.filter(function (v) { return v > mv; }).length, n = G.length;
       var mrk = G.indexOf(me) < 0 ? '' : ' <span class="prk' + (mr <= 3 ? ' rhi' : mr > n - 3 ? ' rlo' : '') + '" title="' + esc(NAME[me]) + ' ' + gn + ' 안 순위">' + esc(NAME[me]) + ' ' + mr + '위<small>/' + n + '개점</small></span>';
@@ -3309,8 +3357,8 @@ var KIMS = (function () {
         [sec('detail', '우리점 VS 비교점', '우리점 VS 비교점' + VSSUB + CMPBTN, tables, 'detail')],
         [sec('gb', '잘한·부족한 점', '', gbHtml(gd, bd), 'gb')],
         [rankPgSec(k, c, sc, me)],
-        [sec('bars', '그룹 매출 성장율', gn + ' 점포 ' + c[1] + ' 매출', bars(k, me, sc), 'bars'), sec('mc', 'MC 증감', '품목(MC)별 전년 대비 증감', '<p class="note">' + esc(NAME[me]) + ' · 매출 기준 · 백만원 · 그룹 성장율 = ' + gn + ' 다른 점포 합산 전년비' + (mcHasG(mc.up.concat(mc.dn)) ? '' : ' (현재 데이터에 없어 다음 갱신부터 표시)') + '</p>' + (hasData('mc', id) ? mcPgTabs(mc, me + '-' + id, c[2]) : NOT_YET(c[1] + ' MC')), 'mc')],
-        [sec('top', '상위 상품', gn + ' 합계 매출 상위 상품', '<p class="note">' + pr.ty + ' 매출 · 백만원 · 점포 중 최고값 파랑, 최저값 빨강 · 밑줄 = ' + esc(NAME[me]) + '</p>' + (hasData('top', id) ? '<ol class="prods">' + items + '</ol>' + (top.length > 10 ? '<button type="button" class="mcmore" aria-expanded="false" title="' + top.length + '개까지 펼치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>' + top.length + '개까지 보기</span></button>' : '') : NOT_YET(c[1] + ' 상품')), 'top')],
+        [sec('bars', '그룹 매출 성장율', gn + ' 점포 ' + c[1] + ' 매출', bars(k, me, sc), 'bars'), sec('mc', 'MC 증감', '품목(MC)별 전년 대비 증감', mcCatHtml(k, me, id, mc, gn, c), 'mc')],
+        [sec('top', '상위 상품', gn + ' 합계 매출 상위 상품', '<p class="note">' + pr.ty + ' 매출 · 백만원 · 점포는 매출 큰 순 · 밑줄 = ' + esc(NAME[me]) + '</p>' + (hasData('top', id) ? '<ol class="prods">' + items + '</ol>' + (top.length > 10 ? '<button type="button" class="mcmore" aria-expanded="false" title="' + top.length + '개까지 펼치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>' + top.length + '개까지 보기</span></button>' : '') : NOT_YET(c[1] + ' 상품')), 'top')],
       ],
     };
   }
@@ -3786,6 +3834,7 @@ var KIMS = (function () {
     return { r: 1 + vs.filter(function (x) { return higher ? x[1] > mine[1] : x[1] < mine[1]; }).length, n: vs.length };
   }
   var sMan = function (v) { return v == null ? '-' : man(v); };
+  var sManS = function (v) { return v == null ? '-' : (v > 0 ? '+' : v < 0 ? '−' : '') + man(Math.abs(v)); }; // 재고증감액(2026-12-06 제이): 금년 − 전년 같은 날
   var sDay = function (v) { return v == null ? '-' : f1(v) + '일'; };
   var sDayD = function (a, b) { return a == null || b == null ? '' : (a - b >= 0 ? '+' : '−') + f1(Math.abs(a - b)) + '일'; };
   var sPct1 = function (v) { return v == null ? '-' : f1(v * 100) + '%'; }; // 일매출 ÷ 재고액
@@ -4008,14 +4057,14 @@ var KIMS = (function () {
     var cats = t === 'store' ? D.storeCats : D.storeCats.filter(function (c) { return c[0] === t; });
     var row = function (name, y, lvl) {
       if (!y) return '';
-      return '<tr class="' + lvl + '"><th>' + esc(name) + '</th><td>' + sMan(y.a) + '</td><td class="ly">' + (tot.a ? f1(y.a / tot.a * 100) + '%' : '-') + '</td><td>' + sDay(y.d) + '</td><td class="ly">' + sDay(y.dl) + '</td><td>' + pct(y.gm) + '</td><td>' + pct(y.gy) + '</td>' + (io ? '<td>' + sMan(y.rcv) + '</td><td>' + sMan(y.iss) + '</td>' : '') + '</tr>';
+      return '<tr class="' + lvl + '"><th>' + esc(name) + '</th><td>' + sMan(y.a) + '</td><td class="ly">' + sMan(y.la) + '</td><td>' + sManS(y.la ? y.a - y.la : null) + '</td><td class="ly">' + (tot.a ? f1(y.a / tot.a * 100) + '%' : '-') + '</td><td>' + sDay(y.d) + '</td><td class="ly">' + sDay(y.dl) + '</td><td>' + pct(y.gm) + '</td><td>' + pct(y.gy) + '</td>' + (io ? '<td>' + sMan(y.rcv) + '</td><td>' + sMan(y.iss) + '</td>' : '') + '</tr>';
     };
     var body = row(who + (t === 'store' ? ' 합계' : ' ' + ((cats[0] || [])[1] || '') + ' 합계'), tot, 'tot') + cats.map(function (c) {
       var y = sAgg(plants, catCodes(c[0])); if (!y) return '';
       var pgs = c[2].map(function (g) { return [g[1], sAgg(plants, [g[0]])]; }).filter(function (x) { return x[1]; });
       return (t === 'store' ? row(c[1], y, 'cd') : '') + (pgs.length ? pgs.map(function (x) { return row(x[0], x[1], 'pg'); }).join('') : '');
     }).join('');
-    return '<p class="note">재고액' + (io ? '·입고·출고' : '') + ' 단위 백만원</p><div class="hx"><table class="st sct"><thead><tr><th>' + (t === 'store' ? 'CD · 구매그룹' : '구매그룹') + '</th><th>재고액</th><th>구성비</th><th>재고일수</th><th>전년 재고일수</th><th>전월말 대비</th><th>전년 대비</th>' + (io ? '<th>당월 입고</th><th>당월 출고</th>' : '') + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+    return '<p class="note">재고액' + (io ? '·입고·출고' : '') + ' 단위 백만원</p><div class="hx"><table class="st sct sct2"><thead><tr><th>' + (t === 'store' ? 'CD · 구매그룹' : '구매그룹') + '</th><th>재고액</th><th>전년 재고액</th><th>재고증감액</th><th>구성비</th><th>재고일수</th><th>전년 재고일수</th><th>전월말 대비</th><th>전년 대비</th>' + (io ? '<th>당월 입고</th><th>당월 출고</th>' : '') + '</tr></thead><tbody>' + body + '</tbody></table></div>';
   }
   // 전점: 점포별 순위(항목 버튼)
   var SRANK = [
@@ -6768,7 +6817,7 @@ var KIMS = (function () {
       var left = Math.max(8 - r.left, Math.min(x - r.left - w / 2, vw - 8 - w - r.left));
       t.style.left = Math.round(left) + 'px';
     };
-    doc.addEventListener('click', function (e) { var tr = e.target.closest && e.target.closest('#main .mcl .track'); if (!tr && e.target.closest && e.target.closest('#main .mcl li.tipon .mtip')) return; mcTip(tr, e); });
+    doc.addEventListener('click', function (e) { var tr = e.target.closest && e.target.closest('#main .mcl .track, #main .mcl:is(.nx1,.nx2) li:not(.mch) :is(.mn,.mk,.ma)'); if (!tr && e.target.closest && e.target.closest('#main .mcl li.tipon .mtip')) return; mcTip(tr, e); });
     doc.getElementById('main').addEventListener('keydown', function (e) { var tr = e.target.closest && e.target.closest('.mcl .track'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mcTip(tr); } });
     var TOUCH = window.matchMedia && window.matchMedia('(hover: none)').matches;
     var tipOff = function (keep) { [].forEach.call(doc.querySelectorAll('#main .tipon'), function (x) { if (x !== keep) x.classList.remove('tipon'); }); };
